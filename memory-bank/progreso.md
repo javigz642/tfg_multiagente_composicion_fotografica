@@ -1,0 +1,61 @@
+# Progreso
+
+## Estado por fase
+
+| Fase | Qué incluye | Termina cuando… | Estado |
+|---|---|---|---|
+| 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (falta el commit del usuario) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible) | Tests en verde con imágenes sintéticas y reales | Pendiente |
+| 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
+| 3 | Evaluación: conjunto de datos, criterios, anotación, ejecuciones | Criterios medidos y resultados guardados | Pendiente |
+| 4 | Memoria | — | Pendiente |
+
+## Qué funciona
+
+- `uv sync` crea el entorno; todas las dependencias importan (OpenCV contrib con saliencia, MPS
+  disponible).
+- `uv run kickoff <foto>` ejecuta el Flow (solo valida la entrada) y deja traza en CrewAI AMP.
+- `uv run pytest`: 4 tests de la validación de entrada, en verde. `uv run ruff check`: sin avisos.
+
+## Qué falta
+
+Todo lo de las fases 1 a 4.
+
+## Decisiones aplazadas (no olvidar)
+
+Se definen más adelante, pero **en el momento indicado**:
+
+| Qué | Cuándo | Notas |
+|---|---|---|
+| Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después |
+| Prompts del triaje | Al construir el triaje (fase 2) | Definiciones concretas de perspectiva y horizonte (ver `contextoActivo.md`) |
+| Recalibración de umbrales | Después de portar las herramientas (fase 1) | En el Mac, con fotos de calibración separadas de las de prueba |
+| Umbral bajo de YOLO para las cajas numeradas | Fase 1 o 2 | Cuántas cajas se dibujan sin saturar la imagen |
+| Conjunto de datos (Unsplash) | Fase 3 | **Volver a descargarlo todo por la API** (en la v1 parte fue manual). Decidir si son las mismas fotos o una selección nueva; añadir la anotación de organización; variantes degradadas a propósito (recortes, horizontes girados, desaturadas) |
+| Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
+| Interfaz gráfica | Al final, solo si sobra tiempo | Se puede adaptar la de Streamlit de la v1 |
+
+## Trabajo futuro (fuera de alcance)
+
+Métricas de relación entre sujetos · comparación formal con la v1 · comparación de modelos ·
+anclar los tercios a ojos o cara · reentrenar la CNN.
+
+## Problemas conocidos
+
+Ver `contextoTecnico.md` (aviso `objc` de PyAV y OpenCV; convivencia de las dos variantes de
+OpenCV).
+
+## Evolución de las decisiones
+
+| Fecha | Decisión |
+|---|---|
+| 2026-11-26 | La v2 sustituye a la v1 y apenas se compara con ella; la tutora lo aprueba |
+| 2026-11-26 | Arquitectura: Flow, 2 agentes, 3 llamadas al LLM; el código mide, los agentes juzgan |
+| 2026-11-26 | Se descarta la delegación entre agentes (rompe el triaje ciego y la reproducibilidad) |
+| 2026-11-26 | La CNN fija el contexto y los pesos W; el VLM puede discrepar, pero no los cambia |
+| 2026-11-26 | Convergencia: fuera el filtro de apertura; aplicabilidad al VLM; modelo nulo como validez |
+| 2026-11-26 | Varios sujetos: solo el nivel imprescindible |
+| 2026-11-26 | Todo con `gemini-3.5-flash-lite`; el Mac es la máquina principal; solo terminal |
+| 2026-11-26 | Documentación con el patrón memory bank (Cline), en español |
+| 2026-11-26 | pytest y ruff aprobados y configurados (misma configuración que la v1) |
+| 2026-11-26 | Se versionan el memory bank y los pesos de la CNN |

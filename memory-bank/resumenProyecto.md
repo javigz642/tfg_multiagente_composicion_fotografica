@@ -1,0 +1,65 @@
+# Resumen del proyecto
+
+> Documento base del memory bank: define el alcance y los requisitos. Los demás ficheros
+> se apoyan en este. Si algo de otro fichero lo contradice, manda este.
+
+## Identificación
+
+- **Trabajo de Fin de Grado** — Grado en Ingeniería en Computadores, Universidad de Alcalá.
+- **Autor:** Edison Javier Tayan Gualoto. **Tutora:** Sira Elena Palazuelos Cagigas.
+- **Versión:** v2 del sistema. Sustituye a la v1 (`../tfg_multiagente_fotografia_UAH`) en la
+  memoria; la tutora conoce y aprueba el rediseño (2026-11-26).
+
+## Objetivo
+
+Construir un sistema multiagente con CrewAI que produzca una **crítica compositiva de una
+fotografía basada en métricas medibles**. Herramientas de visión artificial clásica miden la
+composición; agentes LLM deciden qué reglas tienen sentido en cada foto y redactan la crítica
+apoyándose solo en esas medidas. Lo que no se puede medir se informa aparte, marcado como tal.
+
+El trabajo pesa algo más en **visión artificial** que en **ingeniería de IA**.
+
+## Dimensiones que se miden
+
+1. **Composición espacial:** regla de los tercios y equilibrio visual (mapa de saliencia).
+2. **Líneas y dirección:** horizonte y punto de fuga (Canny + Hough).
+3. **Espacio y aislamiento:** espacio negativo y separación sujeto-fondo (SAM y varianza del
+   Laplaciano).
+4. **Luz y tono:** clave tonal (histograma) y paleta de colores (k-means).
+
+## Requisitos núcleo
+
+| ID | Requisito |
+|---|---|
+| R1 | Toda afirmación sobre lo medido cita su métrica: `afirmación [métrica = valor]`. |
+| R2 | Lo que no se puede medir va en una sección aparte, marcado como no medido. |
+| R3 | La aplicabilidad de cada regla se decide **antes de ver ninguna métrica** (triaje ciego). |
+| R4 | La parte de visión es determinista: la misma foto da las mismas cifras. |
+| R5 | Admite de 0 a 3 sujetos, según la organización de la escena (ninguno, único, grupo, varios, patrón). |
+| R6 | Todo se ejecuta en local (Mac) salvo las llamadas al LLM (Gemini). |
+| R7 | Se lanza desde la terminal con la ruta de una foto. |
+
+## Alcance
+
+**Dentro:**
+- Las cuatro dimensiones de arriba, con las herramientas de la v1 portadas y el ajuste de
+  convergencia (ver `herramientas.md`).
+- Varios sujetos en su **nivel imprescindible**: organización de la escena, unión de máscaras
+  y un ancla por sujeto (máximo 3).
+- Flow de CrewAI con dos agentes (visual y técnico) y tres llamadas al LLM.
+- Evaluación propia del sistema v2 con un conjunto de fotos de Unsplash.
+
+**Fuera (trabajo futuro, salvo que corrija un defecto):**
+- Métricas de relación entre sujetos (jerarquía de tamaños, reparto del peso).
+- Comparación formal con la v1.
+- Comparación de modelos LLM.
+- Anclar los tercios a los ojos o la cara (pose).
+- Reentrenar la CNN de contexto.
+- Interfaz gráfica: solo si sobra tiempo al final.
+
+## Restricciones
+
+- **Plazo:** entre 2 y 3 meses desde 2026-11-26, **sin estirar el trabajo para ocupar ese
+  tiempo**. Cada fase termina cuando cumple su criterio, no cuando pasa el tiempo.
+- **Modelo LLM:** `gemini/gemini-3.5-flash-lite` para todo.
+- **Máquina:** el Mac produce todos los resultados; el equipo Windows solo sirve para comparar.

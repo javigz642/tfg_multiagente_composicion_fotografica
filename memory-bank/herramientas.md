@@ -1,0 +1,88 @@
+# Herramientas de visión
+
+> Fichero de contexto adicional: detalle de cada herramienta, lo que hereda de la v1 y lo que
+> cambia en la v2. El código de la v1 está en
+> `../tfg_multiagente_fotografia_UAH/src/tfg_multiagente_fotografia/tools/`.
+
+Todas trabajan sobre la imagen reescalada de forma **uniforme** a un lado mayor fijo
+(`LADO_MAYOR_TRABAJO`), publican valores normalizados y guardan una imagen de verificación.
+
+## Percepción compartida (`shared_perception_tool.py`)
+
+- **v1:** YOLO11m elige la caja de **más confianza** si supera 0,75; si no, el blob mayor del mapa
+  de saliencia espectral (Otsu). Publica `bbox`, `fuente` (yolo, saliencia o sin_sujeto_claro) y
+  el mapa de saliencia.
+- **v2:** YOLO publica **todas** las cajas por encima de un umbral bajo (a fijar), numeradas y
+  dibujadas sobre la foto para el triaje. El sujeto lo elige el VLM. La saliencia se mantiene para
+  el equilibrio visual y como alternativa.
+
+## Clasificador de contexto (`cnn_context.py`)
+
+- ResNet18 ajustada con *fine-tuning* sobre EVA. Clases: `animal`, `arquitectura`, `paisaje`,
+  `producto-still_life`, `retrato-humano`; **"otro"** si la confianza es menor que 0,85
+  (`umbral.json`). F1 mínima 0,77 en EVA.
+- La v1 generaba mapas Grad-CAM (dependencia `grad-cam`): decidir al portarla si se conservan.
+- Su etiqueta selecciona la fila de pesos W (`pesos_contextuales.json` de la v1; "otro" → pesos
+  uniformes). Los pesos son una hipótesis de diseño (Freeman, Präkel): defenderlos con análisis de
+  sensibilidad.
+
+## Composición espacial (`composicion_espacial_tool.py`)
+
+- `d_tercios`: distancia normalizada del ancla al punto fuerte más cercano. `d_centro`: al centro.
+  `patron_dominante`: tercios o centrada.
+- `d_equilibrio`: distancia del centro de masa del mapa de saliencia al centro del encuadre
+  (métrica global, no depende del sujeto).
+- **v1:** ancla = centro de la caja. **v2:** ancla = **centroide de la máscara** de SAM; un ancla
+  por sujeto en "varios"; ancla de la unión en "grupo". Hay que recalibrar las escalas de lectura.
+
+## Líneas y dirección (`lineas_direccion_tool.py`) — la que necesita el ajuste
+
+Pipeline: gris → desenfoque gaussiano (σ = 2) → Canny (40/70) → Hough probabilístico → reparto en
+franjas angulares excluyentes (≤ 15° horizonte, 15–75° fuga, ≥ 75° descartadas).
+
+- **Punto de fuga:** votación exhaustiva y determinista entre todos los pares de líneas; `score` =
+  fracción de líneas que apuntan al punto ganador. Un **modelo nulo** (`modelo_nulo_fuga.json`)
+  da el score esperable por azar con n líneas.
+- **Horizonte:** el segmento casi horizontal más largo; publica ángulo con signo y longitud.
+
+Filtro de convergencia en la v1, y qué pasa con cada condición en la v2:
+
+| Condición v1 | Pregunta | v2 |
+|---|---|---|
+| ≥ 2 líneas | ¿Hay material? | Se mantiene como **validez** |
+| `score > score_nulo` | ¿Converge más que el azar? | Se mantiene como **validez** |
+| Apertura del haz ≥ 89° | ¿Es una perspectiva? (semántica) | **Se elimina**: AUC 0,64, sensibilidad 29 %. Lo decide el VLM |
+
+Cambios de la v2:
+1. La aplicabilidad (hay perspectiva / hay horizonte) la decide el triaje, con definiciones
+   concretas en el prompt.
+2. Se publica `score / score_nulo` como **fuerza de la convergencia** (AUC 0,91 en la v1).
+3. Horizonte: el corte de 14° era aplicabilidad → pasa al VLM; la longitud mínima (0,1517 de la
+   diagonal) se queda como validez (la línea elegida es un fragmento).
+4. No se toca ninguna constante del núcleo de consenso, así que `modelo_nulo_fuga.json` sigue
+   valiendo (la guarda de `cargar_modelo_nulo()` lo comprueba).
+5. *Opcional, decidir en la fase 1:* traducir el punto de fuga a composición (en qué tercio cae,
+   dentro o fuera del encuadre, distancia al sujeto = líneas guía).
+
+## Espacio y aislamiento (`espacio_aislamiento_tool.py`)
+
+- Máscara del sujeto con SAM 2.1 base en CPU, a partir de la caja. Validez: `score ≥ 0,90` y
+  relleno de la caja entre 0,20 y 0,95.
+- `ratio_espacio_negativo` = 1 − cobertura de la máscara.
+- `ratio_nitidez` = (var_figura − var_fondo) / (var_figura + var_fondo) de la varianza del
+  Laplaciano, con un margen erosionado en la frontera. Exige textura mínima
+  (`VAR_LAPLACIANO_MIN` = 2594, sensibilidad 20 % en la v1: punto débil).
+- **v2:** SAM recibe varias cajas en una llamada; unión para el espacio negativo; nitidez por
+  sujeto frente al fondo común. La condición "la caja viene de YOLO" se sustituye por la elección
+  del sujeto que hace el VLM.
+
+## Luz y tono (`luz_tono_tool.py`)
+
+- **Exposición:** `media_L` y `std_L` del canal L de CIELAB en [0, 100]; recortes en sombras
+  (L < 5) y luces (L > 95).
+- **Color:** k-means (k = 5) sobre píxeles con saturación y valor ≥ 0,15; fusión de matices
+  cercanos; esquema monocromático, análogo o complementario según la dispersión de matices.
+- **Aplicabilidad del color:** `RATIO_CROMATICO_MIN` = 0,17 (fracción de píxeles cromáticos). Se
+  queda en código en la v2 (κ 0,91).
+- *A revisar en la fase 1:* la clave se lee solo de `media_L` (< 50 baja, > 50 alta); no hay una
+  etiqueta explícita **alta / media / baja** como describe el objetivo del proyecto.

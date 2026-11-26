@@ -1,0 +1,115 @@
+# Contexto técnico
+
+## Tecnologías
+
+| Pieza | Versión | Para qué |
+|---|---|---|
+| Python | 3.12 (`.python-version`) | |
+| uv | 0.11 | Dependencias y entorno virtual (nunca pip) |
+| CrewAI | 1.15.45 (Flow) | Orquestación y agentes; extras `file-processing` y `google-genai` |
+| crewai-files | 1.15.45 | `ImageFile`: pasar la foto al VLM |
+| Gemini | `gemini/gemini-3.5-flash-lite` | Único modelo LLM (agentes visual y técnico) |
+| OpenCV contrib | 5.1.0 | Canny, Hough, saliencia espectral, Lab, Laplaciano |
+| Ultralytics | 8.4.219 | YOLO11m (detección) y SAM 2.1 base (segmentación) |
+| PyTorch / torchvision | 2.6.0 / 0.21.0 (fijados) | CNN de contexto (ResNet18) |
+| scikit-learn | 1.9 | k-means de la paleta |
+| Pillow | 12 | Lectura de imágenes |
+
+Las versiones exactas están congeladas en `uv.lock`.
+
+## Máquinas
+
+- **Mac (Apple Silicon, MPS disponible):** máquina principal. Desarrollo, calibración,
+  experimentos y resultados.
+- **Windows (RTX 4060, CUDA 12.4):** solo para comparar. El `pyproject.toml` instala ahí torch con
+  CUDA desde el índice de PyTorch.
+- SAM corre siempre en **CPU** (lección de la v1: entre CPU y GPU cambia algún píxel de la máscara).
+- Dos máquinas distintas no dan resultados idénticos bit a bit: los resultados de la memoria se
+  producen solo en el Mac.
+
+## Puesta en marcha
+
+```bash
+uv sync                                   # crea .venv e instala todo
+cp .env.example .env                      # y rellenar las claves
+crewai login                              # una vez, para las trazas en CrewAI AMP
+uv run kickoff /ruta/a/la/foto.jpg        # lanzar el Flow
+crewai run --inputs '{"ruta_imagen": "/ruta/a/la/foto.jpg"}'   # alternativa
+uv run plot                               # dibujar el grafo del Flow
+```
+
+Variables de `.env` (plantilla en `.env.example`): `GEMINI_API_KEY`, `MODEL`,
+`CREWAI_TRACING_ENABLED=true`, `UNSPLASH_ACCESS_KEY`. El modelo del sistema se fija en el código;
+`MODEL` solo sirve para experimentar.
+
+## Modelos (`models/`)
+
+| Fichero | MD5 | ¿Versionado? |
+|---|---|---|
+| `yolo/yolo11m.pt` | `2c2bcbb54c3829b20d31a32524ee0f03` | No |
+| `sam/sam2.1_b.pt` | `e57666d5a782119e02af8f0de6713e32` | No |
+| `clasificador_contexto/pesos_fine_tuning_ligero.pt` | `20ce2c480390ccf0a06f3e67bb1225ca` | Sí (no se puede descargar) |
+| `clasificador_contexto/class_to_idx.json` | `90fb1aba7d88ace9ad401b25081c4339` | Sí |
+| `clasificador_contexto/umbral.json` | `e365997253e68cd6829e97f5e9e64c7b` | Sí |
+
+Copiados de la v1 el 2026-11-26; los MD5 de YOLO y SAM coinciden con los de referencia de la v1.
+
+## Estructura del repositorio
+
+```
+src/tfg_multiagente_composicion_fotografica/
+  main.py          # Flow (AnalisisComposicionFlow) y scripts kickoff / plot
+  tools/           # herramientas de visión (fase 1)
+tests/             # tests de pytest
+models/            # pesos de YOLO, SAM y la CNN
+memory-bank/       # este memory bank
+data/  outputs/    # fotos y salidas regenerables (no versionados)
+```
+
+## Restricciones técnicas
+
+- **No ejecutar `uv lock --upgrade`** sin recalibrar: en la v1, la máscara de SAM cambiaba entre
+  versiones de ultralytics (del 0,1 al 0,3 % de los píxeles).
+- `opencv-python` (lo trae ultralytics) y `opencv-contrib-python` conviven en el entorno y ambas
+  escriben el módulo `cv2`. Funciona porque tienen **la misma versión**: si alguna vez difieren,
+  pueden desaparecer los módulos de contrib (`cv2.saliency`).
+
+## Problemas conocidos
+
+- **Aviso `objc ... AVFFrameReceiver is implemented in both`** al importar `crewai_files` y
+  OpenCV juntos: PyAV (`av`, dependencia de crewai-files) y OpenCV incluyen la misma librería de
+  captura de vídeo de macOS. No afecta porque el sistema no usa vídeo.
+
+## Herramientas de desarrollo
+
+Grupo `dev` del `pyproject.toml` (se instala con `uv sync`, no forma parte del sistema).
+
+- **pytest:** tests en `tests/test_*.py`. Tres grupos por marcador:
+
+  | Comando | Qué ejecuta |
+  |---|---|
+  | `uv run pytest` | Solo los rápidos (imágenes sintéticas, segundos) |
+  | `uv run pytest -m integracion` | Fotos reales con YOLO, SAM y la CNN (minutos) |
+  | `uv run pytest -m api` | Llamadas a Gemini (cuestan dinero) |
+  | `uv run pytest -m ""` | Todo |
+
+  `--strict-markers` hace que un marcador mal escrito sea un error. `tests/` está en el
+  `pythonpath` para poder importar módulos de ayuda de los tests.
+- **ruff:** `uv run ruff check` (y `--fix` para lo seguro). Líneas de 100 caracteres; reglas
+  E, W, F, I, B y UP. No se usa `ruff format`.
+- Se ejecutan los dos después de cada cambio de código.
+
+## Servicios externos
+
+- **CrewAI AMP:** sesión iniciada; `CREWAI_TRACING_ENABLED=true`. Cada ejecución imprime un enlace
+  a su traza.
+- **Unsplash API:** para descargar el conjunto de datos. Hay que llamar al endpoint de descarga de
+  cada foto, guardar la atribución (autor e id) y respetar el límite de peticiones.
+
+## Git
+
+- Repositorio en GitHub (`origin`), rama `main`.
+- **Sí se versionan** el memory bank y los pesos de la CNN con sus JSON (decisión del usuario,
+  2026-11-26).
+- No se versionan: `CLAUDE.md`, `AGENTS.md`, `docs/`, `.env`, `.venv/`, `data/`, `outputs/` y los
+  pesos de YOLO y SAM.

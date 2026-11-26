@@ -1,54 +1,104 @@
-# TfgMultiagenteComposicionFotografica Crew
+# Sistema multiagente de crítica compositiva fotográfica
 
-Welcome to the TfgMultiagenteComposicionFotografica Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+Trabajo de Fin de Grado — Grado en Ingeniería en Computadores, Universidad de Alcalá.
+**Autor:** Edison Javier Tayan Gualoto · **Tutora:** Sira Elena Palazuelos Cagigas.
 
-## Installation
+Sistema multiagente construido con [CrewAI](https://crewai.com) que analiza la composición de
+una fotografía y produce una **crítica basada en métricas medibles**. Herramientas de visión
+artificial clásica (OpenCV, YOLO, SAM) miden la composición; agentes LLM (Google Gemini)
+deciden qué reglas tienen sentido en cada foto y redactan la crítica citando cada cifra:
+`afirmación [métrica = valor]`. Lo que no se puede medir se informa aparte, marcado como tal.
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+> **Estado:** en desarrollo. Fase 0 (preparación) completada: el Flow arranca y valida la
+> imagen de entrada; las herramientas y los agentes llegan en las fases 1 y 2. El avance está en
+> [`memory-bank/progreso.md`](memory-bank/progreso.md).
 
-First, if you haven't already, install uv:
+## Qué mide
+
+| Dimensión | Métricas | Técnica |
+|---|---|---|
+| Composición espacial | Regla de los tercios, equilibrio visual | Mapa de saliencia |
+| Líneas y dirección | Horizonte, punto de fuga | Canny + Hough |
+| Espacio y aislamiento | Espacio negativo, separación sujeto-fondo | SAM, varianza del Laplaciano |
+| Luz y tono | Clave tonal, paleta de colores | Histograma (CIELAB), k-means |
+
+## Arquitectura
+
+Un **Flow** de CrewAI en el que el código mide y los agentes juzgan:
+
+1. **Preparar (código):** una CNN propia (ResNet18) clasifica el contexto de la escena, YOLO
+   detecta los candidatos a sujeto y se miden las métricas que no dependen del sujeto.
+2. **Triaje (agente visual, VLM):** decide qué reglas aplican y cuál es el sujeto, **sin ver
+   ninguna métrica**.
+3. **Medir (código):** SAM segmenta el sujeto elegido y se miden las métricas que dependen de él.
+4. **Crítica (dos agentes en paralelo):** el agente técnico redacta lo medido **sin ver la
+   imagen**; el agente visual añade lo que las herramientas no cubren **sin ver las cifras**.
+5. **Ensamblar (código):** se comprueban las citas y se genera el informe.
+
+Detalle y justificación de cada decisión en
+[`memory-bank/patronesSistema.md`](memory-bank/patronesSistema.md).
+
+## Requisitos
+
+- macOS con Apple Silicon (máquina de referencia) o Windows/Linux con CUDA 12.4.
+- Python 3.12 y [uv](https://docs.astral.sh/uv/).
+- Una clave de API de Google Gemini.
+
+## Instalación
 
 ```bash
-pip install uv
+uv sync                  # crea .venv e instala dependencias y herramientas de desarrollo
+cp .env.example .env     # rellenar GEMINI_API_KEY (y UNSPLASH_ACCESS_KEY para el conjunto de datos)
+crewai login             # opcional: trazas de las ejecuciones en CrewAI AMP
 ```
 
-Next, navigate to your project directory and install the dependencies:
+### Modelos
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-### Customizing
+Van en `models/`. El clasificador de contexto se incluye en el repositorio; YOLO y SAM no, y hay
+que descargarlos de [Ultralytics](https://docs.ultralytics.com) y colocarlos en su ruta:
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+| Fichero | Incluido | MD5 |
+|---|---|---|
+| `models/clasificador_contexto/pesos_fine_tuning_ligero.pt` (+ `class_to_idx.json`, `umbral.json`) | Sí | `20ce2c480390ccf0a06f3e67bb1225ca` |
+| `models/yolo/yolo11m.pt` | No | `2c2bcbb54c3829b20d31a32524ee0f03` |
+| `models/sam/sam2.1_b.pt` | No | `e57666d5a782119e02af8f0de6713e32` |
 
-- Modify `src/tfg_multiagente_composicion_fotografica/config/agents.yaml` to define your agents
-- Modify `src/tfg_multiagente_composicion_fotografica/config/tasks.yaml` to define your tasks
-- Modify `src/tfg_multiagente_composicion_fotografica/crew.py` to add your own logic, tools and specific args
-- Modify `src/tfg_multiagente_composicion_fotografica/main.py` to add custom inputs for your agents and tasks
+Comprobar los pesos con `md5 -r models/*/*.pt` (macOS) o `md5sum models/*/*.pt` (Linux).
 
-## Running the Project
-
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+## Ejecución
 
 ```bash
-$ crewai run
+uv run kickoff /ruta/a/la/foto.jpg
+# o bien
+crewai run --inputs '{"ruta_imagen": "/ruta/a/la/foto.jpg"}'
+
+uv run plot              # dibuja el grafo del Flow en un HTML
 ```
 
-This command initializes the tfg_multiagente_composicion_fotografica Crew, assembling the agents and assigning them tasks as defined in your configuration.
+Formatos admitidos: `.jpg`, `.jpeg`, `.png`, `.webp`.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+## Tests y estilo
 
-## Understanding Your Crew
+```bash
+uv run pytest                   # tests rápidos (imágenes sintéticas)
+uv run pytest -m integracion    # fotos reales con los modelos (lento)
+uv run pytest -m api            # llaman a la API de Gemini (cuestan dinero)
+uv run ruff check               # revisión de estilo y errores
+```
 
-The tfg_multiagente_composicion_fotografica Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+## Estructura
 
-## Support
+```
+src/tfg_multiagente_composicion_fotografica/
+  main.py          # Flow (AnalisisComposicionFlow) y scripts kickoff / plot
+  tools/           # herramientas de visión
+tests/             # tests de pytest
+models/            # pesos de la CNN, YOLO y SAM
+memory-bank/       # documentación del proyecto: alcance, arquitectura, estado
+```
 
-For support, questions, or feedback regarding the TfgMultiagenteComposicionFotografica Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
+## Reproducibilidad
 
-Let's create wonders together with the power and simplicity of crewAI.
+Las versiones están congeladas en `uv.lock` y `torch` está fijado a 2.6.0. No actualizar las
+dependencias (`uv lock --upgrade`) sin recalibrar: la máscara de SAM cambia ligeramente entre
+versiones de Ultralytics. Los resultados del TFG se producen en una única máquina (Mac).
