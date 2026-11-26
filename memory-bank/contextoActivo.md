@@ -6,8 +6,8 @@
 
 ## Foco actual
 
-**Fase 0 terminada**, pendiente de que el usuario revise los cambios y haga el commit. Lo
-siguiente es la **fase 1 (herramientas)**.
+**Fase 0 cerrada** (5 commits subidos a GitHub el 2026-11-26). Lo siguiente es la
+**fase 1 (herramientas)**.
 
 ## Cambios recientes (2026-11-26)
 
@@ -25,13 +25,15 @@ siguiente es la **fase 1 (herramientas)**.
 - Memory bank creado, y `CLAUDE.md` con las reglas de trabajo.
 - `README.md` reescrito: era la plantilla del crew de CrewAI; ahora describe el proyecto y el
   Flow. Hay que mantener al día su línea de **Estado** al cerrar cada fase.
+- Quitado el script `run_crew` del `pyproject.toml` (resto de la plantilla de crew; el Flow usa
+  `kickoff`). `CLAUDE.md` aclara qué partes de `AGENTS.md` no se aplican (actualizar
+  dependencias, login, despliegues, lanzar `crewai eval` sin permiso).
 
 ## Próximos pasos
 
-1. El usuario revisa los cambios de la fase 0 y hace el commit.
-2. **Fase 1 — herramientas:** portar las de la v1 con sus tests; ajuste de convergencia; varios
+1. **Fase 1 — herramientas:** portar las de la v1 con sus tests; ajuste de convergencia; varios
    sujetos (nivel imprescindible). Ver `herramientas.md`.
-3. **Fase 2 — Flow y agentes.**
+2. **Fase 2 — Flow y agentes.**
 
 ## Decisiones activas y consideraciones
 

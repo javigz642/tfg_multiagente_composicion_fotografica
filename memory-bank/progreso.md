@@ -4,7 +4,7 @@
 
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
-| 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (falta el commit del usuario) |
+| 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible) | Tests en verde con imágenes sintéticas y reales | Pendiente |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: conjunto de datos, criterios, anotación, ejecuciones | Criterios medidos y resultados guardados | Pendiente |
