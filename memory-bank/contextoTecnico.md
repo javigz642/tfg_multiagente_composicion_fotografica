@@ -111,7 +111,9 @@ Grupo `dev` del `pyproject.toml` (se instala con `uv sync`, no forma parte del s
 
 ## Git
 
-- Repositorio en GitHub (`origin`), rama `main`.
+- Repositorio en GitHub (`origin`), rama principal `main`. Cada tarea (una fase o una tarea dentro
+  de una fase) se hace en su propia rama, `tipo/descripcion-corta`, creada y subida por el usuario
+  antes de empezar (decisión del usuario, 2026-11-27).
 - **Sí se versionan** el memory bank y los pesos de la CNN con sus JSON (decisión del usuario,
   2026-11-26).
 - No se versionan: `CLAUDE.md`, `AGENTS.md`, `docs/`, `.env`, `.venv/`, `data/`, `outputs/` y los

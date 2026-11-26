@@ -63,3 +63,4 @@ OpenCV).
 | 2026-11-26 | Fuera el horizonte: era el componente que más fallaba en la v1. Líneas = solo convergencia |
 | 2026-11-26 | Contrato común de métricas (regla de la ficha; lectura, cita y motivo calculados en código) y catálogo de 11 métricas (`metricas.md`) |
 | 2026-11-26 | Se mantienen contraste y recortes; el alcance de luz y tono pasa a «exposición y color» |
+| 2026-11-27 | Una rama por tarea (`tipo/descripcion-corta`), creada y subida a GitHub por el usuario antes de empezar |
