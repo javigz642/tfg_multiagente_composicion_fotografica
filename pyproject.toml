@@ -1,21 +1,77 @@
 [project]
 name = "tfg_multiagente_composicion_fotografica"
 version = "0.1.0"
-description = "tfg_multiagente_composicion_fotografica using crewAI"
-authors = [{ name = "Your Name", email = "you@example.com" }]
+description = "Sistema multiagente de crítica compositiva fotográfica con CrewAI (TFG, UAH)"
+authors = [{ name = "Edison Javier Tayan Gualoto" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
-    "crewai[tools,google-genai]>=1.15.45,<2.0.0"
+    "crewai[file-processing,google-genai]>=1.15.45,<2.0.0",
+    "opencv-contrib-python>=5.0.0.93",
+    "pillow>=12.2.0",
+    "scikit-learn>=1.7.2",
+    "torch==2.6.0",
+    "torchvision==0.21.0",
+    "ultralytics>=8.4.102",
 ]
 
 [project.scripts]
-tfg_multiagente_composicion_fotografica = "tfg_multiagente_composicion_fotografica.main:run"
-run_crew = "tfg_multiagente_composicion_fotografica.main:run"
+kickoff = "tfg_multiagente_composicion_fotografica.main:kickoff"
+run_crew = "tfg_multiagente_composicion_fotografica.main:kickoff"
+plot = "tfg_multiagente_composicion_fotografica.main:plot"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.crewai]
-type = "crew"
+type = "flow"
 project_id = "67866c0b-311a-4e0e-aa8d-85285acd72db"
+
+# torch y torchvision se fijan a la misma versión en todas las plataformas. En el Mac
+# (máquina principal) se instalan desde PyPI; fuera de macOS, con CUDA 12.4, para que el
+# equipo Windows pueda reproducir resultados y comparar.
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu124", marker = "sys_platform != 'darwin'" },
+]
+torchvision = [
+    { index = "pytorch-cu124", marker = "sys_platform != 'darwin'" },
+]
+
+# Herramientas de desarrollo: se instalan con `uv sync`, pero no forman parte del sistema.
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+# --- Tests ---
+# `uv run pytest` ejecuta solo los tests rápidos (casos analíticos sobre imágenes
+# sintéticas). Los lentos o de pago se piden de forma explícita:
+#   uv run pytest -m integracion   -> fotos reales con YOLO, SAM y el resto de modelos
+#   uv run pytest -m api           -> llama a la API de Gemini (cuesta dinero)
+#   uv run pytest -m ""            -> todo
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+addopts = ["--strict-markers", "-m", "not integracion and not api"]
+markers = [
+    "integracion: recorre fotos reales con los modelos (YOLO, SAM, CNN); lento",
+    "api: llama a la API de Gemini; necesita GEMINI_API_KEY y cuesta dinero",
+]
+
+# --- Estilo ---
+# `uv run ruff check` informa; `uv run ruff check --fix` corrige lo que es seguro.
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# E/W: estilo PEP 8 · F: errores (imports sin usar, nombres no definidos) · I: orden de
+# imports · B: errores frecuentes (bugbear) · UP: sintaxis moderna de Python 3.10.
+select = ["E", "W", "F", "I", "B", "UP"]
