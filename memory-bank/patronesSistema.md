@@ -17,7 +17,7 @@ foto
 [1 preparar]        CÓDIGO, en paralelo
                     CNN → contexto → pesos W
                     YOLO → todas las cajas, numeradas y dibujadas sobre la foto
-                    saliencia · luz y tono · líneas (Hough, punto de fuga, horizonte)
+                    saliencia · luz y tono · líneas (Hough, punto de fuga)
  │
  ▼
 [2 triaje]          AGENTE VISUAL (VLM)
@@ -58,10 +58,10 @@ contradecirlas). La garantía de "no solapar" la da la construcción, no el prom
 |---|---|---|
 | Contexto y pesos W | CNN, en código | Determinista, medida en EVA, aportación propia de visión |
 | Organización y sujetos | VLM, eligiendo entre cajas numeradas | Corrige los fallos de sujeto de la v1 |
-| Aplicabilidad de perspectiva y horizonte | VLM | κ 0,77 / 0,74 frente a 0,34 / 0,31 |
+| Aplicabilidad de perspectiva | VLM | κ 0,77 frente a 0,34 |
 | Aplicabilidad del color | Umbral cromático, en código | El umbral gana: κ 0,91 frente a 0,74 |
 | Aplicabilidad de espacio, nitidez y composición | VLM (hay sujeto) + validez de SAM | Empate en los datos; decide la elección del sujeto |
-| Validez de cada medida | Código (modelo nulo, score de SAM, longitudes mínimas) | Es estadística, no semántica |
+| Validez de cada medida | Código (modelo nulo, número mínimo de líneas, score de SAM) | Es estadística, no semántica |
 | Orden de prioridad | W según contexto, en código | Reproducible; permite análisis de sensibilidad |
 | Comprobación de citas | Código (verificador) | No se pide a un LLM que se autocorrija |
 

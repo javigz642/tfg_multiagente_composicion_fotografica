@@ -28,6 +28,8 @@
 - Quitado el script `run_crew` del `pyproject.toml` (resto de la plantilla de crew; el Flow usa
   `kickoff`). `CLAUDE.md` aclara qué partes de `AGENTS.md` no se aplican (actualizar
   dependencias, login, despliegues, lanzar `crewai eval` sin permiso).
+- **Fuera el horizonte** (decisión del usuario): la dimensión de líneas mide solo la
+  convergencia. El límite de 15° se conserva por el modelo nulo (ver `herramientas.md`).
 
 ## Próximos pasos
 
@@ -42,9 +44,6 @@
 
 ## Aprendizajes de la v1 que conviene tener presentes
 
-- Un umbral geométrico no responde bien a preguntas semánticas (perspectiva, horizonte).
-- La definición "horizonte amplio" (natural o estructural) no era estable entre modelos: Gemini
-  abría 69 fotos y Claude 31. Al escribir el prompt del triaje hay que concretarla (por ejemplo,
-  "una horizontal que cruza más de la mitad del ancho").
+- Un umbral geométrico no responde bien a preguntas semánticas (perspectiva).
 - Los criterios de éxito se fijaron antes de mirar los resultados y no se relajaron después: se
   mantiene esa disciplina.

@@ -18,7 +18,7 @@ deciden qué reglas tienen sentido en cada foto y redactan la crítica citando c
 | Dimensión | Métricas | Técnica |
 |---|---|---|
 | Composición espacial | Regla de los tercios, equilibrio visual | Mapa de saliencia |
-| Líneas y dirección | Horizonte, punto de fuga | Canny + Hough |
+| Líneas y dirección | Punto de fuga | Canny + Hough |
 | Espacio y aislamiento | Espacio negativo, separación sujeto-fondo | SAM, varianza del Laplaciano |
 | Luz y tono | Clave tonal, paleta de colores | Histograma (CIELAB), k-means |
 

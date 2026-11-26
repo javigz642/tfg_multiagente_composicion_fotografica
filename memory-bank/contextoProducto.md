@@ -17,7 +17,6 @@ La v1 ya medía con herramientas clásicas, pero dejó tres fallos documentados 
    | Condición | κ umbral (v1) | κ VLM (Gemini) |
    |---|---|---|
    | Convergencia (perspectiva) | 0,34 | 0,77 |
-   | Horizonte natural | 0,31 | 0,74 |
    | Color | **0,91** | 0,74 |
    | Espacio / nitidez / composición | 0,65–0,74 | 0,56–0,70 (empate práctico) |
 

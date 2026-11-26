@@ -22,7 +22,7 @@ El trabajo pesa algo más en **visión artificial** que en **ingeniería de IA**
 ## Dimensiones que se miden
 
 1. **Composición espacial:** regla de los tercios y equilibrio visual (mapa de saliencia).
-2. **Líneas y dirección:** horizonte y punto de fuga (Canny + Hough).
+2. **Líneas y dirección:** convergencia hacia un punto de fuga (Canny + Hough).
 3. **Espacio y aislamiento:** espacio negativo y separación sujeto-fondo (SAM y varianza del
    Laplaciano).
 4. **Luz y tono:** clave tonal (histograma) y paleta de colores (k-means).
@@ -50,6 +50,7 @@ El trabajo pesa algo más en **visión artificial** que en **ingeniería de IA**
 - Evaluación propia del sistema v2 con un conjunto de fotos de Unsplash.
 
 **Fuera (trabajo futuro, salvo que corrija un defecto):**
+- Medir el horizonte: fue el componente que más fallaba en la v1 (decisión del 2026-11-26).
 - Métricas de relación entre sujetos (jerarquía de tamaños, reparto del peso).
 - Comparación formal con la v1.
 - Comparación de modelos LLM.

@@ -38,12 +38,11 @@ Todas trabajan sobre la imagen reescalada de forma **uniforme** a un lado mayor 
 ## Líneas y dirección (`lineas_direccion_tool.py`) — la que necesita el ajuste
 
 Pipeline: gris → desenfoque gaussiano (σ = 2) → Canny (40/70) → Hough probabilístico → reparto en
-franjas angulares excluyentes (≤ 15° horizonte, 15–75° fuga, ≥ 75° descartadas).
+franjas angulares excluyentes (≤ 15° descartadas, 15–75° fuga, ≥ 75° descartadas).
 
 - **Punto de fuga:** votación exhaustiva y determinista entre todos los pares de líneas; `score` =
   fracción de líneas que apuntan al punto ganador. Un **modelo nulo** (`modelo_nulo_fuga.json`)
   da el score esperable por azar con n líneas.
-- **Horizonte:** el segmento casi horizontal más largo; publica ángulo con signo y longitud.
 
 Filtro de convergencia en la v1, y qué pasa con cada condición en la v2:
 
@@ -54,13 +53,15 @@ Filtro de convergencia en la v1, y qué pasa con cada condición en la v2:
 | Apertura del haz ≥ 89° | ¿Es una perspectiva? (semántica) | **Se elimina**: AUC 0,64, sensibilidad 29 %. Lo decide el VLM |
 
 Cambios de la v2:
-1. La aplicabilidad (hay perspectiva / hay horizonte) la decide el triaje, con definiciones
+1. La aplicabilidad (hay perspectiva) la decide el triaje, con definiciones
    concretas en el prompt.
 2. Se publica `score / score_nulo` como **fuerza de la convergencia** (AUC 0,91 en la v1).
-3. Horizonte: el corte de 14° era aplicabilidad → pasa al VLM; la longitud mínima (0,1517 de la
-   diagonal) se queda como validez (la línea elegida es un fragmento).
-4. No se toca ninguna constante del núcleo de consenso, así que `modelo_nulo_fuga.json` sigue
+3. No se toca ninguna constante del núcleo de consenso, así que `modelo_nulo_fuga.json` sigue
    valiendo (la guarda de `cargar_modelo_nulo()` lo comprueba).
+4. Sin horizonte, el límite inferior de 15° se **conserva**: forma parte de la banda 15–75° con
+   la que se simuló el modelo nulo (`banda_angular_grados`). En la v1 se llamaba
+   `UMBRAL_HORIZONTE_GRADOS`; al portarlo se renombra (por ejemplo `ANGULO_MIN_FUGA_GRADOS`).
+   Las líneas por debajo de 15° se descartan.
 5. *Opcional, decidir en la fase 1:* traducir el punto de fuga a composición (en qué tercio cae,
    dentro o fuera del encuadre, distancia al sujeto = líneas guía).
 

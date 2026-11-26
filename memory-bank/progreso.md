@@ -28,10 +28,10 @@ Se definen más adelante, pero **en el momento indicado**:
 | Qué | Cuándo | Notas |
 |---|---|---|
 | Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después |
-| Prompts del triaje | Al construir el triaje (fase 2) | Definiciones concretas de perspectiva y horizonte (ver `contextoActivo.md`) |
+| Prompts del triaje | Al construir el triaje (fase 2) | Definición concreta de perspectiva (qué cuenta como líneas que convergen) |
 | Recalibración de umbrales | Después de portar las herramientas (fase 1) | En el Mac, con fotos de calibración separadas de las de prueba |
 | Umbral bajo de YOLO para las cajas numeradas | Fase 1 o 2 | Cuántas cajas se dibujan sin saturar la imagen |
-| Conjunto de datos (Unsplash) | Fase 3 | **Volver a descargarlo todo por la API** (en la v1 parte fue manual). Decidir si son las mismas fotos o una selección nueva; añadir la anotación de organización; variantes degradadas a propósito (recortes, horizontes girados, desaturadas) |
+| Conjunto de datos (Unsplash) | Fase 3 | **Volver a descargarlo todo por la API** (en la v1 parte fue manual). Decidir si son las mismas fotos o una selección nueva; añadir la anotación de organización; variantes degradadas a propósito (recortes, desaturadas) |
 | Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
 | Interfaz gráfica | Al final, solo si sobra tiempo | Se puede adaptar la de Streamlit de la v1 |
 
@@ -59,3 +59,5 @@ OpenCV).
 | 2026-11-26 | Documentación con el patrón memory bank (Cline), en español |
 | 2026-11-26 | pytest y ruff aprobados y configurados (misma configuración que la v1) |
 | 2026-11-26 | Se versionan el memory bank y los pesos de la CNN |
+| 2026-11-26 | El usuario es el único anotador del conjunto de datos; la tutora lo aprueba |
+| 2026-11-26 | Fuera el horizonte: era el componente que más fallaba en la v1. Líneas = solo convergencia |
