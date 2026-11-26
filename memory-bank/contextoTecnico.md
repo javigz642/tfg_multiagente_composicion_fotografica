@@ -73,6 +73,9 @@ data/  outputs/    # fotos y salidas regenerables (no versionados)
 - `opencv-python` (lo trae ultralytics) y `opencv-contrib-python` conviven en el entorno y ambas
   escriben el módulo `cv2`. Funciona porque tienen **la misma versión**: si alguna vez difieren,
   pueden desaparecer los módulos de contrib (`cv2.saliency`).
+- **`gemini-3.5-flash-lite` ignora la temperatura** (y top-p y top-k), según la documentación de
+  Google; la semilla solo es de mejor esfuerzo. La reproducibilidad del LLM no se consigue
+  fijando parámetros, sino guardando sus respuestas.
 
 ## Problemas conocidos
 
