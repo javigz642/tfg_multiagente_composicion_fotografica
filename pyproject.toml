@@ -16,7 +16,6 @@ dependencies = [
 
 [project.scripts]
 kickoff = "tfg_multiagente_composicion_fotografica.main:kickoff"
-run_crew = "tfg_multiagente_composicion_fotografica.main:kickoff"
 plot = "tfg_multiagente_composicion_fotografica.main:plot"
 
 [build-system]
