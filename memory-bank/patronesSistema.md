@@ -60,10 +60,12 @@ contradecirlas). La garantía de "no solapar" la da la construcción, no el prom
 | Organización y sujetos | VLM, eligiendo entre cajas numeradas | Corrige los fallos de sujeto de la v1 |
 | Aplicabilidad de perspectiva | VLM | κ 0,77 frente a 0,34 |
 | Aplicabilidad del color | Umbral cromático, en código | El umbral gana: κ 0,91 frente a 0,74 |
-| Aplicabilidad de espacio, nitidez y composición | VLM (hay sujeto) + validez de SAM | Empate en los datos; decide la elección del sujeto |
-| Validez de cada medida | Código (modelo nulo, número mínimo de líneas, score de SAM) | Es estadística, no semántica |
+| Aplicabilidad de colocación, espacio negativo y separación | VLM (hay sujeto) | Empate en los datos; decide la elección del sujeto |
+| Validez de cada medida | Código (modelo nulo, número mínimo de líneas, score de SAM, textura mínima) | Es estadística, no semántica |
+| Lectura de cada cifra (etiqueta y detalle) | Código, con escalas calibradas (`metricas.md`) | En la v1 el LLM interpretaba las cifras con rangos escritos en el prompt |
 | Orden de prioridad | W según contexto, en código | Reproducible; permite análisis de sensibilidad |
-| Comprobación de citas | Código (verificador) | No se pide a un LLM que se autocorrija |
+| Cita y comprobación | Código: escribe cada cita y el verificador la compara carácter a carácter | En la v1 el LLM redondeaba al citar; no se pide a un LLM que se autocorrija |
+| Texto de "no se pudo medir" | Código, con el `motivo` de cada métrica | El LLM no explica por qué algo no se midió |
 
 El contexto de la CNN llega al VLM como dato: puede discrepar justificándolo, y la discrepancia se
 registra (es un resultado experimental), pero W lo fija siempre la CNN.
@@ -72,21 +74,22 @@ registra (es un resultado experimental), pero W lo fija siempre la CNN.
 
 Son dos preguntas distintas y nunca se mezclan:
 
-- **¿Es aplicable?** ¿Tiene sentido la regla en esta foto? → semántica → VLM (salvo el color).
+- **¿Es aplicable?** ¿Tiene sentido la regla en esta foto? → semántica → VLM (salvo el color, que
+  decide un umbral en código, y las reglas que aplican siempre; ver `aplica_si` en `metricas.md`).
 - **¿Es medible?** ¿La herramienta consiguió una medida fiable? → estadística → código.
 
 | Aplicable | Medible | Destino en el informe |
 |---|---|---|
 | Sí | Sí | Crítica medida, con cita |
-| Sí | No | "Aplicable, pero no se pudo medir", con el motivo |
-| No | — | No aparece (se registra si la herramienta midió algo fuerte: discrepancia) |
+| Sí | No | "Aplicable, pero no se pudo medir", con el motivo (lo escribe el código) |
+| No | — | No aparece. Si la métrica salió válida y con la etiqueta más alta de su escala, se registra como discrepancia |
 | Fuera del catálogo | — | Observaciones visuales no medidas (5b) |
 
 ## Varios sujetos (nivel imprescindible)
 
 El VLM clasifica la **organización** de la escena y el código mide según ella:
 
-| Organización | Tercios | Espacio negativo | Nitidez sujeto/fondo |
+| Organización | Colocación (tercios y centro) | Espacio negativo | Separación sujeto-fondo |
 |---|---|---|---|
 | ninguno | No aplica | No aplica | No aplica |
 | único | Ancla del sujeto | 1 − máscara | Máscara frente al resto |
@@ -94,19 +97,27 @@ El VLM clasifica la **organización** de la escena y el código mide según ella
 | varios (2–3) | Un ancla por sujeto | 1 − unión | Cada sujeto frente al fondo común |
 | patrón | No aplica | No aplica | No aplica (ritmo → observaciones 5b) |
 
+Las métricas por sujeto llevan identificador propio (`d_tercios_s1` … `_s3`); en «grupo» la
+unión cuenta como un único sujeto (`_s1`).
+
 Esquema de salida del triaje (borrador, se concreta en la fase 2):
 
 ```python
 class SujetoElegido(BaseModel):
     caja: int | None                 # nº de caja YOLO, o None si no está entre las detectadas
     caja_aprox: list[float] | None   # solo si caja es None (sujeto fuera de COCO)
-    descripcion: str
+    descripcion: str                 # también la recibe el agente técnico, para nombrar al sujeto
     papel: Literal["principal", "secundario"]
 
 class Sujetos(BaseModel):
     organizacion: Literal["ninguno", "unico", "grupo", "varios", "patron"]
     sujetos: list[SujetoElegido]     # vacío en "ninguno" y "patron"; máximo 3
     motivo: str
+
+class Triaje(BaseModel):
+    sujetos: Sujetos
+    hay_perspectiva: bool            # decide si aplica fuerza_convergencia (ver metricas.md)
+    motivo_perspectiva: str
 ```
 
 La coherencia (`unico` → 1 sujeto, `varios` → 2–3 con al menos un principal, `patron` → lista
@@ -117,8 +128,13 @@ vacía) la comprueba un validador de Pydantic, no el LLM.
 - **Cajas numeradas (Set-of-Mark prompting, Yang et al., 2023):** el VLM elige sujetos por número
   sobre la foto con las cajas dibujadas.
 - **Salidas estructuradas** en cada llamada al LLM; el Flow ramifica sobre campos, no sobre texto.
-- **Informe recomputable:** cada herramienta publica valores con los que un tercero puede rehacer
-  la cuenta, y una imagen de verificación.
+- **Regla de la ficha:** ninguna métrica se publica ni se cita sin ficha (qué mide, cuándo aplica,
+  cuándo es válida y cómo se lee). Hay un único registro de fichas en el código, del que salen
+  los prompts, los hechos y el verificador. Contrato y catálogo en `metricas.md`.
+- **El LLM no toca las cifras:** la etiqueta, el detalle, la cita y el motivo los calcula el
+  código; el agente técnico solo redacta.
+- **Informe recomputable:** cada herramienta publica, además de sus métricas, la evidencia con la
+  que un tercero puede rehacer la cuenta, y una imagen de verificación.
 - **Fallo ruidoso:** ante un parámetro ausente o desincronizado se lanza una excepción; nunca se
   cae en silencio a un valor por defecto (patrón heredado de la v1).
 

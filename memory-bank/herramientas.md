@@ -1,11 +1,13 @@
 # Herramientas de visión
 
-> Fichero de contexto adicional: detalle de cada herramienta, lo que hereda de la v1 y lo que
-> cambia en la v2. El código de la v1 está en
+> Fichero de contexto adicional: cómo calcula cada herramienta, lo que hereda de la v1 y lo que
+> cambia en la v2. **Qué publica** cada una (métricas, evidencia y contrato) está en
+> `metricas.md`. El código de la v1 está en
 > `../tfg_multiagente_fotografia_UAH/src/tfg_multiagente_fotografia/tools/`.
 
 Todas trabajan sobre la imagen reescalada de forma **uniforme** a un lado mayor fijo
-(`LADO_MAYOR_TRABAJO`), publican valores normalizados y guardan una imagen de verificación.
+(`LADO_MAYOR_TRABAJO`), publican sus métricas con el contrato común y su evidencia, y guardan una
+imagen de verificación.
 
 ## Percepción compartida (`shared_perception_tool.py`)
 
@@ -25,11 +27,16 @@ Todas trabajan sobre la imagen reescalada de forma **uniforme** a un lado mayor 
 - Su etiqueta selecciona la fila de pesos W (`pesos_contextuales.json` de la v1; "otro" → pesos
   uniformes). Los pesos son una hipótesis de diseño (Freeman, Präkel): defenderlos con análisis de
   sensibilidad.
+- Al portar W, la columna `espacio_aislamiento_sujeto` se renombra a `espacio_aislamiento` para
+  que coincida con las dimensiones del contrato (una guarda lo comprueba). Sin horizonte, hay que
+  revisar la fila de paisaje (líneas = 0,19): ahí la perspectiva casi nunca aplica.
 
 ## Composición espacial (`composicion_espacial_tool.py`)
 
 - `d_tercios`: distancia normalizada del ancla al punto fuerte más cercano. `d_centro`: al centro.
-  `patron_dominante`: tercios o centrada.
+  La v1 tenía además `patron_dominante` (tercios o centrada) y `margen_patron`: **desaparecen**,
+  porque `patron_dominante` nunca podía decir "ninguno". Lo cubren las etiquetas de `d_tercios` y
+  `d_centro`.
 - `d_equilibrio`: distancia del centro de masa del mapa de saliencia al centro del encuadre
   (métrica global, no depende del sujeto).
 - **v1:** ancla = centro de la caja. **v2:** ancla = **centroide de la máscara** de SAM; un ancla
@@ -55,7 +62,8 @@ Filtro de convergencia en la v1, y qué pasa con cada condición en la v2:
 Cambios de la v2:
 1. La aplicabilidad (hay perspectiva) la decide el triaje, con definiciones
    concretas en el prompt.
-2. Se publica `score / score_nulo` como **fuerza de la convergencia** (AUC 0,91 en la v1).
+2. Se publica `score / score_nulo` como **fuerza de la convergencia** (`fuerza_convergencia`;
+   AUC 0,91 en la v1).
 3. No se toca ninguna constante del núcleo de consenso, así que `modelo_nulo_fuga.json` sigue
    valiendo (la guarda de `cargar_modelo_nulo()` lo comprueba).
 4. Sin horizonte, el límite inferior de 15° se **conserva**: forma parte de la banda 15–75° con
@@ -69,21 +77,24 @@ Cambios de la v2:
 
 - Máscara del sujeto con SAM 2.1 base en CPU, a partir de la caja. Validez: `score ≥ 0,90` y
   relleno de la caja entre 0,20 y 0,95.
-- `ratio_espacio_negativo` = 1 − cobertura de la máscara.
-- `ratio_nitidez` = (var_figura − var_fondo) / (var_figura + var_fondo) de la varianza del
+- `espacio_negativo` (en la v1, `ratio_espacio_negativo`) = 1 − cobertura de la máscara.
+- `separacion_detalle` (en la v1, `ratio_nitidez`; se renombra porque mide densidad de detalle,
+  no enfoque) = (var_figura − var_fondo) / (var_figura + var_fondo) de la varianza del
   Laplaciano, con un margen erosionado en la frontera. Exige textura mínima
   (`VAR_LAPLACIANO_MIN` = 2594, sensibilidad 20 % en la v1: punto débil).
-- **v2:** SAM recibe varias cajas en una llamada; unión para el espacio negativo; nitidez por
+- **v2:** SAM recibe varias cajas en una llamada; unión para el espacio negativo; separación por
   sujeto frente al fondo común. La condición "la caja viene de YOLO" se sustituye por la elección
   del sujeto que hace el VLM.
 
 ## Luz y tono (`luz_tono_tool.py`)
 
-- **Exposición:** `media_L` y `std_L` del canal L de CIELAB en [0, 100]; recortes en sombras
-  (L < 5) y luces (L > 95).
+- **Exposición:** `luminosidad_media` y `contraste` (en la v1, `media_L` y `std_L`) del canal L
+  de CIELAB en [0, 100]; `recorte_sombras` (L < 5) y `recorte_luces` (L > 95).
 - **Color:** k-means (k = 5) sobre píxeles con saturación y valor ≥ 0,15; fusión de matices
-  cercanos; esquema monocromático, análogo o complementario según la dispersión de matices.
+  cercanos; `esquema_cromatico` monocromático, análogo o complementario según la dispersión de
+  matices. En la v2 se añade como detalle el nombre de los colores dominantes (nombres fijos en
+  código, a definir al portar).
 - **Aplicabilidad del color:** `RATIO_CROMATICO_MIN` = 0,17 (fracción de píxeles cromáticos). Se
   queda en código en la v2 (κ 0,91).
-- *A revisar en la fase 1:* la clave se lee solo de `media_L` (< 50 baja, > 50 alta); no hay una
-  etiqueta explícita **alta / media / baja** como describe el objetivo del proyecto.
+- La clave, que en la v1 solo se leía de `media_L` (< 50 baja, > 50 alta), pasa a tener tres
+  etiquetas (**baja / media / alta**) con umbrales de la recalibración (ver `metricas.md`).

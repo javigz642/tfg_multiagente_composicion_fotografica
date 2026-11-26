@@ -17,10 +17,13 @@ deciden qué reglas tienen sentido en cada foto y redactan la crítica citando c
 
 | Dimensión | Métricas | Técnica |
 |---|---|---|
-| Composición espacial | Regla de los tercios, equilibrio visual | Mapa de saliencia |
-| Líneas y dirección | Punto de fuga | Canny + Hough |
+| Composición espacial | Colocación del sujeto (tercios o centro), equilibrio visual | Máscara de SAM, mapa de saliencia |
+| Líneas y dirección | Convergencia hacia un punto de fuga | Canny + Hough |
 | Espacio y aislamiento | Espacio negativo, separación sujeto-fondo | SAM, varianza del Laplaciano |
-| Luz y tono | Clave tonal, paleta de colores | Histograma (CIELAB), k-means |
+| Luz y tono | Clave tonal, contraste, recortes, esquema de color | Histograma (CIELAB), k-means |
+
+Catálogo completo de métricas y cómo se lee cada una:
+[`memory-bank/metricas.md`](memory-bank/metricas.md).
 
 ## Arquitectura
 

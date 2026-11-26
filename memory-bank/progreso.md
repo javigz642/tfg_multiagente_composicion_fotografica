@@ -29,7 +29,7 @@ Se definen más adelante, pero **en el momento indicado**:
 |---|---|---|
 | Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después |
 | Prompts del triaje | Al construir el triaje (fase 2) | Definición concreta de perspectiva (qué cuenta como líneas que convergen) |
-| Recalibración de umbrales | Después de portar las herramientas (fase 1) | En el Mac, con fotos de calibración separadas de las de prueba |
+| Recalibración de umbrales | Después de portar las herramientas (fase 1) | En el Mac, con fotos de calibración separadas de las de prueba. Incluye `escalas_lectura.json` (las escalas de lectura de las 11 métricas; hasta entonces, provisionales) |
 | Umbral bajo de YOLO para las cajas numeradas | Fase 1 o 2 | Cuántas cajas se dibujan sin saturar la imagen |
 | Conjunto de datos (Unsplash) | Fase 3 | **Volver a descargarlo todo por la API** (en la v1 parte fue manual). Decidir si son las mismas fotos o una selección nueva; añadir la anotación de organización; variantes degradadas a propósito (recortes, desaturadas) |
 | Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
@@ -61,3 +61,5 @@ OpenCV).
 | 2026-11-26 | Se versionan el memory bank y los pesos de la CNN |
 | 2026-11-26 | El usuario es el único anotador del conjunto de datos; la tutora lo aprueba |
 | 2026-11-26 | Fuera el horizonte: era el componente que más fallaba en la v1. Líneas = solo convergencia |
+| 2026-11-26 | Contrato común de métricas (regla de la ficha; lectura, cita y motivo calculados en código) y catálogo de 11 métricas (`metricas.md`) |
+| 2026-11-26 | Se mantienen contraste y recortes; el alcance de luz y tono pasa a «exposición y color» |

@@ -30,17 +30,32 @@
   dependencias, login, despliegues, lanzar `crewai eval` sin permiso).
 - **Fuera el horizonte** (decisión del usuario): la dimensión de líneas mide solo la
   convergencia. El límite de 15° se conserva por el modelo nulo (ver `herramientas.md`).
+- **Contrato común de métricas y catálogo de 11 métricas** aprobados (`metricas.md`, importado en
+  `CLAUDE.md`). Contraste y recortes se mantienen, y `resumenProyecto.md` amplía luz y tono a
+  «exposición y color». Actualizados `patronesSistema.md`, `herramientas.md`, `progreso.md` y el
+  README.
 
 ## Próximos pasos
 
-1. **Fase 1 — herramientas:** portar las de la v1 con sus tests; ajuste de convergencia; varios
-   sujetos (nivel imprescindible). Ver `herramientas.md`.
+1. **Fase 1 — herramientas**, en este orden (ver `herramientas.md` y `metricas.md`):
+   1. El contrato en código (`Ficha`, `Metrica`, registro de fichas, carga y guarda de las
+      escalas) con sus tests.
+   2. Luz y tono (sus 5 fichas).
+   3. Líneas (ajuste de convergencia).
+   4. Saliencia y equilibrio.
+   5. CNN de contexto (decidir Grad-CAM) y W.
+   6. YOLO con todas las cajas numeradas (decidir el umbral bajo).
+   7. SAM con varios sujetos: colocación, espacio negativo y separación.
+   8. Recalibración, escalas de lectura incluidas.
 2. **Fase 2 — Flow y agentes.**
 
 ## Decisiones activas y consideraciones
 
 - La v1 (`../tfg_multiagente_fotografia_UAH`) es **solo referencia de lectura**: no se modifica.
 - Al portar la CNN hay que decidir si se conserva Grad-CAM (dependencia `grad-cam`).
+- **Propuesta pendiente de aprobación:** guardar cada respuesta del LLM junto al informe y medir
+  la estabilidad del triaje repitiéndolo sobre una muestra (la temperatura no se puede fijar; ver
+  `contextoTecnico.md`). Si se aprueba, pasa a las decisiones aplazadas de la fase 2.
 
 ## Aprendizajes de la v1 que conviene tener presentes
 

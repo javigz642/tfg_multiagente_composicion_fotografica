@@ -21,11 +21,15 @@ El trabajo pesa algo más en **visión artificial** que en **ingeniería de IA**
 
 ## Dimensiones que se miden
 
-1. **Composición espacial:** regla de los tercios y equilibrio visual (mapa de saliencia).
+1. **Composición espacial:** colocación del sujeto respecto a los tercios y al centro (máscara de
+   SAM) y equilibrio visual (mapa de saliencia).
 2. **Líneas y dirección:** convergencia hacia un punto de fuga (Canny + Hough).
 3. **Espacio y aislamiento:** espacio negativo y separación sujeto-fondo (SAM y varianza del
    Laplaciano).
-4. **Luz y tono:** clave tonal (histograma) y paleta de colores (k-means).
+4. **Luz y tono:** exposición, es decir, clave tonal, contraste y recortes en sombras y luces
+   (histograma de L*), y color: esquema cromático y sus colores dominantes (k-means).
+
+El catálogo completo (11 métricas) y su contrato están en `metricas.md`.
 
 ## Requisitos núcleo
 
