@@ -14,9 +14,10 @@ imagen de verificación.
 - **v1:** YOLO11m elige la caja de **más confianza** si supera 0,75; si no, el blob mayor del mapa
   de saliencia espectral (Otsu). Publica `bbox`, `fuente` (yolo, saliencia o sin_sujeto_claro) y
   el mapa de saliencia.
-- **v2:** YOLO publica **todas** las cajas por encima de un umbral bajo (a fijar), numeradas y
-  dibujadas sobre la foto para el triaje. El sujeto lo elige el VLM. La saliencia se mantiene para
-  el equilibrio visual y como alternativa.
+- **v2:** YOLO publica **todas** las cajas por encima de un umbral bajo (a fijar antes de anotar
+  la calibración), numeradas y dibujadas sobre la foto para el triaje. El sujeto lo elige el VLM
+  entre esas cajas; si no tiene caja, no se mide (límite declarado, ver `patronesSistema.md`). La
+  saliencia queda solo para el equilibrio visual: deja de ser la alternativa para el sujeto.
 
 ## Clasificador de contexto (`cnn_context.py`)
 
@@ -82,9 +83,17 @@ Cambios de la v2:
   no enfoque) = (var_figura − var_fondo) / (var_figura + var_fondo) de la varianza del
   Laplaciano, con un margen erosionado en la frontera. Exige textura mínima
   (`VAR_LAPLACIANO_MIN` = 2594, sensibilidad 20 % en la v1: punto débil).
-- **v2:** SAM recibe varias cajas en una llamada; unión para el espacio negativo; separación por
-  sujeto frente al fondo común. La condición "la caja viene de YOLO" se sustituye por la elección
-  del sujeto que hace el VLM.
+- **v2:** SAM recibe todas las cajas elegidas en una sola llamada (ultralytics 8.4.219 acepta N
+  cajas y calcula el embedding de la imagen una vez). Cada sujeto es la unión de las máscaras de
+  sus cajas; el espacio negativo usa la unión de todos y la separación mide cada sujeto frente al
+  fondo común. La condición "la caja viene de YOLO" se sustituye por la elección del sujeto que
+  hace el VLM.
+- **Validez de un grupo:** todas sus máscaras deben ser fiables. Castiga a los grupos grandes, y
+  además el relleno de la v1 es *área de la máscara / área de la caja* y cuenta lo que se sale de
+  la caja: una máscara que invade al vecino puede pasar de 0,95 aunque a la unión no le afecte. Se
+  empieza así y la tolerancia se decide con datos en la recalibración (ver `progreso.md`).
+- **Test al portarla:** la máscara de una caja debe ser idéntica sola y dentro de un lote. Si no
+  lo es, se llama a SAM caja a caja reutilizando el embedding (`set_image`).
 
 ## Luz y tono (`luz_tono_tool.py`)
 

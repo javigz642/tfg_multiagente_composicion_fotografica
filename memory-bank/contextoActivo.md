@@ -2,12 +2,24 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-11-26
+**Última actualización:** 2026-11-28
 
 ## Foco actual
 
 **Fase 0 cerrada** (5 commits subidos a GitHub el 2026-11-26). Lo siguiente es la
-**fase 1 (herramientas)**.
+**fase 1 (herramientas)**, empezando por el contrato en código (rama `feat/contrato-metricas`).
+
+## Cambios recientes (2026-11-28)
+
+- **Representación de los sujetos** (decisión del usuario, revisada con los datos de calibración
+  de la v1): un sujeto es la unión de una o más cajas de YOLO, y solo se miden los sujetos que
+  YOLO detecta (límite declarado para la memoria). Si el sujeto no tiene caja, sus reglas van a
+  «Aplicable, pero no se pudo medir». En la v1 el límite afectaba a 7 de 66 fotos con sujeto, y 6
+  de los 10 fallos de sujeto anotados eran fotos con varios elementos. Actualizados
+  `resumenProyecto.md`, `contextoProducto.md`, `patronesSistema.md`, `herramientas.md`,
+  `metricas.md` y `progreso.md`.
+- Anotados antes en `progreso.md` (2026-11-27 y 2026-11-28): una rama por tarea, dos imágenes
+  para el triaje, y calibración y test creados a la vez en la fase 1.
 
 ## Cambios recientes (2026-11-26)
 
@@ -44,10 +56,13 @@
    3. Líneas (ajuste de convergencia).
    4. Saliencia y equilibrio.
    5. CNN de contexto (decidir Grad-CAM) y W.
-   6. YOLO con todas las cajas numeradas (decidir el umbral bajo).
-   7. SAM con varios sujetos: colocación, espacio negativo y separación.
+   6. YOLO con todas las cajas numeradas (decidir el umbral bajo **antes de anotar la
+      calibración**).
+   7. SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio negativo
+      y separación, con el test del lote.
    8. Conjuntos de calibración y test: descarga por la API de Unsplash, separación aleatoria y
-      estratificada, test cerrado; marcar los sujetos de las fotos de calibración.
+      estratificada, test cerrado; escribir los criterios de organización y marcar los sujetos de
+      las fotos de calibración entre las cajas de YOLO (guardando coordenadas).
    9. Recalibración con el conjunto de calibración, escalas de lectura incluidas.
 2. **Fase 2 — Flow y agentes.**
 

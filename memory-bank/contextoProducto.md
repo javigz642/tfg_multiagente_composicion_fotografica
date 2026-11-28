@@ -7,7 +7,7 @@ verificable: puede inventar lo que no está en la imagen y no hay cifra con la q
 Este sistema obliga a que la crítica se apoye en **medidas reproducibles** y separa con claridad
 lo medido de lo que solo se percibe.
 
-## Qué problemas de la v1 resuelve
+## Qué problemas de la v1 resuelve (y cuál no)
 
 La v1 ya medía con herramientas clásicas, pero dejó tres fallos documentados que motivan la v2:
 
@@ -24,8 +24,15 @@ La v1 ya medía con herramientas clásicas, pero dejó tres fallos documentados 
    depende del sujeto hay empate. De ahí sale el reparto de decisiones de `patronesSistema.md`.
    Fuente: `../tfg_multiagente_fotografia_UAH/experimentos/resultados/aplicabilidad_vlm/`.
 2. **Elegía mal el sujeto:** tomaba la caja de YOLO con más confianza, y en 11 de 61 fotos no era
-   el protagonista.
-3. **No veía sujetos fuera de las 80 clases de COCO** (torres, faros, relojes, joyas).
+   el protagonista. De las 10 fotos que recoge la anotación A2, 6 tenían varios elementos. La v2
+   lo corrige: el VLM elige entre todas las cajas y admite grupos y varios sujetos.
+3. **No veía sujetos fuera de las 80 clases de COCO** (torres, faros, relojes, joyas). La v2 **no
+   lo resuelve**: es un límite declarado (2026-11-28). En vez de medir otro objeto, informa de que
+   el sujeto no se pudo medir. En la calibración de la v1 afectaba a 7 de las 66 fotos con sujeto:
+   6 sin ninguna caja (YOLO11m con confianza ≥ 0,25; por ejemplo, un árbol aislado o una joya) y 1
+   con caja, pero de otro objeto (el jarrón de una vela cuyo protagonista es el humo). Fuente:
+   `experimentos/resultados/calibracion/medidas_calibracion.csv` y
+   `experimentos/primera_campana/anotaciones/` de la v1.
 
 ## Cómo debe funcionar (visto desde fuera)
 

@@ -127,8 +127,12 @@ informe.
 
 - **Aplica si:** `hay_sujeto` = organización único, grupo o varios (triaje); `hay_perspectiva` =
   respuesta del triaje; `color_suficiente` = ratio de píxeles cromáticos ≥ 0,17 (código, κ 0,91).
-- **Máscara fiable:** score de SAM ≥ 0,90 y relleno de la caja entre 0,20 y 0,95. **Textura
-  mínima:** `VAR_LAPLACIANO_MIN` (punto débil heredado: sensibilidad del 20 % en la v1).
+- **Máscara fiable:** score de SAM ≥ 0,90 y relleno de la caja entre 0,20 y 0,95. En un sujeto
+  de varias cajas («grupo»), lo tienen que ser todas sus máscaras. Un sujeto **sin caja** no tiene
+  máscara: sus métricas no son válidas, y el motivo lo dice («El detector no reconoce este tipo de
+  sujeto (el faro), así que no se pudo medir su colocación»). Si algún sujeto no tiene caja,
+  `espacio_negativo` tampoco es válido, porque faltaría su área. **Textura mínima:**
+  `VAR_LAPLACIANO_MIN` (punto débil heredado: sensibilidad del 20 % en la v1).
 - **Detalle:** nombres de los colores fijos en código (se definen al portar luz y tono); la
   dirección del equilibrio, en 8 sectores de 45° y solo si no está "equilibrado".
 - **Por sujeto:** identificador `_s1` … `_s3`; en «grupo», la unión cuenta como un único sujeto.

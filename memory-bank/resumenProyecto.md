@@ -57,6 +57,9 @@ El catálogo completo (11 métricas) y su contrato están en `metricas.md`.
 **Fuera (trabajo futuro, salvo que corrija un defecto):**
 - Medir el horizonte: fue el componente que más fallaba en la v1 (decisión del 2026-11-26).
 - Métricas de relación entre sujetos (jerarquía de tamaños, reparto del peso).
+- Sujetos que YOLO no detecta (fuera de las 80 clases de COCO, o no detectados): es un **límite
+  declarado** (2026-11-28). El sistema lo informa como no medido y nunca mide otro objeto en su
+  lugar.
 - Comparación formal con la v1.
 - Comparación de modelos LLM.
 - Anclar los tercios a los ojos o la cara (pose).

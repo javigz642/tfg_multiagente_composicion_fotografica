@@ -57,7 +57,7 @@ contradecirlas). La garantía de "no solapar" la da la construcción, no el prom
 | Decisión | Quién | Por qué |
 |---|---|---|
 | Contexto y pesos W | CNN, en código | Determinista, medida en EVA, aportación propia de visión |
-| Organización y sujetos | VLM, eligiendo entre cajas numeradas | Corrige los fallos de sujeto de la v1 |
+| Organización y sujetos | VLM, eligiendo entre cajas numeradas | Corrige la elección del sujeto de la v1; solo elige entre lo que detecta YOLO (límite declarado) |
 | Aplicabilidad de perspectiva | VLM | κ 0,77 frente a 0,34 |
 | Aplicabilidad del color | Umbral cromático, en código | El umbral gana: κ 0,91 frente a 0,74 |
 | Aplicabilidad de colocación, espacio negativo y separación | VLM (hay sujeto) | Empate en los datos; decide la elección del sujeto |
@@ -100,12 +100,23 @@ El VLM clasifica la **organización** de la escena y el código mide según ella
 Las métricas por sujeto llevan identificador propio (`d_tercios_s1` … `_s3`); en «grupo» la
 unión cuenta como un único sujeto (`_s1`).
 
-Esquema de salida del triaje (borrador, se concreta en la fase 2):
+Un **sujeto es la unión de una o más cajas de YOLO**: una en «único» y «varios», dos o más en
+«grupo». Así las tres organizaciones con sujeto pasan por el mismo código: SAM recibe todas las
+cajas en una llamada y cada sujeto es la unión de las máscaras de sus cajas. Un grupo se mide con
+los miembros que YOLO detecta.
+
+**Sujeto sin caja (límite declarado, 2026-11-28).** Solo se miden los sujetos que YOLO detecta.
+Si el sujeto no tiene caja propia (un árbol aislado, una joya), su lista de cajas va vacía: sus
+reglas aplican, pero no son medibles, y van a «Aplicable, pero no se pudo medir» con el motivo
+que escribe el código. Nunca se mide otro objeto en su lugar, ni se responde «ninguno», que
+significa que la escena no tiene protagonista. En la calibración de la v1 pasaba en 7 de las 66
+fotos con sujeto (ver `contextoProducto.md`).
+
+Esquema de salida del triaje (se concreta en la fase 2):
 
 ```python
 class SujetoElegido(BaseModel):
-    caja: int | None                 # nº de caja YOLO, o None si no está entre las detectadas
-    caja_aprox: list[float] | None   # solo si caja es None (sujeto fuera de COCO)
+    cajas: list[int]                 # cajas YOLO cuya unión es el sujeto; [] si no tiene caja
     descripcion: str                 # también la recibe el agente técnico, para nombrar al sujeto
     papel: Literal["principal", "secundario"]
 
@@ -120,13 +131,27 @@ class Triaje(BaseModel):
     motivo_perspectiva: str
 ```
 
-La coherencia (`unico` → 1 sujeto, `varios` → 2–3 con al menos un principal, `patron` → lista
-vacía) la comprueba un validador de Pydantic, no el LLM.
+La coherencia la comprueba el código, no el LLM:
+
+| Organización | Sujetos | Cajas por sujeto |
+|---|---|---|
+| ninguno, patrón | 0 | — |
+| único | 1 (principal) | 0 o 1 |
+| grupo | 1 (principal) | 0, o 2 o más |
+| varios | 2–3 (al menos un principal) | 0 o 1 |
+
+Además, ninguna caja se repite. En «grupo» no vale una sola caja: sería medir a un miembro como si
+fuera el grupo. Estas reglas van en un validador de Pydantic; que cada número exista depende de las
+cajas de esa foto, así que lo comprueba el Flow.
 
 ## Patrones de diseño
 
 - **Cajas numeradas (Set-of-Mark prompting, Yang et al., 2023):** el VLM elige sujetos por número
   sobre la foto con las cajas dibujadas.
+- **El VLM solo toma decisiones discretas:** elige la organización y números de caja; nunca
+  escribe coordenadas. Gemini ignora la temperatura, así que unas coordenadas suyas cambiarían
+  entre ejecuciones y, con ellas, las máscaras y las cifras. Con la elección discreta, la misma
+  elección da exactamente las mismas cifras (R4).
 - **Salidas estructuradas** en cada llamada al LLM; el Flow ramifica sobre campos, no sobre texto.
 - **Regla de la ficha:** ninguna métrica se publica ni se cita sin ficha (qué mide, cuándo aplica,
   cuándo es válida y cómo se lee). Hay un único registro de fichas en el código, del que salen
@@ -147,3 +172,4 @@ vacía) la comprueba un validador de Pydantic, no el LLM.
 | Dos agentes con delegación ("pregunta al compañero") | Rompe el triaje ciego (R3) y la reproducibilidad |
 | Un solo VLM para todo | Se pierde la garantía de que lo medido y lo visto no se mezclan |
 | Umbral geométrico de apertura para la perspectiva | AUC 0,64; la aplicabilidad semántica pasa al VLM (ver `herramientas.md`) |
+| Caja aproximada dibujada por el VLM para sujetos que YOLO no detecta | Coordenadas no reproducibles (R4) y SAM con cajas imprecisas, sin validar. Queda como límite declarado (2026-11-28) |
