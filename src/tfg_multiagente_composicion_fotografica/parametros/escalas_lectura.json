@@ -1,0 +1,16 @@
+{
+  "version": "2026-11-28-provisional",
+  "provisional": true,
+  "escalas": {
+    "d_tercios": {"umbrales": [0.03, 0.08], "origen": "provisional, sin datos"},
+    "d_centro": {"umbrales": [0.08], "origen": "provisional, sin datos"},
+    "d_equilibrio": {"umbrales": [0.02, 0.14], "origen": "referencias de la v1"},
+    "fuerza_convergencia": {"umbrales": [1.5, 3.0], "origen": "ejemplo de metricas.md"},
+    "espacio_negativo": {"umbrales": [50.0, 80.0], "origen": "provisional, sin datos"},
+    "separacion_detalle": {"umbrales": [-0.2, 0.2], "origen": "provisional, sin datos"},
+    "luminosidad_media": {"umbrales": [35.0, 65.0], "origen": "provisional, sin datos"},
+    "contraste": {"umbrales": [15.0, 25.0], "origen": "provisional, sin datos"},
+    "recorte_sombras": {"umbrales": [1.0], "origen": "provisional, sin datos"},
+    "recorte_luces": {"umbrales": [1.0], "origen": "provisional, sin datos"}
+  }
+}
