@@ -64,10 +64,20 @@ class InformeHerramienta(BaseModel):
 
 - Un validador impide construir una métrica incoherente: válida sin valor o sin etiqueta, no
   válida sin motivo, etiqueta que no está en la ficha, sujeto en una métrica global o al revés.
-- Las categóricas se citan con su valor: `[esquema_cromatico = complementario]`.
-- `que_mide`, `unidad`, `decimales` y la regla del `detalle` se fijan al implementar cada ficha.
-- Ubicación prevista, como en la v1: los modelos y el registro de fichas en
-  `src/tfg_multiagente_composicion_fotografica/metricas.py`; las escalas en `parametros/`.
+- Las categóricas se citan con su valor: `[esquema_cromatico = complementario]`; su etiqueta es
+  el propio valor.
+- `que_mide`, `unidad`, `decimales` y la regla del `detalle` están escritos para las 11 fichas
+  (2026-11-28) y se revisan al portar cada herramienta.
+- **Implementado** (2026-11-28) en `src/tfg_multiagente_composicion_fotografica/metricas.py`; las
+  escalas en `parametros/escalas_lectura.json`. Convenciones fijadas al implementarlo:
+  - Las herramientas no construyen `Metrica` a mano: usan `medida()` (la etiqueta sale de la
+    escala) y `no_medida()` (sin cifra, con motivo).
+  - El `valor` se guarda en la unidad de la cita (`espacio_negativo` en %, no como fracción).
+  - Un valor **igual a un umbral** lleva la etiqueta superior. Con esta regla, la restricción de
+    colocación (≤ 1/6) es exacta.
+  - La cita nunca escribe `-0,00`: se escribe `0,00`.
+  - `evidencia` se declara `SerializeAsAny[BaseModel]`: sin ello, Pydantic la guarda vacía.
+  - Un informe no puede repetir el `id` de una métrica.
 
 ## Escalas de lectura
 
@@ -87,7 +97,11 @@ recalibración. Así, recalibrar solo toca ese fichero.
 - **Restricción de colocación:** el umbral de "cerca" de `d_tercios` y el de "centrado" de
   `d_centro` suman como mucho 1/6 de la diagonal, que es la distancia entre el centro y
   cualquier punto fuerte. Así no puede salir "cerca de un punto fuerte" y "centrado" a la vez.
-  Lo comprueba un test.
+  La comprueban la guarda al cargar y un test.
+- **Escalas provisionales** (aprobadas el 2026-11-28; solo `d_equilibrio` viene de la v1):
+  `d_tercios` [0,03; 0,08] · `d_centro` [0,08] · `d_equilibrio` [0,02; 0,14] ·
+  `fuerza_convergencia` [1,5; 3,0] · `espacio_negativo` [50; 80] % · `separacion_detalle`
+  [−0,2; 0,2] · `luminosidad_media` [35; 65] · `contraste` [15; 25] · recortes [1] %.
 - Hasta la recalibración se usan umbrales **provisionales**, marcados como tales (de la v1 donde
   existen). Ningún resultado de la memoria se produce con ellos.
 
