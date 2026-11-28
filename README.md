@@ -1,4 +1,4 @@
-# Sistema multiagente de crítica compositiva fotográfica
+# Sistema multiagente para el análisis de la composición fotográfica
 
 Trabajo de Fin de Grado — Grado en Ingeniería en Computadores, Universidad de Alcalá.
 **Autor:** Edison Javier Tayan Gualoto · **Tutora:** Sira Elena Palazuelos Cagigas.

@@ -5,6 +5,7 @@
 
 ## Identificación
 
+- **Título oficial:** Sistema multiagente para el análisis de la composición fotográfica.
 - **Trabajo de Fin de Grado** — Grado en Ingeniería en Computadores, Universidad de Alcalá.
 - **Autor:** Edison Javier Tayan Gualoto. **Tutora:** Sira Elena Palazuelos Cagigas.
 - **Versión:** v2 del sistema. Sustituye a la v1 (`../tfg_multiagente_fotografia_UAH`) en la

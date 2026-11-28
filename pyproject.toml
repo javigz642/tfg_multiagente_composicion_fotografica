@@ -1,7 +1,7 @@
 [project]
 name = "tfg_multiagente_composicion_fotografica"
 version = "0.1.0"
-description = "Sistema multiagente de crítica compositiva fotográfica con CrewAI (TFG, UAH)"
+description = "Sistema multiagente para el análisis de la composición fotográfica (TFG, UAH)"
 authors = [{ name = "Edison Javier Tayan Gualoto" }]
 requires-python = ">=3.10,<3.14"
 dependencies = [
