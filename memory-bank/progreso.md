@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | Pendiente |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tarea 1 de 9 hecha) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -15,11 +15,15 @@
 - `uv sync` crea el entorno; todas las dependencias importan (OpenCV contrib con saliencia, MPS
   disponible).
 - `uv run kickoff <foto>` ejecuta el Flow (solo valida la entrada) y deja traza en CrewAI AMP.
-- `uv run pytest`: 4 tests de la validación de entrada, en verde. `uv run ruff check`: sin avisos.
+- **Contrato de métricas** (fase 1, tarea 1): `metricas.py` con el registro de las 11 fichas,
+  `Metrica` con su validador, `id` y `cita` calculados, `InformeHerramienta`, y carga y guarda de
+  `parametros/escalas_lectura.json` (provisional).
+- `uv run pytest`: 66 tests en verde (4 de la entrada y 62 del contrato). `uv run ruff check`:
+  sin avisos.
 
 ## Qué falta
 
-Todo lo de las fases 1 a 4.
+Fase 1 desde la tarea 2 (luz y tono), y las fases 2 a 4.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -68,3 +72,4 @@ OpenCV).
 | 2026-11-27 | Una rama por tarea (`tipo/descripcion-corta`), creada y subida a GitHub por el usuario antes de empezar |
 | 2026-11-28 | Los conjuntos de calibración y test se crean a la vez en la fase 1, antes de recalibrar (separación aleatoria y estratificada; el test queda cerrado hasta la fase 3). En calibración, los sujetos los marca el usuario |
 | 2026-11-28 | Un sujeto es la unión de una o más cajas de YOLO («grupo» = varias). Solo se miden los sujetos que detecta YOLO (límite declarado): el VLM elige cajas y nunca da coordenadas; un sujeto sin caja va a «Aplicable, pero no se pudo medir». Revisado con la calibración de la v1: afecta a 7 de 66 fotos con sujeto |
+| 2026-11-28 | Contrato en código: las 11 fichas se registran de una vez; un valor igual a un umbral lleva la etiqueta superior; escalas provisionales aprobadas (`metricas.md`) |

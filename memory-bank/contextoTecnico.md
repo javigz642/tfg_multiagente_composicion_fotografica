@@ -59,6 +59,8 @@ Copiados de la v1 el 2026-11-26; los MD5 de YOLO y SAM coinciden con los de refe
 ```
 src/tfg_multiagente_composicion_fotografica/
   main.py          # Flow (AnalisisComposicionFlow) y scripts kickoff / plot
+  metricas.py      # contrato: fichas, métricas, informes y escalas de lectura
+  parametros/      # escalas_lectura.json (y, al portarlos, el modelo nulo y los pesos W)
   tools/           # herramientas de visión (fase 1)
 tests/             # tests de pytest
 models/            # pesos de YOLO, SAM y la CNN

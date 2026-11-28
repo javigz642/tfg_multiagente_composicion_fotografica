@@ -6,8 +6,18 @@
 
 ## Foco actual
 
-**Fase 0 cerrada** (5 commits subidos a GitHub el 2026-11-26). Lo siguiente es la
-**fase 1 (herramientas)**, empezando por el contrato en código (rama `feat/contrato-metricas`).
+**Fase 1 (herramientas), tarea 1 hecha:** el contrato de métricas en código, en la rama
+`feat/contrato-metricas`. Falta que el usuario haga los commits. Lo siguiente es la tarea 2
+(luz y tono), en su propia rama.
+
+## Cambios recientes (2026-11-28, contrato en código)
+
+- `metricas.py`: `Dimension`, `Ficha`, `Metrica` (validador de coherencia; `id` y `cita` como
+  campos calculados), `InformeHerramienta` (evidencia con `SerializeAsAny` e ids únicos),
+  registro `FICHAS` con las 11 fichas, `medida()` y `no_medida()`, y `cargar_escalas()` con su
+  guarda (incluida la restricción de colocación).
+- `parametros/escalas_lectura.json`: escalas provisionales aprobadas (ver `metricas.md`).
+- `tests/test_metricas.py`: 62 tests rápidos. Total 66, en verde; ruff sin avisos.
 
 ## Cambios recientes (2026-11-28)
 
@@ -50,9 +60,10 @@
 ## Próximos pasos
 
 1. **Fase 1 — herramientas**, en este orden (ver `herramientas.md` y `metricas.md`):
-   1. El contrato en código (`Ficha`, `Metrica`, registro de fichas, carga y guarda de las
-      escalas) con sus tests.
-   2. Luz y tono (sus 5 fichas).
+   1. ~~El contrato en código (`Ficha`, `Metrica`, registro de fichas, carga y guarda de las
+      escalas) con sus tests.~~ Hecho (2026-11-28).
+   2. Luz y tono (sus 5 fichas, ya registradas: falta la herramienta y revisar `que_mide`,
+      `unidad` y `decimales`).
    3. Líneas (ajuste de convergencia).
    4. Saliencia y equilibrio.
    5. CNN de contexto (decidir Grad-CAM) y W.
