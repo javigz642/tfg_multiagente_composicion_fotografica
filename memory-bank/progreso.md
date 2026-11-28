@@ -5,9 +5,9 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible) | Tests en verde con imágenes sintéticas y reales | Pendiente |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | Pendiente |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
-| 3 | Evaluación: conjunto de datos, criterios, anotación, ejecuciones | Criterios medidos y resultados guardados | Pendiente |
+| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
 
 ## Qué funciona
@@ -29,9 +29,9 @@ Se definen más adelante, pero **en el momento indicado**:
 |---|---|---|
 | Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después. A tener en cuenta: medir con fotos de prueba que no se hayan usado para calibrar y dar intervalos de confianza de κ; anotar cada foto **antes** de ver la salida del sistema; `crewai eval` (un LLM como juez) sirve de comprobación, no de evaluación principal |
 | Prompts del triaje | Al construir el triaje (fase 2) | Definición concreta de perspectiva (qué cuenta como líneas que convergen). **Apunte (2026-11-27): pasar dos imágenes al VLM**, la original limpia y la misma con las cajas numeradas. Motivos: el κ 0,77 de perspectiva de la v1 se midió con la original sin cajas (`aplicabilidad_vlm.py`), y las cajas tapan contenido y añaden bordes rectos que meten ruido al juzgar la perspectiva. En el prompt, nombrar cada imagen («1: original; 2: con cajas, solo para elegir sujetos por su número»); mismo tamaño en las dos para que `caja_aprox` coincida con las coordenadas de YOLO; cajas de trazo fino. En 5b, solo la original |
-| Recalibración de umbrales | Después de portar las herramientas (fase 1) | En el Mac, con fotos de calibración separadas de las de prueba. Incluye `escalas_lectura.json` (las escalas de lectura de las 11 métricas; hasta entonces, provisionales) |
+| Recalibración de umbrales | Al final de la fase 1, después de portar las herramientas y de crear los conjuntos | En el Mac y **solo con el conjunto de calibración**. Incluye `escalas_lectura.json` (las escalas de lectura de las 11 métricas; hasta entonces, provisionales). **Los sujetos los marca el usuario** (organización y cajas) en las fotos de calibración: el triaje no existe hasta la fase 2, y así las escalas que dependen del sujeto (`d_tercios`, `d_centro`, `espacio_negativo`, `separacion_detalle`) no arrastran los errores del VLM (2026-11-28) |
 | Umbral bajo de YOLO para las cajas numeradas | Fase 1 o 2 | Cuántas cajas se dibujan sin saturar la imagen |
-| Conjunto de datos (Unsplash) | Fase 3 | **Volver a descargarlo todo por la API** (en la v1 parte fue manual). Decidir si son las mismas fotos o una selección nueva; añadir la anotación de organización; variantes degradadas a propósito (recortes, desaturadas) |
+| Conjunto de datos (Unsplash) | Descarga y separación: fase 1, **antes de la recalibración**. Anotación del test: fase 3 | **Volver a descargarlo todo por la API** (en la v1 parte fue manual). Decidir si son las mismas fotos o una selección nueva; añadir la anotación de organización; variantes degradadas a propósito (recortes, desaturadas). **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta |
 | Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
 | Interfaz gráfica | Al final, solo si sobra tiempo | Se puede adaptar la de Streamlit de la v1 |
 
@@ -64,3 +64,4 @@ OpenCV).
 | 2026-11-26 | Contrato común de métricas (regla de la ficha; lectura, cita y motivo calculados en código) y catálogo de 11 métricas (`metricas.md`) |
 | 2026-11-26 | Se mantienen contraste y recortes; el alcance de luz y tono pasa a «exposición y color» |
 | 2026-11-27 | Una rama por tarea (`tipo/descripcion-corta`), creada y subida a GitHub por el usuario antes de empezar |
+| 2026-11-28 | Los conjuntos de calibración y test se crean a la vez en la fase 1, antes de recalibrar (separación aleatoria y estratificada; el test queda cerrado hasta la fase 3). En calibración, los sujetos los marca el usuario |

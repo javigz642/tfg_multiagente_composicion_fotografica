@@ -46,7 +46,9 @@
    5. CNN de contexto (decidir Grad-CAM) y W.
    6. YOLO con todas las cajas numeradas (decidir el umbral bajo).
    7. SAM con varios sujetos: colocación, espacio negativo y separación.
-   8. Recalibración, escalas de lectura incluidas.
+   8. Conjuntos de calibración y test: descarga por la API de Unsplash, separación aleatoria y
+      estratificada, test cerrado; marcar los sujetos de las fotos de calibración.
+   9. Recalibración con el conjunto de calibración, escalas de lectura incluidas.
 2. **Fase 2 — Flow y agentes.**
 
 ## Decisiones activas y consideraciones
