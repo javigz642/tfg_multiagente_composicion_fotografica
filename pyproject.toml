@@ -57,7 +57,7 @@ dev = [
 #   uv run pytest -m ""            -> todo
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tests"]
+pythonpath = ["tests", "experimentos"]
 addopts = ["--strict-markers", "-m", "not integracion and not api"]
 markers = [
     "integracion: recorre fotos reales con los modelos (YOLO, SAM, CNN); lento",
