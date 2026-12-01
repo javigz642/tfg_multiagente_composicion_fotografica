@@ -6,11 +6,28 @@
 
 ## Foco actual
 
-**Conjunto de datos (tarea 8 de la fase 1, adelantada), hecho**, en la rama
-`feat/conjunto-datos`: 200 fotos descargadas, repartidas con `SEMILLA = 2026` (100 en
-`data/calibracion/`, 100 en `data/test/`) y `comprobar` correcto (2026-12-01). Falta que el
-usuario haga los commits. Lo siguiente es la tarea 2 (luz y tono), ya con fotos reales de
-calibración. El test queda cerrado hasta la fase 3.
+**Tarea 2 de la fase 1, luz y tono: hecha**, en la rama `feat/luz-tono`. Falta que el usuario
+haga los commits y el PR. Lo siguiente es la tarea 3 (líneas, ajuste de convergencia), en su
+propia rama.
+
+El conjunto de datos (tarea 8, adelantada) está terminado y fusionado en `main` (PR #2): 200
+fotos repartidas con `SEMILLA = 2026`, 100 en `data/calibracion/` y 100 en `data/test/`. El test
+queda cerrado hasta la fase 3.
+
+## Cambios recientes (2026-12-01, luz y tono)
+
+- `tools/luz_tono.py`: `analizar_luz_tono(ruta) -> InformeHerramienta` con las 5 métricas y
+  `EvidenciaLuzTono`. Cálculo del color portado sin tocar; detalles y cambios en
+  `herramientas.md`.
+- Decisiones aprobadas por el usuario: (a) sin color suficiente, `esquema_cromatico` no se
+  publica; (b) nombres de los colores en 12 sectores de 30°; (c) nuevo `que_mide` de
+  `esquema_cromatico`; (d) CIELAB en coma flotante.
+- Piezas comunes nuevas: `tools/imagen.py` y `tools/verificacion.py` (panel oscuro detrás del
+  texto, para que se lea sobre fondos claros).
+- Tests: `tests/test_luz_tono.py` (23 rápidos con lienzos sintéticos + integración con las 100
+  fotos de calibración, analizadas dos veces para comprobar el determinismo),
+  `tests/test_imagen.py` (3), `tests/ayudas.py` y `tests/conftest.py`. En total, 100 rápidos y
+  100 de integración, en verde; ruff sin avisos.
 
 ## Cambios recientes (2026-12-01, conjunto de datos)
 
@@ -76,8 +93,7 @@ calibración. El test queda cerrado hasta la fase 3.
 1. **Fase 1 — herramientas**, en este orden (ver `herramientas.md` y `metricas.md`):
    1. ~~El contrato en código (`Ficha`, `Metrica`, registro de fichas, carga y guarda de las
       escalas) con sus tests.~~ Hecho (2026-11-28).
-   2. Luz y tono (sus 5 fichas, ya registradas: falta la herramienta y revisar `que_mide`,
-      `unidad` y `decimales`).
+   2. ~~Luz y tono.~~ Hecha (2026-12-01).
    3. Líneas (ajuste de convergencia).
    4. Saliencia y equilibrio.
    5. CNN de contexto (decidir Grad-CAM) y W.
@@ -96,6 +112,10 @@ calibración. El test queda cerrado hasta la fase 3.
 
 - La v1 (`../tfg_multiagente_fotografia_UAH`) es **solo referencia de lectura**: no se modifica.
 - Al portar la CNN hay que decidir si se conserva Grad-CAM (dependencia `grad-cam`).
+- **Para la recalibración (tarea 9), sin tocar nada antes:** en calibración, 21 de 100 fotos
+  quedan por debajo de `RATIO_CROMATICO_MIN` (heredado de la v1, κ 0,91), y «complementario» sale
+  en 33 de las 79 con color. Son datos descriptivos; la aplicabilidad del color no se anota en
+  calibración.
 - **Propuesta pendiente de aprobación:** guardar cada respuesta del LLM junto al informe y medir
   la estabilidad del triaje repitiéndolo sobre una muestra (la temperatura no se puede fijar; ver
   `contextoTecnico.md`). Si se aprueba, pasa a las decisiones aplazadas de la fase 2.

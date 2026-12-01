@@ -147,8 +147,16 @@ informe.
   sujeto (el faro), así que no se pudo medir su colocación»). Si algún sujeto no tiene caja,
   `espacio_negativo` tampoco es válido, porque faltaría su área. **Textura mínima:**
   `VAR_LAPLACIANO_MIN` (punto débil heredado: sensibilidad del 20 % en la v1).
-- **Detalle:** nombres de los colores fijos en código (se definen al portar luz y tono); la
-  dirección del equilibrio, en 8 sectores de 45° y solo si no está "equilibrado".
+- **Detalle:** nombres de los colores, 12 sectores de 30° fijos en código (ver
+  `herramientas.md`); la dirección del equilibrio, en 8 sectores de 45° y solo si no está
+  "equilibrado".
+- **Color insuficiente:** si no se cumple `color_suficiente`, la herramienta no publica
+  `esquema_cromatico` y lo indica en su evidencia (`color_suficiente = False`). No es una
+  métrica «no medida»: la regla no aplica y no aparece en el informe (2026-12-01).
+- **Fichas de luz y tono revisadas al portar** (2026-12-01): solo cambia el `que_mide` de
+  `esquema_cromatico`, que aclara que cuenta las zonas con color, sin blancos, grises ni negros
+  (en la v1, «monocromático» se confundía con blanco y negro), y su `detalle`. Las otras cuatro
+  quedan como estaban.
 - **Por sujeto:** identificador `_s1` … `_s3`; en «grupo», la unión cuenta como un único sujeto.
 
 Recuento: 8 globales y 3 por sujeto. Son máximos, porque la perspectiva y el color pueden no

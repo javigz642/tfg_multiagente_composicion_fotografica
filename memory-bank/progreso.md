@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tarea 1 y conjunto de datos hechos) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1, 2 y conjunto de datos hechos) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -18,12 +18,19 @@
 - **Contrato de métricas** (fase 1, tarea 1): `metricas.py` con el registro de las 11 fichas,
   `Metrica` con su validador, `id` y `cita` calculados, `InformeHerramienta`, y carga y guarda de
   `parametros/escalas_lectura.json` (provisional).
-- `uv run pytest`: 66 tests en verde (4 de la entrada y 62 del contrato). `uv run ruff check`:
-  sin avisos.
+- **Conjunto de datos** (fase 1, tarea 8, adelantada; fusionado en `main` con el PR #2): 200
+  fotos, 100 en `data/calibracion/` y 100 en `data/test/` (cerrado hasta la fase 3), con
+  `experimentos/conjunto_datos.py` y su `comprobar` correcto.
+- **Luz y tono** (fase 1, tarea 2): `tools/luz_tono.py` publica las 5 métricas con el contrato
+  y su evidencia, y guarda la imagen de verificación en `outputs/verificacion/luz_tono/`.
+  Determinista en las 100 fotos de calibración.
+- `uv run pytest`: 100 tests rápidos en verde (4 de la entrada, 62 del contrato, 8 del conjunto
+  de datos, 3 de la imagen y 23 de luz y tono). `uv run pytest -m integracion`: 100 (luz y tono
+  en las fotos de calibración). `uv run ruff check`: sin avisos.
 
 ## Qué falta
 
-Fase 1 desde la tarea 2 (luz y tono), y las fases 2 a 4.
+Fase 1 desde la tarea 3 (líneas), y las fases 2 a 4.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -35,7 +42,7 @@ Se definen más adelante, pero **en el momento indicado**:
 | Prompts del triaje | Al construir el triaje (fase 2) | Definición concreta de perspectiva (qué cuenta como líneas que convergen). **Apunte (2026-11-27): pasar dos imágenes al VLM**, la original limpia y la misma con las cajas numeradas. Motivos: el κ 0,77 de perspectiva de la v1 se midió con la original sin cajas (`aplicabilidad_vlm.py`), y las cajas tapan contenido y añaden bordes rectos que meten ruido al juzgar la perspectiva. En el prompt, nombrar cada imagen («1: original; 2: con cajas, solo para elegir sujetos por su número»); mismo tamaño en las dos, para que cada caja señale el mismo contenido en la original; cajas de trazo fino. En 5b, solo la original. **Sujeto sin caja (2026-11-28):** una caja solo vale si contiene al sujeto entero; si el sujeto no tiene caja propia, su lista va vacía, y nunca se elige una caja solo porque exista. Es el caso trampa: en la calibración de la v1, YOLO daba caja de otro objeto en 1 foto con sujeto (el jarrón de una vela cuyo protagonista es el humo) y en 2 de arquitectura sin sujeto (un coche y una bicicleta delante del edificio) |
 | Recalibración de umbrales | Al final de la fase 1, después de portar las herramientas y de crear los conjuntos | En el Mac y **solo con el conjunto de calibración**. Incluye `escalas_lectura.json` (las escalas de lectura de las 11 métricas; hasta entonces, provisionales). **Los sujetos los marca el usuario** (organización y cajas) en las fotos de calibración: el triaje no existe hasta la fase 2, y así las escalas que dependen del sujeto (`d_tercios`, `d_centro`, `espacio_negativo`, `separacion_detalle`) no arrastran los errores del VLM (2026-11-28). **Al marcar (2026-11-28):** elegir entre las cajas de YOLO, igual que el sistema, o «sin caja»; guardar las **coordenadas** de cada caja, no su número, que cambia con el umbral; y escribir antes los criterios de organización (frontera entre grupo, varios y patrón) para usar el mismo texto en el prompt del triaje. **Validez en grupo:** empezar exigiendo todas las máscaras fiables, contar cuántas fotos de grupo quedan sin medir y decidir la tolerancia con esos datos |
 | Umbral bajo de YOLO para las cajas numeradas | Fase 1, **antes de anotar la calibración** (2026-11-28) | Cuántas cajas se dibujan sin saturar la imagen. Decide también cuántos sujetos se quedan sin caja, es decir, el alcance del límite declarado: en la calibración de la v1, con 0,25, 26 de 100 fotos no tenían ninguna caja (6 de ellas con sujeto) |
-| Conjunto de datos (Unsplash) | Descarga y separación: fase 1, **antes de la recalibración** (en curso desde el 2026-12-01; diseño en `conjuntoDatos.md`). Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta |
+| Conjunto de datos (Unsplash) | Descarga y separación: **hechas** (2026-12-01; diseño en `conjuntoDatos.md`). Anotación de calibración: fase 1, después de portar YOLO. Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta |
 | Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
 | Interfaz gráfica | Al final, solo si sobra tiempo | Se puede adaptar la de Streamlit de la v1 |
 
@@ -44,7 +51,8 @@ Se definen más adelante, pero **en el momento indicado**:
 Métricas de relación entre sujetos · comparación formal con la v1 · comparación de modelos ·
 anclar los tercios a ojos o cara · reentrenar la CNN · subgrupos dentro de «varios» (una pareja
 y su perro) · sujetos que YOLO no detecta (un detector de vocabulario abierto mantendría la
-elección discreta entre cajas).
+elección discreta entre cajas) · nombrar marrones y tonos de piel usando también la
+luminosidad y la saturación de cada matiz dominante (hoy salen «naranja»).
 
 ## Problemas conocidos
 
@@ -76,3 +84,4 @@ OpenCV).
 | 2026-12-01 | Se adelanta el conjunto de datos a luz y tono. Selección nueva de 200 fotos (100 calibración, 100 test) con una matriz de 50 filas × 4, estratificada por fila; nombres neutros; fotos de la v1 excluidas (`conjuntoDatos.md`) |
 | 2026-12-01 | Claude elige las fotos aplicando los criterios (el usuario lo delega); descartes registrados en `data/seleccion.json` |
 | 2026-12-01 | En calibración se anota también «hay perspectiva: sí/no», para calibrar `fuerza_convergencia` donde aplica. Las variantes degradadas no se guardan |
+| 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

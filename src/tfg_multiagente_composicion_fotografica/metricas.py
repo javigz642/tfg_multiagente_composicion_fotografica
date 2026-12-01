@@ -260,11 +260,17 @@ FICHAS: dict[str, Ficha] = _registrar(
         aplica_si="color_suficiente",
         por_sujeto=False,
         tipo="categorica",
-        que_mide="Relación entre los colores dominantes de la foto en la rueda de color.",
+        que_mide=(
+            "Relación entre los colores dominantes de las zonas con color de la foto (sin "
+            "contar blancos, grises ni negros) en la rueda de color."
+        ),
         unidad="",
         decimales=0,
         etiquetas=("monocromático", "análogo", "complementario", "otro"),
-        detalle="Nombres de los colores dominantes.",
+        detalle=(
+            "Nombres de los colores dominantes, de más a menos peso: el sector de 30° del "
+            "círculo de color en el que cae cada matiz (rojo, naranja, amarillo…)."
+        ),
     ),
 )
 

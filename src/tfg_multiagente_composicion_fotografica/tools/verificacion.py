@@ -1,0 +1,79 @@
+"""Imágenes de verificación: una copia de la foto con las marcas de cada herramienta.
+
+Cada herramienta guarda la suya en `outputs/verificacion/<herramienta>/`, para que un tercero
+compruebe a ojo lo que se ha medido. Las primitivas de dibujo se añaden según las necesitan
+las herramientas.
+"""
+
+import unicodedata
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+RAIZ_PROYECTO = Path(__file__).resolve().parents[3]
+VERIFICACION_PATH = RAIZ_PROYECTO / "outputs" / "verificacion"
+
+# Colores en BGR
+BLANCO = (255, 255, 255)
+GRIS = (150, 150, 150)
+
+FUENTE = cv2.FONT_HERSHEY_SIMPLEX
+OPACIDAD_FONDO_TEXTO = 0.35  # brillo que conserva la foto debajo del texto
+
+
+def solo_ascii(texto: str) -> str:
+    """Quita las tildes: la fuente de OpenCV solo dibuja ASCII y escribiría '?' en su lugar."""
+    descompuesto = unicodedata.normalize("NFKD", texto)
+    return descompuesto.encode("ascii", "ignore").decode("ascii")
+
+
+class CapaVerificacion:
+    """Copia de la imagen sobre la que se dibuja. Nunca modifica la imagen que recibe."""
+
+    def __init__(self, ruta_imagen, herramienta: str, img: np.ndarray):
+        self.ruta_imagen = Path(ruta_imagen)
+        self.carpeta = VERIFICACION_PATH / herramienta
+        self.img = img.copy()
+        self.alto, self.ancho = self.img.shape[:2]
+        menor = min(self.ancho, self.alto)
+        self.grosor = max(1, int(menor * 0.003))
+        self.escala = max(0.4, menor * 0.0009)
+
+    def rectangulo(self, p1, p2, color, relleno: bool = False) -> None:
+        grosor = cv2.FILLED if relleno else self.grosor
+        cv2.rectangle(self.img, _px(p1), _px(p2), color, grosor)
+
+    def texto(self, lineas: list[tuple[str, tuple]], y_inicial: int = 0) -> None:
+        """Bloque de líneas (texto, color) arriba a la izquierda, sobre un panel oscuro."""
+        margen = 10
+        alto_linea = int(32 * self.escala)
+        lineas = [(solo_ascii(contenido), color) for contenido, color in lineas]
+
+        # Se oscurece el fondo del bloque para que el texto se lea también sobre zonas claras.
+        ancho_texto = max(
+            cv2.getTextSize(contenido, FUENTE, self.escala, self.grosor)[0][0]
+            for contenido, _ in lineas
+        )
+        x_fin = min(self.ancho, ancho_texto + 2 * margen)
+        y_fin = min(self.alto, y_inicial + alto_linea * len(lineas) + 2 * margen)
+        fondo = self.img[y_inicial:y_fin, :x_fin]
+        fondo[:] = (fondo * OPACIDAD_FONDO_TEXTO).astype(np.uint8)
+
+        for i, (contenido, color) in enumerate(lineas):
+            origen = (margen, y_inicial + margen + alto_linea * (i + 1) - alto_linea // 4)
+            cv2.putText(
+                self.img, contenido, origen, FUENTE, self.escala, color, self.grosor, cv2.LINE_AA
+            )
+
+    def guardar(self, sufijo: str) -> str:
+        """Guarda la imagen como `<foto>_<sufijo>.png` y devuelve su ruta."""
+        self.carpeta.mkdir(parents=True, exist_ok=True)
+        destino = self.carpeta / f"{self.ruta_imagen.stem}_{sufijo}.png"
+        cv2.imwrite(str(destino), self.img)
+        return str(destino)
+
+
+def _px(p) -> tuple[int, int]:
+    """OpenCV exige coordenadas enteras."""
+    return (int(p[0]), int(p[1]))

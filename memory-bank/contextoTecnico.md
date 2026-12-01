@@ -62,7 +62,10 @@ src/tfg_multiagente_composicion_fotografica/
   metricas.py      # contrato: fichas, métricas, informes y escalas de lectura
   parametros/      # escalas_lectura.json (y, al portarlos, el modelo nulo y los pesos W)
   tools/           # herramientas de visión (fase 1)
-tests/             # tests de pytest
+    imagen.py        # carga y reescalado al lado de trabajo (1024 px)
+    verificacion.py  # imágenes de verificación → outputs/verificacion/<herramienta>/
+    luz_tono.py      # exposición y esquema cromático
+tests/             # tests de pytest (ayudas.py y conftest.py: fotos de calibración y limpieza)
 models/            # pesos de YOLO, SAM y la CNN
 memory-bank/       # este memory bank
 data/  outputs/    # fotos y salidas regenerables (no versionados)
