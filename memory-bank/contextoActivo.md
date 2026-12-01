@@ -6,9 +6,9 @@
 
 ## Foco actual
 
-**Tarea 2 de la fase 1, luz y tono: hecha**, en la rama `feat/luz-tono`. Falta que el usuario
-haga los commits y el PR. Lo siguiente es la tarea 3 (líneas, ajuste de convergencia), en su
-propia rama.
+**Tarea 2 de la fase 1, luz y tono: hecha**, en la rama `feat/luz-tono` (commits subidos; se
+fusiona con su PR). Lo siguiente es la tarea 3 (líneas, ajuste de convergencia), en su propia
+rama.
 
 El conjunto de datos (tarea 8, adelantada) está terminado y fusionado en `main` (PR #2): 200
 fotos repartidas con `SEMILLA = 2026`, 100 en `data/calibracion/` y 100 en `data/test/`. El test
