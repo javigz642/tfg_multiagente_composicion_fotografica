@@ -95,15 +95,44 @@ Cambios de la v2:
 - **Test al portarla:** la máscara de una caja debe ser idéntica sola y dentro de un lote. Si no
   lo es, se llama a SAM caja a caja reutilizando el embedding (`set_image`).
 
-## Luz y tono (`luz_tono_tool.py`)
+## Luz y tono (`tools/luz_tono.py`) — portada (2026-12-01)
 
 - **Exposición:** `luminosidad_media` y `contraste` (en la v1, `media_L` y `std_L`) del canal L
   de CIELAB en [0, 100]; `recorte_sombras` (L < 5) y `recorte_luces` (L > 95).
+  **Cambio de la v2:** la conversión a CIELAB se hace en coma flotante (la v1 la hacía en 8 bits
+  y reescalaba por 255): L* sale directamente en [0, 100], sin el escalón de 0,4. Aplica la gamma
+  de sRGB (gris 128 → L* 53,6).
 - **Color:** k-means (k = 5) sobre píxeles con saturación y valor ≥ 0,15; fusión de matices
   cercanos; `esquema_cromatico` monocromático, análogo o complementario según la dispersión de
-  matices. En la v2 se añade como detalle el nombre de los colores dominantes (nombres fijos en
-  código, a definir al portar).
+  matices. **Todo el cálculo del color se porta sin tocar** (filtro, k-means sobre el círculo
+  unidad ponderado por S × V, submuestreo de paso fijo, fusión a 15°, peso mínimo 0,05, redondeo
+  del matiz a 1 decimal y cortes 30° / 60° / 180° ± 30°): con él se calibraron
+  `RATIO_CROMATICO_MIN` y los cortes. El HSV sigue en 8 bits.
+- **Nombres de los colores** (detalle de `esquema_cromatico`): 12 sectores de 30° centrados en
+  0°, 30°, 60°… (rojo, naranja, amarillo, verde lima, verde, verde azulado, cian, azul celeste,
+  azul, violeta, magenta, rosa). Un matiz en el límite va al sector siguiente. Se escriben de más
+  a menos peso y sin repetir («naranja y azul»). **Límite declarado:** solo nombran el matiz, así
+  que marrones y tonos de piel salen «naranja».
 - **Aplicabilidad del color:** `RATIO_CROMATICO_MIN` = 0,17 (fracción de píxeles cromáticos). Se
-  queda en código en la v2 (κ 0,91).
+  queda en código en la v2 (κ 0,91). Si no se alcanza, k-means no se ejecuta y
+  `esquema_cromatico` **no se publica** (no es `no_medida()`: la regla no aplica). La evidencia
+  lleva `color_suficiente`.
 - La clave, que en la v1 solo se leía de `media_L` (< 50 baja, > 50 alta), pasa a tener tres
   etiquetas (**baja / media / alta**) con umbrales de la recalibración (ver `metricas.md`).
+- **Estructura:** una función, `analizar_luz_tono(ruta) -> InformeHerramienta`; sin la clase
+  `BaseTool` ni el *engine* de la v1, porque ningún agente llama a herramientas. Evidencia:
+  `EvidenciaLuzTono` (dimensiones de la original, ratio cromático, `color_suficiente`, matices
+  con sus pesos y spread). Desaparecen `valor_norm`, la adherencia, `confianza` y la etiqueta
+  reservada `sin_color`.
+- **Primeros datos en calibración** (100 fotos, escalas provisionales): 21 sin color suficiente;
+  de las 79 con color, 33 complementario, 26 monocromático, 16 otro y 4 análogo; el color
+  principal es «naranja» en 34. Es solo una descripción: no se ha tocado nada a partir de ella.
+
+## Piezas comunes (`tools/imagen.py`, `tools/verificacion.py`)
+
+- `imagen.py`: `LADO_MAYOR_TRABAJO` = 1024, `cargar_imagen` (BGR, falla si no se puede leer) y
+  `reescalar` (uniforme, INTER_AREA, no amplía).
+- `verificacion.py`: `CapaVerificacion`, recortada a lo que usa luz y tono (rectángulo, texto
+  sobre un panel oscuro y guardar). Las demás primitivas de la v1 (línea, punto, etiqueta) se
+  añaden cuando las pida su herramienta. Guarda en `outputs/verificacion/<herramienta>/` y quita
+  las tildes, porque la fuente de OpenCV solo dibuja ASCII.
