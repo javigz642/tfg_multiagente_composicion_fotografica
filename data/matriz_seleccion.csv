@@ -1,0 +1,51 @@
+fila,contexto,descripcion,pone_a_prueba,consultas
+AN01,animal,"Perro o gato solo, fondo desenfocado, fuera del centro",único · separación alta · tercios,dog portrait blurred background
+AN02,animal,"Ave pequeña en una rama, con mucho cielo",único · mucho espacio negativo,small bird on branch sky
+AN03,animal,Cabeza de un animal que llena el encuadre,único · poco espacio negativo · centrado,animal face close up
+AN04,animal,"Rebaño o manada junta (ovejas, vacas, caballos)",grupo,herd of sheep
+AN05,animal,Dos o tres animales separados en un prado,varios,two horses in a meadow
+AN06,animal,Bandada o muchos animales iguales que cubren el encuadre,patrón,flock of birds
+AN07,animal,"Animal que YOLO no reconoce (zorro, ciervo, mariposa)",trampa: sujeto sin caja,fox in the wild
+AN08,animal,Animal camuflado o sobre un fondo con mucho detalle,separación baja,camouflaged animal
+AN09,animal,Animal en blanco y negro,el color no aplica,black and white animal
+AN10,animal,Animal en un camino o muelle con líneas que convergen,perspectiva,dog on a long pier
+AR01,arquitectura,Calle o avenida cuyos edificios convergen hacia el fondo,ninguno · perspectiva fuerte,city street perspective buildings
+AR02,arquitectura,"Pasillo, túnel o arcada simétricos",perspectiva con la fuga en el centro,symmetrical corridor
+AR03,arquitectura,Fachada de frente con un coche o una bicicleta delante,trampa: objeto detectado que no es el sujeto · sin perspectiva,building facade with car parked in front
+AR04,arquitectura,Ventanas o balcones repetidos que llenan el encuadre,patrón · sin perspectiva,repeating windows facade pattern
+AR05,arquitectura,Edificio alto visto desde abajo (contrapicado),"caso límite: líneas casi verticales, borde de la banda de 15–75°",looking up at skyscraper | single skyscraper from below
+AR06,arquitectura,"Edificio aislado como protagonista (torre, faro, molino)",trampa: sujeto sin caja,lone lighthouse
+AR07,arquitectura,"Interior con muebles (biblioteca, iglesia) en perspectiva",trampa: sillas detectadas que no son el sujeto · perspectiva,library interior perspective
+AR08,arquitectura,Calle con una persona pequeña caminando,único · perspectiva · mucho espacio negativo,person walking alone in empty street
+AR09,arquitectura,Arquitectura en blanco y negro con perspectiva,el color no aplica · perspectiva,black and white street perspective
+AR10,arquitectura,Calle iluminada de noche,clave baja · recorte de luces · perspectiva,city street at night
+PA01,paisaje,"Paisaje abierto sin sujeto (llanura, mar, montaña)",ninguno · sin perspectiva,vast open landscape
+PA02,paisaje,Carretera o camino que se aleja,ninguno · perspectiva,road into the distance
+PA03,paisaje,Árbol aislado en un campo,trampa: sujeto sin caja · mucho espacio negativo,lone tree in field
+PA04,paisaje,Persona pequeña en un paisaje amplio,único · mucho espacio negativo · tercios,small person in vast landscape
+PA05,paisaje,Bosque cerrado sin horizonte,ninguno · mucho detalle,dense forest
+PA06,paisaje,Atardecer o contraluz,clave baja · recortes en sombras y luces,sunset silhouette landscape
+PA07,paisaje,Nieve o niebla,clave alta · contraste bajo · casi monocromático,foggy snowy landscape
+PA08,paisaje,Paisaje en blanco y negro,el color no aplica,black and white landscape
+PA09,paisaje,Hileras de cultivo o viñedo que se alejan,patrón · perspectiva,vineyard rows
+PA10,paisaje,Dos o tres barcas en un lago o una playa,varios,two boats on a lake
+PR01,producto,Un objeto solo sobre fondo liso de color,único · mucho espacio negativo,single bottle on plain colored background
+PR02,producto,Objeto blanco sobre fondo blanco,clave alta · contraste bajo,white product on white background | white ceramic on white background
+PR03,producto,Objeto sobre fondo negro,clave baja · recorte de sombras,product on black background
+PR04,producto,Bodegón de varios objetos juntos (frutas en un cuenco),grupo,fruit bowl still life
+PR05,producto,"Dos o tres objetos separados (tazas, botellas)",varios,two coffee cups on table
+PR06,producto,"Objetos iguales ordenados en cuadrícula, vistos desde arriba",patrón,flat lay grid of objects | identical objects arranged in rows top view | many identical items pattern flat lay
+PR07,producto,"Joya, reloj de pulsera o perfume","trampa: sin caja, o con una caja equivocada",wristwatch product photography
+PR08,producto,Producto en una mesa o estantería con muchas cosas,trampa: varios objetos detectados · separación baja,cluttered desk with objects | coffee mug on messy desk
+PR09,producto,Objeto y fondo de colores complementarios,esquema complementario,orange object on blue background
+PR10,producto,Estantería o mesa larga con líneas que convergen,perspectiva,products on store shelf perspective
+RE01,retrato,Cara que llena el encuadre,único · poco espacio negativo,close up face portrait
+RE02,retrato,Fondo desenfocado y la persona en un tercio,único · separación alta · tercios,portrait blurred background | portrait off center shallow depth of field
+RE03,retrato,"Retrato frontal, centrado y simétrico",único · centrado,symmetrical frontal portrait
+RE04,retrato,Persona de cuerpo entero en una calle con perspectiva,único · perspectiva,full body person standing in street
+RE05,retrato,Grupo de personas posando juntas,grupo,group of friends posing
+RE06,retrato,Dos o tres personas separadas,varios,two people standing apart
+RE07,retrato,Multitud que llena el encuadre,frontera entre patrón y grupo,crowd of people
+RE08,retrato,Retrato en blanco y negro,el color no aplica,black and white portrait
+RE09,retrato,"Clave baja, con fondo oscuro y luz lateral",clave baja,low key portrait | colorful low key portrait dark background
+RE10,retrato,Pareja abrazada sobre fondo claro,frontera entre grupo y varios · clave alta,couple hugging white background

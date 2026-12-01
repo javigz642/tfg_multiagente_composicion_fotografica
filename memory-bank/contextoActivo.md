@@ -2,13 +2,27 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-11-28
+**Última actualización:** 2026-12-01
 
 ## Foco actual
 
-**Fase 1 (herramientas), tarea 1 hecha:** el contrato de métricas en código, en la rama
-`feat/contrato-metricas`. Falta que el usuario haga los commits. Lo siguiente es la tarea 2
-(luz y tono), en su propia rama.
+**Conjunto de datos (tarea 8 de la fase 1, adelantada), hecho**, en la rama
+`feat/conjunto-datos`: 200 fotos descargadas, repartidas con `SEMILLA = 2026` (100 en
+`data/calibracion/`, 100 en `data/test/`) y `comprobar` correcto (2026-12-01). Falta que el
+usuario haga los commits. Lo siguiente es la tarea 2 (luz y tono), ya con fotos reales de
+calibración. El test queda cerrado hasta la fase 3.
+
+## Cambios recientes (2026-12-01, conjunto de datos)
+
+- Diseño del conjunto en `conjuntoDatos.md` (importado en `CLAUDE.md`): 200 fotos, matriz de 50
+  filas × 4, estratificada por fila, nombres neutros, test cerrado, criterios de selección.
+- `data/matriz_seleccion.csv`, `data/ids_excluidos.txt` (129 fotos de la v1) y
+  `data/seleccion.json` (elegidas y descartes). `.gitignore` versiona el texto de `data/` y no
+  las fotos.
+- `experimentos/conjunto_datos.py` (`buscar`, `elegir`, `descargar`, `repartir`, `comprobar`) y
+  `tests/test_conjunto_datos.py` (sorteo y autores); `pytest` encuentra `experimentos/`.
+- Durante la selección se añadieron los criterios 9–11 (color, colocación dudosa, mismo lugar) y
+  segundas consultas en seis filas.
 
 ## Cambios recientes (2026-11-28, contrato en código)
 
@@ -71,9 +85,10 @@
       calibración**).
    7. SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio negativo
       y separación, con el test del lote.
-   8. Conjuntos de calibración y test: descarga por la API de Unsplash, separación aleatoria y
-      estratificada, test cerrado; escribir los criterios de organización y marcar los sujetos de
-      las fotos de calibración entre las cajas de YOLO (guardando coordenadas).
+   8. Conjuntos de calibración y test: ~~selección, descarga, reparto y comprobación~~ (hechos,
+      2026-12-01). Después de portar YOLO: escribir los criterios de organización y
+      marcar en calibración organización, sujetos (entre las cajas de YOLO, guardando
+      coordenadas) y «hay perspectiva».
    9. Recalibración con el conjunto de calibración, escalas de lectura incluidas.
 2. **Fase 2 — Flow y agentes.**
 
