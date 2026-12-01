@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1, 2 y conjunto de datos hechos) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1, 2 y conjunto de datos hechos; tarea 3 con los TODOs de visión pendientes del usuario) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -52,7 +52,9 @@ Métricas de relación entre sujetos · comparación formal con la v1 · compara
 anclar los tercios a ojos o cara · reentrenar la CNN · subgrupos dentro de «varios» (una pareja
 y su perro) · sujetos que YOLO no detecta (un detector de vocabulario abierto mantendría la
 elección discreta entre cajas) · nombrar marrones y tonos de piel usando también la
-luminosidad y la saturación de cada matiz dominante (hoy salen «naranja»).
+luminosidad y la saturación de cada matiz dominante (hoy salen «naranja») · traducir el punto
+de fuga a composición (en qué tercio cae, dentro o fuera del encuadre, líneas guía hacia el
+sujeto).
 
 ## Problemas conocidos
 
@@ -82,6 +84,7 @@ OpenCV).
 | 2026-11-28 | Un sujeto es la unión de una o más cajas de YOLO («grupo» = varias). Solo se miden los sujetos que detecta YOLO (límite declarado): el VLM elige cajas y nunca da coordenadas; un sujeto sin caja va a «Aplicable, pero no se pudo medir». Revisado con la calibración de la v1: afecta a 7 de 66 fotos con sujeto |
 | 2026-11-28 | Contrato en código: las 11 fichas se registran de una vez; un valor igual a un umbral lleva la etiqueta superior; escalas provisionales aprobadas (`metricas.md`) |
 | 2026-12-01 | Se adelanta el conjunto de datos a luz y tono. Selección nueva de 200 fotos (100 calibración, 100 test) con una matriz de 50 filas × 4, estratificada por fila; nombres neutros; fotos de la v1 excluidas (`conjuntoDatos.md`) |
-| 2026-12-01 | Claude elige las fotos aplicando los criterios (el usuario lo delega); descartes registrados en `data/seleccion.json` |
+| 2026-12-01 | El usuario y el LLM elige las fotos aplicando los criterios (el usuario lo delega); descartes registrados en `data/seleccion.json` |
 | 2026-12-01 | En calibración se anota también «hay perspectiva: sí/no», para calibrar `fuerza_convergencia` donde aplica. Las variantes degradadas no se guardan |
+| 2026-12-01 | Líneas: el punto de fuga no se traduce a composición (trabajo futuro). El usuario implementa las partes de visión (TODOs en `tools/lineas.py`) para aprender; El LLM hace el esqueleto, el modelo nulo, la validez, la verificación y los tests, y revisa su código frente al algoritmo original |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

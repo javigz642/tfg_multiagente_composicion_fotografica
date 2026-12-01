@@ -6,9 +6,27 @@
 
 ## Foco actual
 
-**Tarea 2 de la fase 1, luz y tono: hecha**, en la rama `feat/luz-tono` (commits subidos; se
-fusiona con su PR). Lo siguiente es la tarea 3 (líneas, ajuste de convergencia), en su propia
-rama.
+**Tarea 3 de la fase 1, líneas (convergencia)**, en la rama `feat/lineas-convergencia`. El
+esqueleto y los tests están hechos; **el usuario implementa los 8 TODOs de visión** de
+`tools/lineas.py`, en orden (detectar_segmentos → … → votar y elegir_ganadora), y Claude revisa
+su código frente al algoritmo original. Los tests de `tests/test_lineas.py` hacen de
+especificación: 33 fallan con `NotImplementedError` hasta que estén los TODOs. Luz y tono
+(tarea 2) está fusionada en `main` (PR #4).
+
+## Cambios recientes (2026-12-01, líneas)
+
+- `tools/lineas.py`: esqueleto con 8 TODOs de visión, cada uno con docstring, forma de los
+  arrays y pistas; hecho el resto (constantes portadas sin cambiar, `cargar_modelo_nulo` con su
+  guarda, `score_nulo`, `medir_convergencia`, `EvidenciaLineas`, `analizar_lineas` y la
+  verificación). Detalles en `herramientas.md`.
+- `parametros/modelo_nulo_fuga.json`: mismas cifras y parámetros; justificación reescrita.
+- `tools/verificacion.py`: `linea`, `punto` y los colores CIAN, MAGENTA y ROJO.
+- `tests/test_lineas.py`: 48 rápidos (15 pasan ya: modelo nulo y validez) + integración con
+  las 100 fotos de calibración, dos veces. Validados con una implementación de referencia
+  guardada fuera del repositorio, que además da los mismos resultados que el estimador original
+  en las 100 fotos.
+- **Pendiente de decidir con el usuario:** el defecto del redondeo del modelo nulo (ver
+  `herramientas.md`, líneas).
 
 El conjunto de datos (tarea 8, adelantada) está terminado y fusionado en `main` (PR #2): 200
 fotos repartidas con `SEMILLA = 2026`, 100 en `data/calibracion/` y 100 en `data/test/`. El test
@@ -94,7 +112,7 @@ queda cerrado hasta la fase 3.
    1. ~~El contrato en código (`Ficha`, `Metrica`, registro de fichas, carga y guarda de las
       escalas) con sus tests.~~ Hecho (2026-11-28).
    2. ~~Luz y tono.~~ Hecha (2026-12-01).
-   3. Líneas (ajuste de convergencia).
+   3. Líneas (ajuste de convergencia): esqueleto y tests hechos; faltan los TODOs.
    4. Saliencia y equilibrio.
    5. CNN de contexto (decidir Grad-CAM) y W.
    6. YOLO con todas las cajas numeradas (decidir el umbral bajo **antes de anotar la
