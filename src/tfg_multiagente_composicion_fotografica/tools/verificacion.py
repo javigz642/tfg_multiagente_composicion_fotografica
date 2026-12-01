@@ -17,6 +17,9 @@ VERIFICACION_PATH = RAIZ_PROYECTO / "outputs" / "verificacion"
 # Colores en BGR
 BLANCO = (255, 255, 255)
 GRIS = (150, 150, 150)
+CIAN = (255, 255, 0)
+MAGENTA = (255, 0, 255)
+ROJO = (0, 0, 255)
 
 FUENTE = cv2.FONT_HERSHEY_SIMPLEX
 OPACIDAD_FONDO_TEXTO = 0.35  # brillo que conserva la foto debajo del texto
@@ -39,6 +42,14 @@ class CapaVerificacion:
         menor = min(self.ancho, self.alto)
         self.grosor = max(1, int(menor * 0.003))
         self.escala = max(0.4, menor * 0.0009)
+        self.radio = max(3, int(menor * 0.008))
+
+    def linea(self, p1, p2, color) -> None:
+        cv2.line(self.img, _px(p1), _px(p2), color, self.grosor, cv2.LINE_AA)
+
+    def punto(self, p, color, factor: float = 1.0) -> None:
+        """Círculo relleno; `factor` agranda el radio base para destacar un punto."""
+        cv2.circle(self.img, _px(p), max(1, int(self.radio * factor)), color, cv2.FILLED)
 
     def rectangulo(self, p1, p2, color, relleno: bool = False) -> None:
         grosor = cv2.FILLED if relleno else self.grosor
