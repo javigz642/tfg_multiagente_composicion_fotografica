@@ -19,7 +19,11 @@ docs/
 !models/clasificador_contexto/pesos_fine_tuning_ligero.pt
 
 # --- Datos y salidas (regenerables) ---
-data/
+# De data/ se versionan la matriz, la selección, las exclusiones y el manifiesto; las fotos y
+# el material de trabajo se vuelven a descargar con experimentos/conjunto_datos.py.
+data/calibracion/
+data/test/
+data/_seleccion/
 outputs/
 output/
 
