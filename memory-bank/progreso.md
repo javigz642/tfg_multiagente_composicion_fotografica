@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1, 2 y conjunto de datos hechos) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1, 2, 3 y conjunto de datos hechos; sigue la tarea 4) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -24,13 +24,17 @@
 - **Luz y tono** (fase 1, tarea 2): `tools/luz_tono.py` publica las 5 métricas con el contrato
   y su evidencia, y guarda la imagen de verificación en `outputs/verificacion/luz_tono/`.
   Determinista en las 100 fotos de calibración.
-- `uv run pytest`: 100 tests rápidos en verde (4 de la entrada, 62 del contrato, 8 del conjunto
-  de datos, 3 de la imagen y 23 de luz y tono). `uv run pytest -m integracion`: 100 (luz y tono
-  en las fotos de calibración). `uv run ruff check`: sin avisos.
+- **Líneas y convergencia** (fase 1, tarea 3): `tools/lineas.py` publica `fuerza_convergencia`
+  con el modelo nulo como validez, su evidencia y la imagen de verificación en
+  `outputs/verificacion/lineas/`. Da lo mismo que el estimador de la v1 en las 100 fotos de
+  calibración y es determinista.
+- `uv run pytest`: 159 tests rápidos en verde (4 de la entrada, 62 del contrato, 8 del conjunto
+  de datos, 3 de la imagen, 23 de luz y tono y 59 de líneas). `uv run pytest -m integracion`:
+  200 (luz y tono y líneas en las fotos de calibración). `uv run ruff check`: sin avisos.
 
 ## Qué falta
 
-Fase 1 desde la tarea 3 (líneas), y las fases 2 a 4.
+Fase 1 desde la tarea 4 (saliencia y equilibrio), y las fases 2 a 4.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -52,7 +56,9 @@ Métricas de relación entre sujetos · comparación formal con la v1 · compara
 anclar los tercios a ojos o cara · reentrenar la CNN · subgrupos dentro de «varios» (una pareja
 y su perro) · sujetos que YOLO no detecta (un detector de vocabulario abierto mantendría la
 elección discreta entre cajas) · nombrar marrones y tonos de piel usando también la
-luminosidad y la saturación de cada matiz dominante (hoy salen «naranja»).
+luminosidad y la saturación de cada matiz dominante (hoy salen «naranja») · traducir el punto
+de fuga a composición (en qué tercio cae, dentro o fuera del encuadre, líneas guía hacia el
+sujeto).
 
 ## Problemas conocidos
 
@@ -82,6 +88,8 @@ OpenCV).
 | 2026-11-28 | Un sujeto es la unión de una o más cajas de YOLO («grupo» = varias). Solo se miden los sujetos que detecta YOLO (límite declarado): el VLM elige cajas y nunca da coordenadas; un sujeto sin caja va a «Aplicable, pero no se pudo medir». Revisado con la calibración de la v1: afecta a 7 de 66 fotos con sujeto |
 | 2026-11-28 | Contrato en código: las 11 fichas se registran de una vez; un valor igual a un umbral lleva la etiqueta superior; escalas provisionales aprobadas (`metricas.md`) |
 | 2026-12-01 | Se adelanta el conjunto de datos a luz y tono. Selección nueva de 200 fotos (100 calibración, 100 test) con una matriz de 50 filas × 4, estratificada por fila; nombres neutros; fotos de la v1 excluidas (`conjuntoDatos.md`) |
-| 2026-12-01 | Claude elige las fotos aplicando los criterios (el usuario lo delega); descartes registrados en `data/seleccion.json` |
+| 2026-12-01 | El usuario y el LLM elige las fotos aplicando los criterios (el usuario lo delega); descartes registrados en `data/seleccion.json` |
 | 2026-12-01 | En calibración se anota también «hay perspectiva: sí/no», para calibrar `fuerza_convergencia` donde aplica. Las variantes degradadas no se guardan |
+| 2026-12-01 | Líneas: el punto de fuga no se traduce a composición (trabajo futuro) |
+| 2026-12-01 | Líneas: se corrige un defecto heredado. La tabla del modelo nulo guarda 4 decimales y un score igual al azar la superaba por el redondeo (4/7 = 0,571429 > 0,5714); ahora el score se compara redondeado a 4 decimales. Afectaba a 3 fotos de calibración |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

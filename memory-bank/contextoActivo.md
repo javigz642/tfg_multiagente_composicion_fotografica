@@ -2,13 +2,34 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-01
+**Última actualización:** 2026-12-02
 
 ## Foco actual
 
-**Tarea 2 de la fase 1, luz y tono: hecha**, en la rama `feat/luz-tono` (commits subidos; se
-fusiona con su PR). Lo siguiente es la tarea 3 (líneas, ajuste de convergencia), en su propia
-rama.
+**Tarea 3 de la fase 1, líneas (convergencia): terminada** en la rama
+`feat/lineas-convergencia`, pendiente de commit y de PR a `main`. La siguiente es la **tarea 4,
+saliencia y equilibrio** (`d_equilibrio`), en su propia rama. Luz y tono (tarea 2) está
+fusionada en `main` (PR #4).
+
+## Cambios recientes (2026-12-02, líneas)
+
+- `tools/lineas.py` completo: detección (gris → desenfoque → Canny → Hough probabilístico),
+  banda de fuga, geometría en coordenadas homogéneas y consenso (hipótesis, votación y
+  ganadora), además de las constantes portadas sin cambiar, `cargar_modelo_nulo` con su guarda,
+  `score_nulo`, `medir_convergencia`, `EvidenciaLineas`, `analizar_lineas` y la verificación.
+  Detalles en `herramientas.md`.
+- Da exactamente lo mismo que el estimador de la v1 en las 100 fotos de calibración (líneas,
+  inliers, score y punto de fuga): el modelo nulo sigue valiendo. 44 medidas válidas y 56 no
+  medidas.
+- `parametros/modelo_nulo_fuga.json`: mismas cifras y parámetros; justificación reescrita.
+- `tools/verificacion.py`: `linea`, `punto` y los colores CIAN, MAGENTA y ROJO.
+- `tests/test_lineas.py`: 59 rápidos + integración con las 100 fotos de calibración, analizadas
+  dos veces (determinismo). En total, 159 rápidos y 200 de integración, en verde; ruff sin
+  avisos.
+- **Corregido el defecto del redondeo del modelo nulo** (aprobado por el usuario): el score se
+  redondea a `DECIMALES_NULO` = 4 antes de compararlo con la tabla, y la guarda comprueba que
+  la tabla no tiene más decimales. En calibración, f129, f166 y f198 pasan a «no medida» (de 47
+  válidas a 44).
 
 El conjunto de datos (tarea 8, adelantada) está terminado y fusionado en `main` (PR #2): 200
 fotos repartidas con `SEMILLA = 2026`, 100 en `data/calibracion/` y 100 en `data/test/`. El test
@@ -31,7 +52,7 @@ queda cerrado hasta la fase 3.
 
 ## Cambios recientes (2026-12-01, conjunto de datos)
 
-- Diseño del conjunto en `conjuntoDatos.md` (importado en `CLAUDE.md`): 200 fotos, matriz de 50
+- Diseño del conjunto en `conjuntoDatos.md`: 200 fotos, matriz de 50
   filas × 4, estratificada por fila, nombres neutros, test cerrado, criterios de selección.
 - `data/matriz_seleccion.csv`, `data/ids_excluidos.txt` (129 fotos de la v1) y
   `data/seleccion.json` (elegidas y descartes). `.gitignore` versiona el texto de `data/` y no
@@ -75,7 +96,7 @@ queda cerrado hasta la fase 3.
 - `.gitignore` ampliado y `.env.example` creado.
 - pytest y ruff configurados (aprobados por el usuario tras la explicación); 4 tests de la
   validación de entrada, en verde; ruff sin avisos.
-- Memory bank creado, y `CLAUDE.md` con las reglas de trabajo.
+- Memory bank creado.
 - `README.md` reescrito: era la plantilla del crew de CrewAI; ahora describe el proyecto y el
   Flow. Hay que mantener al día su línea de **Estado** al cerrar cada fase.
 - Quitado el script `run_crew` del `pyproject.toml` (resto de la plantilla de crew; el Flow usa
@@ -94,7 +115,7 @@ queda cerrado hasta la fase 3.
    1. ~~El contrato en código (`Ficha`, `Metrica`, registro de fichas, carga y guarda de las
       escalas) con sus tests.~~ Hecho (2026-11-28).
    2. ~~Luz y tono.~~ Hecha (2026-12-01).
-   3. Líneas (ajuste de convergencia).
+   3. ~~Líneas (ajuste de convergencia).~~ Hecha (2026-12-02); falta fusionarla en `main`.
    4. Saliencia y equilibrio.
    5. CNN de contexto (decidir Grad-CAM) y W.
    6. YOLO con todas las cajas numeradas (decidir el umbral bajo **antes de anotar la
