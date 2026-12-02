@@ -34,6 +34,12 @@ name = "pytorch-cu124"
 url = "https://download.pytorch.org/whl/cu124"
 explicit = true
 
+# ultralytics pide opencv-python, pero opencv-contrib-python ya la contiene y las dos escriben
+# el mismo binario (cv2/cv2.abi3.so): gana la última en instalarse, y si es la básica
+# desaparecen los módulos de contrib (cv2.saliency). Se excluye para que solo quede contrib.
+[tool.uv]
+exclude-dependencies = ["opencv-python"]
+
 [tool.uv.sources]
 torch = [
     { index = "pytorch-cu124", marker = "sys_platform != 'darwin'" },
