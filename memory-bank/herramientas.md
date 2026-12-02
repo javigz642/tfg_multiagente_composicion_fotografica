@@ -76,15 +76,16 @@ Cambios de la v2:
    métrica nueva con ficha y escala, y la distancia al sujeto depende de SAM. Va a trabajo
    futuro.
 
-**Portada en `tools/lineas.py` (2026-12-01), con las partes de visión como TODO del usuario**
-(lo pidió para aprender a implementarlas). Son `detectar_segmentos`, `angulos_grados`,
-`filtrar_fuga`, `dif_angular`, `preparar_segmentos`, `hipotesis_fuga`, `votar` y
-`elegir_ganadora`. El resto está hecho: constantes, modelo nulo con su guarda,
-`medir_convergencia`, `EvidenciaLineas`, `analizar_lineas` y la verificación.
+**Portada en `tools/lineas.py` (2026-12-02).** El pipeline se reparte en funciones pequeñas:
+detección (`detectar_segmentos`, `angulos_grados`, `filtrar_fuga`), geometría (`dif_angular`,
+`preparar_segmentos`) y consenso (`hipotesis_fuga`, `votar`, `elegir_ganadora`), que une
+`estimar_punto_fuga`. Además: constantes, modelo nulo con su guarda, `medir_convergencia`,
+`EvidenciaLineas`, `analizar_lineas` y la verificación.
 - La votación de la v1 (una función) se parte en hipótesis, votación y elección de la ganadora.
-  Con una implementación de referencia fuera del repositorio, comprobado que da **el mismo
-  número de líneas, score, inliers y punto de fuga que la v1 en las 100 fotos de calibración**:
-  el modelo nulo sigue valiendo.
+  Comprobado que da **exactamente el mismo número de líneas, score, inliers y punto de fuga que
+  el estimador de la v1 en las 100 fotos de calibración**: el modelo nulo sigue valiendo. En
+  calibración salen 44 medidas válidas (17 débil, 22 clara, 5 fuerte; escalas provisionales) y
+  56 no medidas.
 - Las hipótesis se ordenan con `argsort(kind="stable")`. En la v1 no era estable, pero en
   calibración no cambia nada.
 - `DISTANCIA_MIN_VOTO` (0,01 de la diagonal: una línea no vota por un punto encima de sí
@@ -95,10 +96,12 @@ Cambios de la v2:
 - Evidencia: recuentos (`n_lineas`, `n_lineas_fuga`, `n_inliers`), `score`, `score_nulo` y
   `punto_fuga` como fracción del ancho y del alto. Se publica siempre que haya hipótesis:
   ningún agente cita la evidencia.
-- **Defecto heredado, pendiente de decidir:** el JSON guarda `score_nulo` con 4 decimales, así
+- **Defecto heredado, corregido** (2026-12-01): el JSON guarda `score_nulo` con 4 decimales, así
   que en 9 nodos de la rejilla (n = 7, 11, 13, 14, 17, 18, 30, 160 y 240) un score igual al
-  azar (4/7 = 0,571429 frente a 0,5714) pasa la comparación estricta. En calibración afecta a
-  3 fotos (f129, f166 y f198), con fuerza ≈ 1,0001 «débil».
+  azar (4/7 = 0,571429 frente a 0,5714) pasaba la comparación estricta. Ahora
+  `medir_convergencia` compara `round(score, DECIMALES_NULO) > score_nulo` (`DECIMALES_NULO` =
+  4), y la guarda de la tabla comprueba que no tiene más decimales. En calibración afectaba a 3
+  fotos (f129, f166 y f198, con fuerza ≈ 1,0001 «débil»), que pasan a «no medida».
 
 ## Espacio y aislamiento (`espacio_aislamiento_tool.py`)
 
