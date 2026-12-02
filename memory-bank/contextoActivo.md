@@ -6,10 +6,25 @@
 
 ## Foco actual
 
-**Tarea 3 de la fase 1, líneas (convergencia): terminada** en la rama
-`feat/lineas-convergencia`, pendiente de commit y de PR a `main`. La siguiente es la **tarea 4,
-saliencia y equilibrio** (`d_equilibrio`), en su propia rama. Luz y tono (tarea 2) está
-fusionada en `main` (PR #4).
+**Tarea 4 de la fase 1, saliencia y equilibrio: terminada** en la rama
+`feat/saliencia-equilibrio`, pendiente de commit y de PR a `main`. La siguiente es la
+**tarea 5, CNN de contexto y pesos W**, en su propia rama; al empezarla hay que decidir si se
+conserva Grad-CAM.
+
+## Cambios recientes (2026-12-02, saliencia)
+
+- **Arreglado el entorno de OpenCV:** `cv2.saliency` estaba vacío porque el binario de
+  `opencv-python` había sobrescrito al de contrib. `exclude-dependencies` en el
+  `pyproject.toml` (ver `contextoTecnico.md`). Luz y tono y líneas dan informes idénticos con
+  los dos binarios.
+- `tools/saliencia.py` completo: `d_equilibrio` con su dirección en el detalle, la guarda de
+  imagen uniforme, la evidencia y la verificación. Cambios de cálculo frente a la v1 y
+  diferencia medida en `herramientas.md`.
+- `tests/test_saliencia.py`: 35 rápidos (círculos sintéticos, las 8 direcciones y sus límites,
+  centro de masa, distancia, imagen uniforme) e integración con las 100 fotos de calibración,
+  analizadas dos veces. En total, 194 rápidos y 300 de integración, en verde; ruff sin avisos.
+- Forma de trabajo nueva (anotada en `CLAUDE.md`): esqueleto con TODO en el núcleo del
+  cálculo, tests validados con una implementación de referencia fuera del repositorio.
 
 ## Cambios recientes (2026-12-02, líneas)
 
@@ -115,8 +130,8 @@ queda cerrado hasta la fase 3.
    1. ~~El contrato en código (`Ficha`, `Metrica`, registro de fichas, carga y guarda de las
       escalas) con sus tests.~~ Hecho (2026-11-28).
    2. ~~Luz y tono.~~ Hecha (2026-12-01).
-   3. ~~Líneas (ajuste de convergencia).~~ Hecha (2026-12-02); falta fusionarla en `main`.
-   4. Saliencia y equilibrio.
+   3. ~~Líneas (ajuste de convergencia).~~ Hecha y fusionada (2026-12-02, PR #5).
+   4. ~~Saliencia y equilibrio.~~ Hecha (2026-12-02); falta fusionarla en `main`.
    5. CNN de contexto (decidir Grad-CAM) y W.
    6. YOLO con todas las cajas numeradas (decidir el umbral bajo **antes de anotar la
       calibración**).

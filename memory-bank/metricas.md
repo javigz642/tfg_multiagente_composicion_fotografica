@@ -157,6 +157,9 @@ informe.
   `esquema_cromatico`, que aclara que cuenta las zonas con color, sin blancos, grises ni negros
   (en la v1, «monocromático» se confundía con blanco y negro), y su `detalle`. Las otras cuatro
   quedan como estaban.
+- **Ficha de `d_equilibrio` revisada al portar** (2026-12-02): sin cambios. «Válida siempre»
+  se mantiene: una imagen uniforme no es una foto, así que la herramienta lanza un error en vez
+  de publicar una métrica no medida.
 - **Por sujeto:** identificador `_s1` … `_s3`; en «grupo», la unión cuenta como un único sujeto.
 
 Recuento: 8 globales y 3 por sujeto. Son máximos, porque la perspectiva y el color pueden no
