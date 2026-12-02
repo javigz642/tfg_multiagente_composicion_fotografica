@@ -23,6 +23,7 @@ import json
 from functools import cache
 from pathlib import Path
 
+import cv2
 import numpy as np
 from pydantic import BaseModel
 
@@ -85,6 +86,12 @@ DISTANCIA_MIN_VOTO = 0.01
 # Mínimo aritmético: hacen falta 2 rectas para tener un cruce.
 MIN_LINEAS_FUGA = 2
 
+# --- Validez ---
+# El modelo nulo guarda score_nulo con 4 decimales. El score se redondea igual antes de
+# compararlo: si no, un score idéntico al azar (4/7 = 0,571429 frente a 0,5714) lo "superaría"
+# solo por el redondeo de la tabla.
+DECIMALES_NULO = 4
+
 
 class EvidenciaLineas(BaseModel):
     """Datos con los que un tercero puede rehacer la cuenta de la convergencia."""
@@ -111,25 +118,37 @@ def detectar_segmentos(img_bgr: np.ndarray) -> np.ndarray:
     Devuelve un array de forma (N, 4) con una fila [x1, y1, x2, y2] por segmento, en píxeles
     de la imagen recibida. Si no hay ninguno, un array vacío de forma (0, 4), no None.
 
-    TODO (tú): cuatro pasos, con las constantes de arriba.
-      1. Pasar a gris.
-      2. Desenfoque gaussiano con SIGMA_DESENFOQUE.
-      3. Canny con CANNY_UMBRAL_BAJO y CANNY_UMBRAL_ALTO, `apertureSize=3` y
-         `L2gradient=True` (magnitud del gradiente con la norma euclídea, más precisa).
-      4. Hough probabilístico con resolución de 1 píxel en rho y de 1° en theta, y
-         HOUGH_VOTOS_MIN, HOUGH_LONGITUD_MIN y HOUGH_HUECO_MAX.
-
-    Pistas:
-      - `cv2.cvtColor`, `cv2.GaussianBlur`, `cv2.Canny` y `cv2.HoughLinesP`.
-      - En `GaussianBlur`, `ksize=(0, 0)` hace que OpenCV calcule el tamaño del núcleo a partir
-        de sigma.
-      - theta va en radianes.
-      - `HoughLinesP` devuelve None (no un array vacío) cuando no encuentra nada, y si
-        encuentra algo, un array de forma (N, 1, 4). Hay que dejarlo en (N, 4).
-      - ¿Por qué HoughLinesP y no HoughLines? HoughLines da rectas infinitas (rho, theta), sin
-        extremos ni longitud, y aquí la longitud hace falta para elegir las hipótesis.
+    Se usa HoughLinesP y no HoughLines porque HoughLines da rectas infinitas (rho, theta), sin
+    extremos ni longitud, y la longitud hace falta para elegir las hipótesis.
     """
-    raise NotImplementedError("TODO: detectar_segmentos")
+    # Pasar a gris
+    img_gris = cv2.cvtColor(src=img_bgr, code=cv2.COLOR_BGR2GRAY)
+    # Desenfoque gaussiano: borra la textura (hojas, césped) para que Canny no la trace.
+    # ksize=(0, 0): OpenCV calcula el tamaño del núcleo a partir de sigma
+    img_desenfocada = cv2.GaussianBlur(src=img_gris, ksize=(0, 0), sigmaX=SIGMA_DESENFOQUE)
+    # Canny: bordes donde la intensidad cambia bruscamente. L2gradient calcula la magnitud del
+    # gradiente con la norma euclídea, más precisa
+    img_canny = cv2.Canny(
+        image=img_desenfocada,
+        threshold1=CANNY_UMBRAL_BAJO,
+        threshold2=CANNY_UMBRAL_ALTO,
+        apertureSize=3,
+        L2gradient=True,
+    )
+    # Hough probabilístico: segmentos rectos con sus extremos (theta en radianes: 1°)
+    segmentos = cv2.HoughLinesP(
+        image=img_canny,
+        rho=1,
+        theta=np.pi / 180,
+        threshold=HOUGH_VOTOS_MIN,
+        minLineLength=HOUGH_LONGITUD_MIN,
+        maxLineGap=HOUGH_HUECO_MAX,
+    )
+
+    # Sin segmentos, HoughLinesP devuelve None; con ellos, un array (N, 1, 4)
+    if segmentos is None:
+        return np.empty((0, 4), dtype=np.int32)
+    return segmentos.reshape(-1, 4)
 
 
 def angulos_grados(segmentos: np.ndarray) -> np.ndarray:
@@ -142,16 +161,13 @@ def angulos_grados(segmentos: np.ndarray) -> np.ndarray:
         derecho está más abajo que el izquierdo. 0 = horizontal; -90 = vertical.
       - Un segmento no tiene sentido de recorrido: A→B y B→A son la misma línea y deben dar el
         mismo ángulo. Por eso el resultado se pliega a un intervalo de 180°.
-
-    TODO (tú).
-
-    Pistas:
-      - `np.arctan2(dy, dx)` da el ángulo en radianes, en (-180°, 180°]; `np.degrees` lo pasa
-        a grados. Trabaja con columnas enteras (segmentos[:, 0], …), sin bucles.
-      - Para plegar a [-90, 90): sumar 90, tomar el resto entre 180 y restar 90.
-      - Convierte a float antes de restar: los segmentos de Hough son enteros.
     """
-    raise NotImplementedError("TODO: angulos_grados")
+    s = segmentos.astype(float)  # los segmentos de Hough son enteros
+    dx = s[:, 2] - s[:, 0]  # x2 - x1
+    dy = s[:, 3] - s[:, 1]  # y2 - y1
+    angulos = np.degrees(np.arctan2(dy, dx))  # en (-180, 180]
+    # Plegar a [-90, 90): A→B y B→A son la misma línea
+    return (angulos + 90) % 180 - 90
 
 
 def filtrar_fuga(segmentos: np.ndarray) -> np.ndarray:
@@ -160,14 +176,10 @@ def filtrar_fuga(segmentos: np.ndarray) -> np.ndarray:
     Los límites son ANGULO_MIN_FUGA_GRADOS y ANGULO_MAX_FUGA_GRADOS, y son estrictos: una línea
     de exactamente 15° o 75° se descarta. Recibe (N, 4) y devuelve (M, 4) con M ≤ N, en el mismo
     orden. Si no queda ninguna, (0, 4).
-
-    TODO (tú).
-
-    Pistas:
-      - Usa `angulos_grados` y una máscara booleana (`&` para combinar condiciones).
-      - Un array vacío (0, 4) tiene que funcionar sin casos especiales.
     """
-    raise NotImplementedError("TODO: filtrar_fuga")
+    inclinacion = np.abs(angulos_grados(segmentos))
+    en_banda = (inclinacion > ANGULO_MIN_FUGA_GRADOS) & (inclinacion < ANGULO_MAX_FUGA_GRADOS)
+    return segmentos[en_banda]
 
 
 # --- Geometría de las líneas ---
@@ -178,18 +190,12 @@ def dif_angular(a, b):
 
     Acepta números o arrays (con broadcasting de NumPy) y devuelve lo mismo.
     Una recta no tiene sentido de recorrido: 179° y 1° no difieren en 178°, sino en 2°. Y 0° y
-    180° son la misma recta: difieren en 0°.
-
-    TODO (tú).
-
-    Pistas:
-      - Primero, el valor absoluto de la resta, módulo 180: queda en [0, 180).
-      - Después, quedarse con el lado corto: el mínimo entre d y 180 − d (`np.minimum`).
-      - Es la trampa clásica de esta métrica: si se olvida el plegado, líneas perfectamente
-        alineadas con el punto de fuga saldrían como el peor voto posible.
-      - Compara con `dif_matiz` de `luz_tono.py`: es la misma idea en un círculo de 360°.
+    180° son la misma recta: difieren en 0°. Si se olvida este plegado, líneas perfectamente
+    alineadas con el punto de fuga saldrían como el peor voto posible.
     """
-    raise NotImplementedError("TODO: dif_angular")
+    d = np.abs(a - b) % 180  # en [0, 180)
+    # Las dos rectas forman d y 180 − d: se toma el menor
+    return np.minimum(d, 180 - d)
 
 
 def preparar_segmentos(segmentos: np.ndarray):
@@ -207,15 +213,20 @@ def preparar_segmentos(segmentos: np.ndarray):
       - el cruce de dos rectas es el producto vectorial de las dos rectas, (X, Y, W), y el punto
         es (X / W, Y / W). Si W ≈ 0, las rectas son paralelas (se cortan "en el infinito").
     Así no hacen falta casos especiales para las rectas verticales (pendiente infinita).
-
-    TODO (tú).
-
-    Pistas:
-      - Construye los extremos homogéneos con `np.column_stack([x, y, unos])`.
-      - `np.cross` hace el producto vectorial fila a fila sobre arrays (N, 3).
-      - `np.hypot(dx, dy)` da la longitud.
     """
-    raise NotImplementedError("TODO: preparar_segmentos")
+    s = segmentos.astype(float)
+    x1, y1, x2, y2 = s[:, 0], s[:, 1], s[:, 2], s[:, 3]
+
+    # Recta que pasa por los dos extremos: producto vectorial de los extremos en homogéneas
+    unos = np.ones(len(s))
+    extremos_a = np.column_stack([x1, y1, unos])
+    extremos_b = np.column_stack([x2, y2, unos])
+    rectas = np.cross(extremos_a, extremos_b)
+
+    medios = np.column_stack([(x1 + x2) / 2, (y1 + y2) / 2])
+    angulos = angulos_grados(s)
+    longitudes = np.hypot(x2 - x1, y2 - y1)
+    return rectas, medios, angulos, longitudes
 
 
 # --- Consenso: hipótesis, votación y ganadora ---
@@ -225,33 +236,43 @@ def hipotesis_fuga(rectas, angulos, longitudes, ancho: int, alto: int) -> np.nda
     """Candidatos a punto de fuga: el cruce de cada par de líneas. Devuelve un array (K, 2).
 
     Recibe lo que devuelve `preparar_segmentos` (sin los medios) y las dimensiones de la imagen
-    de trabajo.
-
-    TODO (tú), en este orden:
-      1. Quedarse con las MAX_LINEAS_HIPOTESIS líneas más largas, ordenadas de más larga a más
-         corta.
-      2. Formar TODOS los pares de esas líneas, cada par una sola vez y sin emparejar una línea
-         consigo misma.
-      3. Descartar los pares casi paralelos: `dif_angular` de sus ángulos < UMBRAL_PAR_MIN_GRADOS.
-      4. Cortar cada par (producto vectorial de sus rectas) y descartar los que tengan
+    de trabajo. Pasos, en este orden:
+      1. Quedarse con las MAX_LINEAS_HIPOTESIS líneas más largas, de más larga a más corta.
+      2. Formar todos los pares de esas líneas, cada par una sola vez.
+      3. Descartar los pares casi paralelos (diferencia < UMBRAL_PAR_MIN_GRADOS).
+      4. Cortar cada par (producto vectorial de sus rectas) y descartar los que tienen
          |W| ≤ 1e-9 (paralelas exactas: evita dividir por cero).
       5. Pasar a (x, y) dividiendo por W.
       6. Descartar los cruces a más de MAX_DIAGONALES_FUGA diagonales del centro de la imagen
-         (el centro es (ancho / 2, alto / 2); un cruce justo a esa distancia se queda).
+         (un cruce justo a esa distancia se queda).
     Si no queda ningún cruce, devuelve un array vacío de forma (0, 2).
 
-    Pistas:
-      - Paso 1: `np.argsort(-longitudes, kind="stable")[:MAX_LINEAS_HIPOTESIS]`. `stable`
-        conserva el orden original entre líneas de igual longitud: el resultado no depende del
-        algoritmo de ordenación.
-      - Paso 2: `np.triu_indices(m, k=1)` da los índices (i, j) con i < j de una matriz m × m:
-        exactamente cada par una vez. Ojo: son posiciones dentro de la lista del paso 1, hay que
-        traducirlas a índices de línea.
-      - Pasos 3–6: son máscaras booleanas que van quitando filas; mantén el orden, porque el
-        desempate de la votación depende de él.
-      - Sin bucles: es aritmética de arrays. Con 250 líneas hay hasta 31 125 pares.
+    El orden de las hipótesis importa: el desempate de la votación depende de él. Por eso la
+    ordenación es estable (las líneas de igual longitud conservan su orden original) y cada
+    paso solo quita filas, sin reordenarlas. Con 250 líneas hay hasta 31 125 pares.
     """
-    raise NotImplementedError("TODO: hipotesis_fuga")
+    diagonal = float(np.hypot(ancho, alto))
+
+    # 1. Las líneas más largas
+    orden = np.argsort(-longitudes, kind="stable")[:MAX_LINEAS_HIPOTESIS]
+
+    # 2. Cada par una sola vez: posiciones (i, j) con i < j, traducidas a índices de línea
+    pos_a, pos_b = np.triu_indices(len(orden), k=1)
+    linea_a, linea_b = orden[pos_a], orden[pos_b]
+
+    # 3. Fuera los pares casi paralelos: su cruce es numéricamente inestable
+    no_paralelas = dif_angular(angulos[linea_a], angulos[linea_b]) >= UMBRAL_PAR_MIN_GRADOS
+    linea_a, linea_b = linea_a[no_paralelas], linea_b[no_paralelas]
+
+    # 4 y 5. Cruce de cada par en homogéneas (X, Y, W) y paso a (X / W, Y / W)
+    cruces = np.cross(rectas[linea_a], rectas[linea_b])
+    w = cruces[:, 2]
+    finito = np.abs(w) > 1e-9
+    puntos = cruces[finito, :2] / w[finito, None]
+
+    # 6. Fuera los cruces demasiado lejos del centro: no se distinguen de líneas paralelas
+    distancia_centro = np.hypot(puntos[:, 0] - ancho / 2, puntos[:, 1] - alto / 2)
+    return puntos[distancia_centro <= MAX_DIAGONALES_FUGA * diagonal]
 
 
 def votar(puntos, medios, angulos, diagonal: float):
@@ -267,16 +288,19 @@ def votar(puntos, medios, angulos, diagonal: float):
         error ≤ UMBRAL_INLIER_GRADOS Y la hipótesis está a más de DISTANCIA_MIN_VOTO × diagonal
         de su punto medio.
 
-    TODO (tú).
-
-    Pistas:
-      - Broadcasting: con `puntos[:, None, 0]` (K, 1) y `medios[None, :, 0]` (1, N) la resta da
-        una matriz (K, N) de dx, sin bucles. Igual con dy.
-      - La dirección hacia el punto es `np.degrees(np.arctan2(dy, dx))`. No hace falta plegarla:
-        `dif_angular` ya trata 0° y 180° como la misma recta.
-      - La distancia, con `np.hypot(dx, dy)`.
+    La dirección hacia el punto no se pliega: `dif_angular` ya trata 0° y 180° como la misma
+    recta, así que una línea también vota por un punto que tiene detrás.
     """
-    raise NotImplementedError("TODO: votar")
+    # Broadcasting: (K, 1) − (1, N) da una matriz (K, N), sin bucles
+    dx = puntos[:, None, 0] - medios[None, :, 0]
+    dy = puntos[:, None, 1] - medios[None, :, 1]
+    direccion = np.degrees(np.arctan2(dy, dx))
+    error = dif_angular(direccion, angulos[None, :])
+
+    # Si el punto cae encima del segmento, la dirección hacia él no está definida
+    lejos = np.hypot(dx, dy) > DISTANCIA_MIN_VOTO * diagonal
+    inliers = (error <= UMBRAL_INLIER_GRADOS) & lejos
+    return inliers, error
 
 
 def elegir_ganadora(inliers, error) -> int:
@@ -287,17 +311,13 @@ def elegir_ganadora(inliers, error) -> int:
       2. Si empatan, la de menor error total, sumando el error SOLO de sus inliers.
       3. Si siguen empatadas, la de menor índice.
     Sin desempate determinista, la misma foto podría dar puntos de fuga distintos (R4).
-
-    TODO (tú).
-
-    Pistas:
-      - `inliers.sum(axis=1)` cuenta los votos de cada fila.
-      - `np.flatnonzero(votos == votos.max())` da los índices de las empatadas.
-      - `np.where(inliers, error, 0.0)` deja a 0 el error de las líneas que no votan.
-      - `np.argmin` devuelve el PRIMER mínimo: la regla 3 sale sola si conservas el orden.
-      - Devuelve un `int` de Python, no un entero de NumPy.
     """
-    raise NotImplementedError("TODO: elegir_ganadora")
+    votos = inliers.sum(axis=1)
+    empatadas = np.flatnonzero(votos == votos.max())
+    # Error total de cada empatada, contando solo las líneas que la votan
+    error_inliers = np.where(inliers[empatadas], error[empatadas], 0.0).sum(axis=1)
+    # argmin devuelve el primer mínimo: la regla 3 sale sola
+    return int(empatadas[np.argmin(error_inliers)])
 
 
 def estimar_punto_fuga(segmentos: np.ndarray, ancho: int, alto: int) -> dict:
@@ -359,6 +379,13 @@ def cargar_modelo_nulo(ruta: Path = MODELO_NULO_PATH) -> dict:
             f"{ruta.name}: 'rejilla_n' y 'score_nulo' tienen distinta longitud "
             f"({len(tabla['rejilla_n'])} y {len(tabla['score_nulo'])})."
         )
+    # La comparación de `medir_convergencia` redondea el score a DECIMALES_NULO: solo es justa
+    # si la tabla tiene esos mismos decimales.
+    if any(valor != round(valor, DECIMALES_NULO) for valor in tabla["score_nulo"]):
+        raise ValueError(
+            f"{ruta.name}: 'score_nulo' tiene más de {DECIMALES_NULO} decimales; la comparación "
+            "con el score redondea a DECIMALES_NULO."
+        )
 
     esperado = {
         "umbral_inlier_grados": UMBRAL_INLIER_GRADOS,
@@ -395,13 +422,13 @@ def medir_convergencia(n_lineas: int, score: float, nulo: float) -> Metrica:
 
     Válida si hay al menos MIN_LINEAS_FUGA líneas en la banda y el score SUPERA al nulo. La
     comparación es estricta: con 2 o 3 líneas el score y el nulo valen 1, y eso es aritmética,
-    no convergencia.
+    no convergencia. El score se compara con los mismos decimales que la tabla (DECIMALES_NULO).
     """
     if n_lineas < MIN_LINEAS_FUGA:
         return no_medida(
             "fuerza_convergencia", "Hay muy pocas líneas inclinadas para medir la convergencia."
         )
-    if score <= nulo:
+    if round(score, DECIMALES_NULO) <= nulo:
         return no_medida(
             "fuerza_convergencia",
             "Las líneas inclinadas de la foto no apuntan a un mismo punto más de lo que cabría "

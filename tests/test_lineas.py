@@ -15,6 +15,7 @@ from ayudas import assert_fichero_valido, parametros_calibracion
 from tfg_multiagente_composicion_fotografica.tools import lineas
 from tfg_multiagente_composicion_fotografica.tools.imagen import LADO_MAYOR_TRABAJO
 from tfg_multiagente_composicion_fotografica.tools.lineas import (
+    DECIMALES_NULO,
     MIN_LINEAS_FUGA,
     MODELO_NULO_PATH,
     analizar_lineas,
@@ -107,7 +108,10 @@ def validar_informe(informe):
     assert ev.score_nulo == score_nulo(tabla_nulo(), ev.n_lineas_fuga)
 
     # La validez se rehace con dos números de la evidencia
-    valida = ev.n_lineas_fuga >= MIN_LINEAS_FUGA and ev.score > ev.score_nulo
+    valida = (
+        ev.n_lineas_fuga >= MIN_LINEAS_FUGA
+        and round(ev.score, DECIMALES_NULO) > ev.score_nulo
+    )
     assert metrica.valida == valida
     if valida:
         assert metrica.valor == pytest.approx(ev.score / ev.score_nulo)
@@ -121,7 +125,7 @@ def validar_informe(informe):
     assert_fichero_valido(informe.verificacion_path, "La imagen de verificación")
 
 
-# --- TODO 1: detectar_segmentos ---
+# --- Detección de segmentos ---
 
 
 def test_detectar_sin_bordes_da_array_vacio():
@@ -142,7 +146,7 @@ def test_detectar_una_linea():
     assert np.allclose(dy / dx, 0.5, atol=0.03), "todos los segmentos siguen la línea dibujada"
 
 
-# --- TODO 2: angulos_grados y filtrar_fuga ---
+# --- Ángulos y banda de fuga ---
 
 
 def test_angulos_y_sus_convenciones():
@@ -171,7 +175,7 @@ def test_filtrar_fuga_sin_segmentos():
     assert filtrar_fuga(np.empty((0, 4), dtype=np.int32)).shape == (0, 4)
 
 
-# --- TODO 3: dif_angular ---
+# --- Diferencia angular ---
 
 
 @pytest.mark.parametrize("a, b, esperado", [
@@ -193,7 +197,7 @@ def test_dif_angular_con_arrays():
     np.testing.assert_allclose(d, [[0.0, 90.0, 0.0], [45.0, 45.0, 45.0]])
 
 
-# --- TODO 4: preparar_segmentos ---
+# --- Preparación de los segmentos ---
 
 
 def test_preparar_segmentos():
@@ -214,7 +218,7 @@ def test_preparar_segmentos():
     np.testing.assert_allclose(longitudes, [hypot(10, 10), hypot(10, 10)])
 
 
-# --- TODO 5: hipotesis_fuga ---
+# --- Hipótesis ---
 
 
 def hipotesis_de(segmentos):
@@ -255,7 +259,7 @@ def test_hipotesis_solo_de_las_lineas_mas_largas(monkeypatch):
     np.testing.assert_allclose(hipotesis_de(corta + largas), [[500.0, 300.0]], atol=1e-6)
 
 
-# --- TODO 6: votar y elegir_ganadora ---
+# --- Votación y ganadora ---
 
 
 def test_votar_por_el_error_angular():
@@ -305,7 +309,7 @@ def test_empate_total_gana_la_primera():
     assert elegir_ganadora(inliers, np.ones((3, 2))) == 0
 
 
-# --- La votación completa (usa los TODOs 4 a 6) ---
+# --- La votación completa ---
 
 
 def test_estimar_punto_fuga_con_rayos_exactos():
@@ -355,6 +359,15 @@ def test_tabla_desincronizada(tmp_path, clave, valor):
         cargar_modelo_nulo(ruta)
 
 
+def test_tabla_con_mas_decimales_que_la_comparacion(tmp_path):
+    tabla = json.loads(MODELO_NULO_PATH.read_text(encoding="utf-8"))
+    tabla["score_nulo"][0] = 0.123456
+    ruta = tmp_path / "modelo_nulo.json"
+    ruta.write_text(json.dumps(tabla), encoding="utf-8")
+    with pytest.raises(ValueError, match="decimales"):
+        cargar_modelo_nulo(ruta)
+
+
 def test_tabla_con_listas_de_distinta_longitud(tmp_path):
     tabla = json.loads(MODELO_NULO_PATH.read_text(encoding="utf-8"))
     tabla["score_nulo"].pop()
@@ -384,6 +397,23 @@ def test_igual_que_el_azar_no_es_medida():
     """La comparación es estricta: igualar al azar no es converger."""
     metrica = medir_convergencia(n_lineas=10, score=0.5, nulo=0.5)
     assert not metrica.valida and "azar" in metrica.motivo
+
+
+@pytest.mark.parametrize("n", [7, 11, 13, 14, 17, 18, 30, 160, 240])
+def test_igualar_al_azar_no_pasa_por_el_redondeo_de_la_tabla(n):
+    """En estos nodos, k/n exacto supera al nulo de la tabla solo porque la tabla redondea.
+
+    Por ejemplo, 4/7 = 0,571429 frente a 0,5714: es el mismo score que el azar.
+    """
+    nulo = score_nulo(tabla_nulo(), n)
+    score = round(nulo * n) / n
+    assert score > nulo, "el caso de prueba tiene que ser el del redondeo"
+    assert not medir_convergencia(n_lineas=n, score=score, nulo=nulo).valida
+
+
+def test_un_voto_mas_que_el_azar_si_es_medida():
+    nulo = score_nulo(tabla_nulo(), 7)
+    assert medir_convergencia(n_lineas=7, score=5 / 7, nulo=nulo).valida
 
 
 def test_fuerza_es_score_entre_nulo():
