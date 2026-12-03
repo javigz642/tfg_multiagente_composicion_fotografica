@@ -19,6 +19,37 @@ imagen de verificación.
   entre esas cajas; si no tiene caja, no se mide (límite declarado, ver `patronesSistema.md`). La
   saliencia queda solo para el equilibrio visual: deja de ser la alternativa para el sujeto.
 
+## Saliencia y equilibrio (`tools/saliencia.py`) — portada (2026-12-02)
+
+- Cálculo de la v1 (repartido entre `shared_perception_tool.py` y
+  `composicion_espacial_tool.py`): residuo espectral de OpenCV (`cv2.saliency`, Hou y Zhang,
+  2007), centro de masa por momentos y `d_equilibrio` = distancia al centro / diagonal.
+- **Cambios de la v2** (aprobados por el usuario):
+  1. Se calcula sobre la imagen de trabajo (1024 px), no sobre la original.
+  2. El mapa queda en coma flotante en memoria; la v1 lo guardaba como PNG de 8 bits y lo
+     volvía a leer.
+  3. Desaparecen el blob de Otsu, el centroide de saliencia y la caja de emergencia: la
+     saliencia ya no busca el sujeto.
+  4. `detalle`: la dirección del desplazamiento en 8 sectores de 45° («hacia arriba a la
+     derecha»), solo si no sale «equilibrado». Un ángulo en el límite va al sector siguiente.
+  5. Guarda nueva: una imagen uniforme lanza error. El mapa se normaliza a [0, 1] y sin
+     variación es ruido (gris → 0,0007; negro → 0,477). La guarda de la v1 (`m00 == 0`) ya no
+     salta nunca con un mapa normalizado; se conserva en `centro_de_masa`.
+- **Diferencia con el cálculo de la v1** en las 100 fotos de calibración (medida antes de
+  portar): media 0,004 y máxima 0,014; la cuantización a 8 bits explica 0,0013 de media y el
+  resto, la resolución. Con la escala provisional, 5 fotos cambian de etiqueta, todas cerca de
+  un umbral. La escala se recalibra con el cálculo nuevo. Valores v2: P10 0,012, mediana 0,053,
+  P90 0,114, máximo 0,163.
+- **Estructura:** `comprobar_variacion` (guarda), `mapa_saliencia`, `centro_de_masa`,
+  `distancia_al_centro`, `direccion` (ángulo con la y invertida y sector de 45°),
+  `medir_equilibrio` y `analizar_saliencia(ruta) -> InformeHerramienta`.
+- Evidencia: `EvidenciaSaliencia` (dimensiones de la original y centro de masa como fracción).
+  Verificación (`outputs/verificacion/saliencia/`): mapa de calor sobre la foto, centro del
+  encuadre, centro de masa y la línea entre los dos.
+- **Primeros datos en calibración** (100 fotos, escala provisional): 17 equilibrado, 81 algo
+  desplazado y 2 desplazado. Las direcciones más frecuentes son «hacia abajo» (25) y «hacia
+  arriba» (21). Es solo una descripción: no se ha tocado nada a partir de ella.
+
 ## Clasificador de contexto (`cnn_context.py`)
 
 - ResNet18 ajustada con *fine-tuning* sobre EVA. Clases: `animal`, `arquitectura`, `paisaje`,

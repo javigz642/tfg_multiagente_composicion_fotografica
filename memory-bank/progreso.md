@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1, 2, 3 y conjunto de datos hechos; sigue la tarea 4) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1–4 y conjunto de datos hechos; sigue la tarea 5) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -28,13 +28,17 @@
   con el modelo nulo como validez, su evidencia y la imagen de verificación en
   `outputs/verificacion/lineas/`. Da lo mismo que el estimador de la v1 en las 100 fotos de
   calibración y es determinista.
-- `uv run pytest`: 159 tests rápidos en verde (4 de la entrada, 62 del contrato, 8 del conjunto
-  de datos, 3 de la imagen, 23 de luz y tono y 59 de líneas). `uv run pytest -m integracion`:
-  200 (luz y tono y líneas en las fotos de calibración). `uv run ruff check`: sin avisos.
+- **Saliencia y equilibrio** (fase 1, tarea 4): `tools/saliencia.py` publica `d_equilibrio`
+  con la dirección del desplazamiento en el detalle, su evidencia y la imagen de verificación
+  en `outputs/verificacion/saliencia/`. Determinista en las 100 fotos de calibración.
+- `uv run pytest`: 194 tests rápidos en verde (4 de la entrada, 62 del contrato, 8 del conjunto
+  de datos, 3 de la imagen, 23 de luz y tono, 59 de líneas y 35 de saliencia).
+  `uv run pytest -m integracion`: 300 (luz y tono, líneas y saliencia en las fotos de
+  calibración). `uv run ruff check`: sin avisos.
 
 ## Qué falta
 
-Fase 1 desde la tarea 4 (saliencia y equilibrio), y las fases 2 a 4.
+Fase 1 desde la tarea 5 (CNN de contexto y W), y las fases 2 a 4.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -92,4 +96,7 @@ OpenCV).
 | 2026-12-01 | En calibración se anota también «hay perspectiva: sí/no», para calibrar `fuerza_convergencia` donde aplica. Las variantes degradadas no se guardan |
 | 2026-12-01 | Líneas: el punto de fuga no se traduce a composición (trabajo futuro) |
 | 2026-12-01 | Líneas: se corrige un defecto heredado. La tabla del modelo nulo guarda 4 decimales y un score igual al azar la superaba por el redondeo (4/7 = 0,571429 > 0,5714); ahora el score se compara redondeado a 4 decimales. Afectaba a 3 fotos de calibración |
+| 2026-12-02 | Entorno: se excluye `opencv-python` (`exclude-dependencies` de uv) para que solo quede contrib; con las dos, el binario de la básica sobrescribía al de contrib y desaparecía `cv2.saliency` |
+| 2026-12-02 | Saliencia: se calcula a 1024 px y en coma flotante (la v1, sobre la original y en 8 bits); una imagen uniforme lanza error; la dirección del desplazamiento va en el detalle |
+| 2026-12-02 | Forma de trabajo: en las herramientas, esqueleto con TODO en el núcleo del cálculo para el usuario; carga, visualización y tests los hace el asistente |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

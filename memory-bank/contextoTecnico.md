@@ -66,6 +66,7 @@ src/tfg_multiagente_composicion_fotografica/
     verificacion.py  # imágenes de verificación → outputs/verificacion/<herramienta>/
     luz_tono.py      # exposición y esquema cromático
     lineas.py        # convergencia hacia un punto de fuga (Canny + Hough, modelo nulo)
+    saliencia.py     # equilibrio visual (residuo espectral, centro de masa)
 tests/             # tests de pytest (ayudas.py y conftest.py: fotos de calibración y limpieza)
 models/            # pesos de YOLO, SAM y la CNN
 memory-bank/       # este memory bank
@@ -76,9 +77,13 @@ data/  outputs/    # fotos y salidas regenerables (no versionados)
 
 - **No ejecutar `uv lock --upgrade`** sin recalibrar: en la v1, la máscara de SAM cambiaba entre
   versiones de ultralytics (del 0,1 al 0,3 % de los píxeles).
-- `opencv-python` (lo trae ultralytics) y `opencv-contrib-python` conviven en el entorno y ambas
-  escriben el módulo `cv2`. Funciona porque tienen **la misma versión**: si alguna vez difieren,
-  pueden desaparecer los módulos de contrib (`cv2.saliency`).
+- **Solo `opencv-contrib-python`** (2026-12-02): ultralytics pide `opencv-python`, pero las dos
+  escriben el mismo binario (`cv2/cv2.abi3.so`) y gana la última en instalarse, aunque tengan la
+  misma versión. Si gana la básica, `cv2.saliency` queda vacío (pasó en este entorno; en la v1
+  funciona por el orden de instalación). `[tool.uv] exclude-dependencies = ["opencv-python"]`
+  la quita del lock; contrib la contiene entera. Comprobado: luz y tono y líneas dan informes
+  idénticos con los dos binarios en las 100 fotos de calibración. Si alguna vez desaparece
+  contrib: `uv sync --reinstall-package opencv-contrib-python`.
 - **`gemini-3.5-flash-lite` ignora la temperatura** (y top-p y top-k), según la documentación de
   Google; la semilla solo es de mejor esfuerzo. La reproducibilidad del LLM no se consigue
   fijando parámetros, sino guardando sus respuestas.
