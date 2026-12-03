@@ -1,0 +1,24 @@
+{
+  "version": "2026-12-03",
+  "columnas": [
+    "composicion_espacial",
+    "lineas_direccion",
+    "espacio_aislamiento",
+    "luz_tono"
+  ],
+  "pesos": {
+    "animal":              [0.24, 0.14, 0.32, 0.30],
+    "arquitectura":        [0.22, 0.37, 0.17, 0.24],
+    "retrato-humano":      [0.22, 0.10, 0.31, 0.37],
+    "paisaje":             [0.24, 0.19, 0.22, 0.35],
+    "producto-still_life": [0.26, 0.11, 0.23, 0.40],
+    "otro":                [0.25, 0.25, 0.25, 0.25]
+  },
+  "justificacion": [
+    "Hipótesis de diseño: Freeman (2007), Präkel (2006) y correlaciones observadas en el",
+    "dataset EVA. Los pesos ordenan las dimensiones de la crítica, de más a menos peso.",
+    "En paisaje, lineas_direccion (0,19) es el menor peso de su fila: las líneas van siempre",
+    "las últimas y, cuando no hay perspectiva, no tienen hechos y no aparecen. Bajarlo no",
+    "cambiaría ningún orden."
+  ]
+}

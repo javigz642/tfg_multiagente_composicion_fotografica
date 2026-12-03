@@ -2,14 +2,32 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-02
+**Última actualización:** 2026-12-03
 
 ## Foco actual
 
-**Tarea 4 de la fase 1, saliencia y equilibrio: terminada** en la rama
-`feat/saliencia-equilibrio`, pendiente de commit y de PR a `main`. La siguiente es la
-**tarea 5, CNN de contexto y pesos W**, en su propia rama; al empezarla hay que decidir si se
-conserva Grad-CAM.
+**Tarea 5 de la fase 1, CNN de contexto y pesos W: terminada** en la rama
+`feat/cnn-contexto`, pendiente de commit y de PR a `main`. La siguiente es la **tarea 6, YOLO
+con todas las cajas numeradas**, en su propia rama; antes de anotar la calibración hay que
+decidir el umbral bajo de YOLO (decisión aplazada de `progreso.md`).
+
+## Cambios recientes (2026-12-03, CNN de contexto)
+
+- Decisiones (detalle en `herramientas.md`): sin Grad-CAM; la CNN lee con `cargar_imagen` y
+  conserva el preprocesado del entrenamiento; la fila de paisaje de W no se toca.
+- `main.py`: `comprobar_tamano`, límite de 80 MP a la entrada del Flow (también rechaza un
+  fichero que no es una imagen). `tests/test_main.py`: 8 tests.
+- `parametros/pesos_contextuales.json`: W con `espacio_aislamiento` y la justificación de la
+  fila de paisaje.
+- `tools/contexto.py` completo: carga de la red, de las clases y del umbral con sus guardas,
+  `cargar_pesos` con la guarda de W, `preparar_imagen` (transformaciones de torchvision; una
+  versión a mano cambiaba 6 etiquetas de 100), `calcular_probabilidades`, `decidir_etiqueta`,
+  `Contexto` y `clasificar_contexto`.
+- `tests/test_contexto.py`: 37 rápidos y 100 de integración (determinista en MPS); 10
+  implementaciones equivocadas del núcleo las detecta algún test. `tests/test_imagen.py`: un
+  test de la orientación EXIF. En total, 236 rápidos y 400 de integración; ruff sin avisos.
+- Con la lectura de PIL y con `cargar_imagen`, la CNN da probabilidades idénticas en las 100
+  fotos de calibración.
 
 ## Cambios recientes (2026-12-02, saliencia)
 
@@ -131,8 +149,8 @@ queda cerrado hasta la fase 3.
       escalas) con sus tests.~~ Hecho (2026-11-28).
    2. ~~Luz y tono.~~ Hecha (2026-12-01).
    3. ~~Líneas (ajuste de convergencia).~~ Hecha y fusionada (2026-12-02, PR #5).
-   4. ~~Saliencia y equilibrio.~~ Hecha (2026-12-02); falta fusionarla en `main`.
-   5. CNN de contexto (decidir Grad-CAM) y W.
+   4. ~~Saliencia y equilibrio.~~ Hecha y fusionada (2026-12-02, PR #6).
+   5. ~~CNN de contexto y W.~~ Hecha (2026-12-03); falta fusionarla en `main`.
    6. YOLO con todas las cajas numeradas (decidir el umbral bajo **antes de anotar la
       calibración**).
    7. SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio negativo
@@ -147,7 +165,6 @@ queda cerrado hasta la fase 3.
 ## Decisiones activas y consideraciones
 
 - La v1 (`../tfg_multiagente_fotografia_UAH`) es **solo referencia de lectura**: no se modifica.
-- Al portar la CNN hay que decidir si se conserva Grad-CAM (dependencia `grad-cam`).
 - **Para la recalibración (tarea 9), sin tocar nada antes:** en calibración, 21 de 100 fotos
   quedan por debajo de `RATIO_CROMATICO_MIN` (heredado de la v1, κ 0,91), y «complementario» sale
   en 33 de las 79 con color. Son datos descriptivos; la aplicabilidad del color no se anota en

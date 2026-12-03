@@ -14,13 +14,46 @@ import sys
 from pathlib import Path
 
 from crewai.flow import Flow, start
+from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
 FORMATOS_ADMITIDOS = {".jpg", ".jpeg", ".png", ".webp"}
 
+# Tamaño máximo de la foto de entrada. Cubre las cámaras habituales (hasta 61 MP) y deja fuera
+# panorámicas y formato medio, que se reducen antes de analizarlas: el sistema mide a 1024 px
+# y la CNN a 224, así que más resolución no aporta nada. Queda por debajo de los 89 MP a partir
+# de los cuales PIL avisa de una posible «bomba de descompresión».
+LIMITE_MEGAPIXELES = 80
+
+
+def comprobar_tamano(ruta: Path) -> None:
+    """Falla si el fichero no es una imagen legible o supera LIMITE_MEGAPIXELES.
+
+    `Image.open` solo lee la cabecera del fichero, no decodifica los píxeles: conocer el
+    tamaño es inmediato aunque la imagen sea enorme.
+    """
+    try:
+        with Image.open(ruta) as img:
+            ancho, alto = img.size
+    except Image.DecompressionBombError:
+        # PIL se niega a abrir las imágenes de más del doble de su límite (unos 179 MP)
+        raise ValueError(
+            f"La imagen supera los {LIMITE_MEGAPIXELES} MP admitidos. Redúcela antes de analizarla."
+        ) from None
+    except UnidentifiedImageError:
+        raise ValueError(f"No se pudo leer la imagen: '{ruta}'") from None
+
+    megapixeles = ancho * alto / 1e6
+    if megapixeles > LIMITE_MEGAPIXELES:
+        raise ValueError(
+            f"La imagen tiene {megapixeles:.0f} MP ({ancho}x{alto}) y el máximo son "
+            f"{LIMITE_MEGAPIXELES} MP. Redúcela antes de analizarla."
+        )
+
 
 def validar_ruta_imagen(ruta_imagen: str) -> Path:
-    """Comprueba que la imagen existe y tiene un formato admitido; devuelve su ruta absoluta."""
+    """Comprueba que la imagen existe, tiene un formato admitido y no supera el tamaño máximo;
+    devuelve su ruta absoluta."""
     ruta = Path(ruta_imagen).expanduser()
     if not ruta_imagen or not ruta.is_file():
         raise FileNotFoundError(f"No existe la imagen: '{ruta_imagen}'")
@@ -28,6 +61,7 @@ def validar_ruta_imagen(ruta_imagen: str) -> Path:
         raise ValueError(
             f"Formato no admitido ({ruta.suffix}). Usa: {', '.join(sorted(FORMATOS_ADMITIDOS))}"
         )
+    comprobar_tamano(ruta)
     return ruta.resolve()
 
 

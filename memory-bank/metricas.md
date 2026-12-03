@@ -177,8 +177,8 @@ contraste tonal, recortes de exposición y armonía de color. El horizonte, fuer
 puede aparecer en 5b como observación no medida.
 
 **Dimensiones y W:** las columnas de `pesos_contextuales.json` deben coincidir con `Dimension`.
-La v1 llama `espacio_aislamiento_sujeto` a la tercera; al portar W se renombra, y una guarda
-comprueba que coinciden.
+La v1 llamaba `espacio_aislamiento_sujeto` a la tercera; se renombró al portar W (2026-12-03), y
+la guarda de `cargar_pesos` comprueba que coinciden, en el mismo orden.
 
 ## Qué pasa con los campos de la v1
 
