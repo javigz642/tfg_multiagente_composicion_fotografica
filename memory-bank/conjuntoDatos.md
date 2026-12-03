@@ -109,7 +109,9 @@ por el sistema y no se usan en tests. Los tests de integración usan solo fotos 
 
 Por cada foto de calibración, el usuario marca:
 - la **organización** (con los criterios escritos antes de anotar);
-- los **sujetos**, eligiendo entre las cajas de YOLO o «sin caja», y guardando sus coordenadas;
+- los **sujetos**, eligiendo entre las cajas de YOLO o «sin caja», y guardando sus coordenadas.
+  Las cajas son las de `tools/deteccion.py` (confianza ≥ 0,20), sobre la misma imagen numerada
+  que verá el triaje, y las coordenadas van como fracción del ancho y del alto;
 - **hay perspectiva: sí/no**, para calibrar `fuerza_convergencia` solo donde aplica
   (2026-12-01).
 

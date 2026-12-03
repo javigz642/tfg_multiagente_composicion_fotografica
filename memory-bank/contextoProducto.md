@@ -33,6 +33,9 @@ La v1 ya medía con herramientas clásicas, pero dejó tres fallos documentados 
    con caja, pero de otro objeto (el jarrón de una vela cuyo protagonista es el humo). Fuente:
    `experimentos/resultados/calibracion/medidas_calibracion.csv` y
    `experimentos/primera_campana/anotaciones/` de la v1.
+   Lo que limita es la **caja**, no la clase (2026-12-03): la v2 no usa la clase de YOLO, así
+   que un sujeto mal clasificado (un burro como «horse») se mide igual si su caja lo contiene
+   entero.
 
 ## Cómo debe funcionar (visto desde fuera)
 
