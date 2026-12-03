@@ -147,7 +147,9 @@ cajas de esa foto, así que lo comprueba el Flow.
 ## Patrones de diseño
 
 - **Cajas numeradas (Set-of-Mark prompting, Yang et al., 2023):** el VLM elige sujetos por número
-  sobre la foto con las cajas dibujadas.
+  sobre la foto con las cajas dibujadas. Solo se dibujan las cajas y sus números, de izquierda a
+  derecha, **sin la clase de YOLO** (2026-12-03): YOLO es un proponedor de regiones, la clase no
+  se usa para medir y una clase equivocada confundiría al VLM. Queda en la evidencia.
 - **El VLM solo toma decisiones discretas:** elige la organización y números de caja; nunca
   escribe coordenadas. Gemini ignora la temperatura, así que unas coordenadas suyas cambiarían
   entre ejecuciones y, con ellas, las máscaras y las cifras. Con la elección discreta, la misma

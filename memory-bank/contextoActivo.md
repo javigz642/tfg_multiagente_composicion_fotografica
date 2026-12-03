@@ -2,14 +2,30 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-03
+**Última actualización:** 2026-12-03 (detección con YOLO)
 
 ## Foco actual
 
-**Tarea 5 de la fase 1, CNN de contexto y pesos W: terminada** en la rama
-`feat/cnn-contexto`, pendiente de commit y de PR a `main`. La siguiente es la **tarea 6, YOLO
-con todas las cajas numeradas**, en su propia rama; antes de anotar la calibración hay que
-decidir el umbral bajo de YOLO (decisión aplazada de `progreso.md`).
+**Tarea 6 de la fase 1, detección de cajas con YOLO: terminada** en la rama
+`feat/yolo-cajas`, pendiente de commit y de PR a `main`. La tarea 5 (CNN de contexto) ya está
+fusionada (PR #7). Siguen la **tarea 7, SAM con varios sujetos**, y la **anotación de
+calibración** (tarea 8), que ya se puede hacer: el umbral de YOLO está fijado. Antes de anotar
+hay que escribir los criterios de organización.
+
+## Cambios recientes (2026-12-03, detección con YOLO)
+
+- Decisiones (detalle en `herramientas.md`): YOLO es un proponedor de regiones (la clase no se
+  usa ni la ve el triaje; queda en la evidencia), supresión de solapes sin mirar la clase,
+  imagen de trabajo, CPU y numeración de izquierda a derecha. El límite declarado se precisa en
+  `resumenProyecto.md` y `contextoProducto.md`: lo que limita es la caja, no la clase.
+- `experimentos/umbral_yolo.py`: umbral de YOLO = **0,20**, con el criterio fijado antes de
+  ejecutarlo (el más bajo con P90 ≤ 10 cajas por foto). 24 de 100 fotos sin ninguna caja.
+- `tools/deteccion.py`: `cargar_detector` con su guarda, `predecir`, `numerar`, `Caja`,
+  `Deteccion` y `detectar_cajas`, que guarda la imagen del triaje y la de verificación.
+- `tools/verificacion.py`: primitiva `etiqueta` y colores NEGRO, AMARILLO, VERDE y NARANJA.
+- `tests/test_deteccion.py`: 10 rápidos y 100 de integración (orden, rangos, umbral, sin
+  solapes por encima de `IOU_NMS`, tamaño de las imágenes y determinismo). En total, 246
+  rápidos y 500 de integración, en verde; ruff sin avisos.
 
 ## Cambios recientes (2026-12-03, CNN de contexto)
 
@@ -150,14 +166,14 @@ queda cerrado hasta la fase 3.
    2. ~~Luz y tono.~~ Hecha (2026-12-01).
    3. ~~Líneas (ajuste de convergencia).~~ Hecha y fusionada (2026-12-02, PR #5).
    4. ~~Saliencia y equilibrio.~~ Hecha y fusionada (2026-12-02, PR #6).
-   5. ~~CNN de contexto y W.~~ Hecha (2026-12-03); falta fusionarla en `main`.
-   6. YOLO con todas las cajas numeradas (decidir el umbral bajo **antes de anotar la
-      calibración**).
+   5. ~~CNN de contexto y W.~~ Hecha y fusionada (2026-12-03, PR #7).
+   6. ~~YOLO con todas las cajas numeradas.~~ Hecha (2026-12-03; umbral 0,20); falta
+      fusionarla en `main`.
    7. SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio negativo
       y separación, con el test del lote.
    8. Conjuntos de calibración y test: ~~selección, descarga, reparto y comprobación~~ (hechos,
-      2026-12-01). Después de portar YOLO: escribir los criterios de organización y
-      marcar en calibración organización, sujetos (entre las cajas de YOLO, guardando
+      2026-12-01). YOLO ya está portado: escribir los criterios de organización y marcar en
+      calibración organización, sujetos (entre las cajas de `<foto>_cajas.png`, guardando
       coordenadas) y «hay perspectiva».
    9. Recalibración con el conjunto de calibración, escalas de lectura incluidas.
 2. **Fase 2 — Flow y agentes.**

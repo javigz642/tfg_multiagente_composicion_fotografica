@@ -9,15 +9,59 @@ Todas trabajan sobre la imagen reescalada de forma **uniforme** a un lado mayor 
 (`LADO_MAYOR_TRABAJO`), publican sus métricas con el contrato común y su evidencia, y guardan una
 imagen de verificación.
 
-## Percepción compartida (`shared_perception_tool.py`)
+## Detección de cajas (`tools/deteccion.py`) — portada (2026-12-03)
 
-- **v1:** YOLO11m elige la caja de **más confianza** si supera 0,75; si no, el blob mayor del mapa
-  de saliencia espectral (Otsu). Publica `bbox`, `fuente` (yolo, saliencia o sin_sujeto_claro) y
-  el mapa de saliencia.
-- **v2:** YOLO publica **todas** las cajas por encima de un umbral bajo (a fijar antes de anotar
-  la calibración), numeradas y dibujadas sobre la foto para el triaje. El sujeto lo elige el VLM
-  entre esas cajas; si no tiene caja, no se mide (límite declarado, ver `patronesSistema.md`). La
+- **v1** (`shared_perception_tool.py`): YOLO11m elige la caja de **más confianza** si supera
+  0,75; si no, el blob mayor del mapa de saliencia espectral (Otsu). Publicaba `bbox`, `fuente`
+  (yolo, saliencia o sin_sujeto_claro) y el mapa de saliencia.
+- **v2:** YOLO publica **todas** las cajas con confianza ≥ `CONFIANZA_MIN` = **0,20**,
+  numeradas y dibujadas sobre la foto para el triaje. El sujeto lo elige el VLM entre esas
+  cajas; si no tiene caja, no se mide (límite declarado, ver `patronesSistema.md`). La
   saliencia queda solo para el equilibrio visual: deja de ser la alternativa para el sujeto.
+- **YOLO es un proponedor de regiones** (2026-12-03): importa dónde pone la caja, no cómo la
+  llama. La clase no se usa para medir (SAM solo recibe las coordenadas) y **no se dibuja en la
+  imagen del triaje**: una clase equivocada («cow» sobre un caballo) podría confundir al VLM.
+  Clase y confianza quedan en la evidencia. Al sujeto lo nombra el VLM (`descripcion`).
+- **Decisiones de cálculo** (aprobadas por el usuario):
+  1. Sobre la imagen de trabajo (1024 px); la v1 pasaba la original. Las cajas quedan en el
+     mismo espacio que SAM, sin la conversión `rect_desde_bbox` de la v1.
+  2. En **CPU**, como SAM: las cajas van a SAM, y entre CPU y GPU pueden cambiar en los últimos
+     decimales. (En la v1 también corría en CPU: ultralytics no elige MPS si no se le pide.)
+  3. **Supresión de solapes sin mirar la clase** (`agnostic_nms=True`). Por defecto ultralytics
+     solo suprime solapes entre cajas de la misma clase. Medido en calibración con 0,20: sin
+     ella, 5 de las 100 fotos tendrían el mismo objeto dos veces con otra clase (f021 cow/horse,
+     f057 bird/dog, f072 toothbrush/cup/scissors, f116 banana/orange, f167 bottle/vase).
+  4. `IOU_NMS` = 0,5 y `LADO_ENTRADA_YOLO` = 640 fijados en el código (son los valores por
+     defecto de ultralytics 8.4.219), para que no cambien en silencio con otra versión.
+  5. Numeradas **de izquierda a derecha** (borde izquierdo y, si coincide, el superior), no por
+     confianza: el número no le dice al VLM cuál es la caja más segura.
+  6. Sin filtro por tamaño de caja: un sujeto pequeño en un encuadre grande es justo el caso de
+     mucho espacio negativo.
+- **Umbral** (`experimentos/umbral_yolo.py`, 2026-12-03). Criterio fijado antes de ejecutarlo:
+  el umbral más bajo de {0,10; 0,15; 0,20; 0,25} con el P90 de cajas por foto ≤ 10 en las 100
+  fotos de calibración. El 10 es una estimación de lo que se lee bien a 1024 px, no viene de
+  la literatura.
+
+  | Umbral | Mediana | P90 | Máximo | Fotos sin cajas | Cumple |
+  |---|---|---|---|---|---|
+  | 0,10 | 1 | 12,1 | 62 | 22 | No |
+  | 0,15 | 1 | 10,1 | 34 | 24 | No |
+  | **0,20** | 1 | 9,0 | 20 | 24 | **Sí** |
+  | 0,25 | 1 | 7,1 | 19 | 27 | Sí |
+
+  Con 0,15 el P90 queda en 10,1 y el criterio no se relaja. Con 0,20, 7 fotos pasan de 10
+  cajas (f007, f019, f040, f104, f144, f175 y f188, un rebaño con 20); en la imagen del triaje
+  los números se siguen leyendo.
+- **Coordenadas** como fracción del ancho y del alto (`x1, y1, x2, y2`): valen igual para la
+  original y para la de trabajo, y son lo que se guarda al anotar la calibración.
+- **Estructura:** `cargar_detector` (fallo ruidoso si faltan los pesos: ultralytics los
+  descargaría) y `detector()`, `predecir(img, confianza_min) -> list[CajaYolo]` (en píxeles),
+  `numerar` y `detectar_cajas(ruta) -> Deteccion` (cajas, `confianza_min`, dimensiones de la
+  original y las dos rutas). No publica métricas.
+- **Dos imágenes** en `outputs/verificacion/deteccion/`: `<foto>_cajas.png`, la del triaje (a
+  1024 px, trazo fino y número sobre un recuadro del color de la caja, sin ningún texto más) y
+  `<foto>_deteccion.png`, la de verificación (con clase y confianza; con muchas cajas las
+  etiquetas se solapan). Colores por turnos (cian, magenta, amarillo, verde, naranja).
 
 ## Saliencia y equilibrio (`tools/saliencia.py`) — portada (2026-12-02)
 
@@ -224,7 +268,8 @@ detección (`detectar_segmentos`, `angulos_grados`, `filtrar_fuga`), geometría 
 
 - `imagen.py`: `LADO_MAYOR_TRABAJO` = 1024, `cargar_imagen` (BGR, falla si no se puede leer) y
   `reescalar` (uniforme, INTER_AREA, no amplía).
-- `verificacion.py`: `CapaVerificacion`, recortada a lo que usa luz y tono (rectángulo, texto
-  sobre un panel oscuro y guardar). Las demás primitivas de la v1 (línea, punto, etiqueta) se
-  añaden cuando las pida su herramienta. Guarda en `outputs/verificacion/<herramienta>/` y quita
-  las tildes, porque la fuente de OpenCV solo dibuja ASCII.
+- `verificacion.py`: `CapaVerificacion` con rectángulo, texto sobre un panel oscuro y guardar
+  (luz y tono), línea y punto (líneas) y etiqueta (detección: texto en negro sobre un recuadro
+  de color, desplazado hacia dentro si no cabe). Las primitivas se añaden cuando las pide una
+  herramienta. Guarda en `outputs/verificacion/<herramienta>/` y quita las tildes, porque la
+  fuente de OpenCV solo dibuja ASCII.
