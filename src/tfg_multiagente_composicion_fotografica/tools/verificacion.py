@@ -16,10 +16,14 @@ VERIFICACION_PATH = RAIZ_PROYECTO / "outputs" / "verificacion"
 
 # Colores en BGR
 BLANCO = (255, 255, 255)
+NEGRO = (0, 0, 0)
 GRIS = (150, 150, 150)
 CIAN = (255, 255, 0)
 MAGENTA = (255, 0, 255)
 ROJO = (0, 0, 255)
+AMARILLO = (0, 255, 255)
+VERDE = (0, 255, 0)
+NARANJA = (0, 165, 255)
 
 FUENTE = cv2.FONT_HERSHEY_SIMPLEX
 OPACIDAD_FONDO_TEXTO = 0.35  # brillo que conserva la foto debajo del texto
@@ -54,6 +58,30 @@ class CapaVerificacion:
     def rectangulo(self, p1, p2, color, relleno: bool = False) -> None:
         grosor = cv2.FILLED if relleno else self.grosor
         cv2.rectangle(self.img, _px(p1), _px(p2), color, grosor)
+
+    def etiqueta(self, p, texto: str, color) -> None:
+        """Texto corto en negro sobre un recuadro relleno de `color`, con su esquina superior
+        izquierda en p.
+
+        Sirve para numerar cajas: el fondo del color de la caja dice a cuál pertenece el número.
+        Si no cabe en la imagen (una caja pegada al borde derecho o al inferior), se desplaza
+        hacia dentro para que se lea entero.
+        """
+        texto = solo_ascii(texto)
+        (ancho_texto, alto_texto), base = cv2.getTextSize(texto, FUENTE, self.escala, self.grosor)
+        margen = self.grosor + 2
+        ancho_recuadro = ancho_texto + 2 * margen
+        alto_recuadro = alto_texto + base + 2 * margen
+
+        x = min(max(0, int(p[0])), self.ancho - ancho_recuadro)
+        y = min(max(0, int(p[1])), self.alto - alto_recuadro)
+        cv2.rectangle(
+            self.img, (x, y), (x + ancho_recuadro - 1, y + alto_recuadro - 1), color, cv2.FILLED
+        )
+        origen = (x + margen, y + margen + alto_texto)
+        cv2.putText(
+            self.img, texto, origen, FUENTE, self.escala, NEGRO, self.grosor, cv2.LINE_AA
+        )
 
     def texto(self, lineas: list[tuple[str, tuple]], y_inicial: int = 0) -> None:
         """Bloque de líneas (texto, color) arriba a la izquierda, sobre un panel oscuro."""
