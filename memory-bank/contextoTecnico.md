@@ -58,11 +58,13 @@ Copiados de la v1 el 2026-11-26; los MD5 de YOLO y SAM coinciden con los de refe
 
 ```
 src/tfg_multiagente_composicion_fotografica/
-  main.py          # Flow (AnalisisComposicionFlow) y scripts kickoff / plot
+  main.py          # Flow (AnalisisComposicionFlow), validación de la entrada (formato y
+                   # límite de 80 MP) y scripts kickoff / plot
   metricas.py      # contrato: fichas, métricas, informes y escalas de lectura
-  parametros/      # escalas_lectura.json, modelo_nulo_fuga.json (y, al portarlos, los pesos W)
+  parametros/      # escalas_lectura.json, modelo_nulo_fuga.json, pesos_contextuales.json (W)
   tools/           # herramientas de visión (fase 1)
     imagen.py        # carga y reescalado al lado de trabajo (1024 px)
+    contexto.py      # CNN de contexto y pesos W
     verificacion.py  # imágenes de verificación → outputs/verificacion/<herramienta>/
     luz_tono.py      # exposición y esquema cromático
     lineas.py        # convergencia hacia un punto de fuga (Canny + Hough, modelo nulo)

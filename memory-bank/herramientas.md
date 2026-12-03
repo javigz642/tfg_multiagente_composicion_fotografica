@@ -50,18 +50,50 @@ imagen de verificación.
   desplazado y 2 desplazado. Las direcciones más frecuentes son «hacia abajo» (25) y «hacia
   arriba» (21). Es solo una descripción: no se ha tocado nada a partir de ella.
 
-## Clasificador de contexto (`cnn_context.py`)
+## Clasificador de contexto y pesos W (`tools/contexto.py`) — portado (2026-12-03)
 
 - ResNet18 ajustada con *fine-tuning* sobre EVA. Clases: `animal`, `arquitectura`, `paisaje`,
   `producto-still_life`, `retrato-humano`; **"otro"** si la confianza es menor que 0,85
-  (`umbral.json`). F1 mínima 0,77 en EVA.
-- La v1 generaba mapas Grad-CAM (dependencia `grad-cam`): decidir al portarla si se conservan.
-- Su etiqueta selecciona la fila de pesos W (`pesos_contextuales.json` de la v1; "otro" → pesos
-  uniformes). Los pesos son una hipótesis de diseño (Freeman, Präkel): defenderlos con análisis de
-  sensibilidad.
-- Al portar W, la columna `espacio_aislamiento_sujeto` se renombra a `espacio_aislamiento` para
-  que coincida con las dimensiones del contrato (una guarda lo comprueba). Sin horizonte, hay que
-  revisar la fila de paisaje (líneas = 0,19): ahí la perspectiva casi nunca aplica.
+  (`umbral.json`; una confianza igual se acepta). F1 mínima 0,77 en EVA.
+- **Sin Grad-CAM** (2026-12-03): en la v2 nadie consume el mapa (el agente visual ve la foto y
+  el técnico no ve imágenes), y la dependencia `grad-cam` arrastra `opencv-python`. El análisis
+  de las confusiones con Grad-CAM ya está hecho en el entrenamiento y sigue describiendo esta
+  red, porque los pesos son los mismos.
+- **Lectura con `cargar_imagen`** (2026-12-03), como el resto de herramientas, y después el
+  preprocesado del entrenamiento sin tocar: lado corto a 256, recorte central de 224 y
+  normalización de ImageNet. Motivo: PIL no aplica la orientación EXIF y OpenCV sí, así que con
+  PIL una foto vertical de móvil llegaba tumbada a la CNN. En las 100 fotos de calibración, PIL
+  y OpenCV leen píxeles idénticos, y la CNN da **probabilidades idénticas** con las dos
+  lecturas. Desaparecen la decodificación reducida (> 40 MP) y el límite de 400 MP de la v1: los
+  sustituye el límite de la entrada. El preprocesado usa las transformaciones de torchvision y
+  no se reimplementa a mano: una versión a mano (con `Image.resize`, que interpola en bicúbico,
+  y redondeo propio) cambiaba la etiqueta de 6 de las 100 fotos de calibración y movía una
+  probabilidad hasta 0,20.
+- **Límite de 80 MP a la entrada del Flow** (`comprobar_tamano` en `main.py`, 2026-12-03):
+  cubre las cámaras habituales (hasta 61 MP) y queda por debajo del aviso de PIL (89 MP). Solo
+  lee la cabecera. Por encima de unos 179 MP PIL no abre ni la cabecera
+  (`DecompressionBombError`) y se da el mismo mensaje. También rechaza un fichero que no es una
+  imagen.
+- No publica métricas ni guarda imagen de verificación: devuelve `Contexto` (etiqueta,
+  confianza, fila de W y, como evidencia, las 5 probabilidades y el umbral).
+- **Estructura:** `cargar_clases` (los índices de `class_to_idx.json` deben ser 0…n − 1 y
+  ninguna clase puede llamarse "otro") y `cargar_umbral` (entre 0 y 1), `construir_red`,
+  `clasificador()` (se carga una vez, la primera vez que se usa), `cargar_pesos` y
+  `pesos_vigentes()`, `preparar_imagen`, `calcular_probabilidades`, `decidir_etiqueta` y
+  `clasificar_contexto(ruta) -> Contexto`.
+- **W** (`parametros/pesos_contextuales.json`): mismas cifras, con la columna
+  `espacio_aislamiento_sujeto` renombrada a `espacio_aislamiento`. La guarda de `cargar_pesos`
+  comprueba que las columnas son `Dimension` en el mismo orden, que las filas son las clases de
+  la red más "otro" y que cada fila tiene 4 pesos en [0, 1] que suman 1. Los pesos son una
+  hipótesis de diseño (Freeman, Präkel): defenderlos con análisis de sensibilidad.
+- **Fila de paisaje sin tocar** (2026-12-03): W solo ordena las dimensiones, y líneas (0,19) ya
+  es el menor peso de la fila. Bajarlo no cambia ningún orden, y sin perspectiva la dimensión no
+  tiene hechos y no aparece.
+- La fila "otro" es uniforme: al ordenar por W en consolidar (fase 2) hará falta un desempate
+  fijo, por el orden de `Dimension`.
+- **Primeros datos en calibración** (100 fotos): 23 otro, 18 arquitectura, 17 retrato-humano,
+  16 paisaje, 14 animal y 12 producto. Dos fotos quedan a menos de 0,02 del umbral (f085 y
+  f123). Es solo una descripción: no se ha tocado nada a partir de ella.
 
 ## Composición espacial (`composicion_espacial_tool.py`)
 

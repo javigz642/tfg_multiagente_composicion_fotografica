@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1–4 y conjunto de datos hechos; sigue la tarea 5) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1–5 y conjunto de datos hechos; sigue la tarea 6) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -31,14 +31,17 @@
 - **Saliencia y equilibrio** (fase 1, tarea 4): `tools/saliencia.py` publica `d_equilibrio`
   con la dirección del desplazamiento en el detalle, su evidencia y la imagen de verificación
   en `outputs/verificacion/saliencia/`. Determinista en las 100 fotos de calibración.
-- `uv run pytest`: 194 tests rápidos en verde (4 de la entrada, 62 del contrato, 8 del conjunto
-  de datos, 3 de la imagen, 23 de luz y tono, 59 de líneas y 35 de saliencia).
-  `uv run pytest -m integracion`: 300 (luz y tono, líneas y saliencia en las fotos de
+- **CNN de contexto y W** (fase 1, tarea 5): `tools/contexto.py` devuelve `Contexto` (etiqueta,
+  confianza, fila de W y, como evidencia, las probabilidades y el umbral). La entrada del Flow
+  rechaza fotos de más de 80 MP. Determinista en las 100 fotos de calibración.
+- `uv run pytest`: 236 tests rápidos en verde (8 de la entrada, 62 del contrato, 8 del conjunto
+  de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia y 37 de contexto).
+  `uv run pytest -m integracion`: 400 (luz y tono, líneas, saliencia y contexto en las fotos de
   calibración). `uv run ruff check`: sin avisos.
 
 ## Qué falta
 
-Fase 1 desde la tarea 5 (CNN de contexto y W), y las fases 2 a 4.
+Fase 1 desde la tarea 6 (YOLO con todas las cajas numeradas), y las fases 2 a 4.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -99,4 +102,6 @@ OpenCV).
 | 2026-12-02 | Entorno: se excluye `opencv-python` (`exclude-dependencies` de uv) para que solo quede contrib; con las dos, el binario de la básica sobrescribía al de contrib y desaparecía `cv2.saliency` |
 | 2026-12-02 | Saliencia: se calcula a 1024 px y en coma flotante (la v1, sobre la original y en 8 bits); una imagen uniforme lanza error; la dirección del desplazamiento va en el detalle |
 | 2026-12-02 | Forma de trabajo: en las herramientas, esqueleto con TODO en el núcleo del cálculo para el usuario; carga, visualización y tests los hace el asistente |
+| 2026-12-03 | CNN de contexto: sin Grad-CAM (el análisis de las confusiones ya está hecho en el entrenamiento); lee la foto con `cargar_imagen`, como el resto de herramientas (corrige la orientación EXIF; en calibración da probabilidades idénticas); la fila de paisaje de W no se toca (W solo ordena y líneas ya es su menor peso) |
+| 2026-12-03 | Entrada del Flow: límite de 80 MP, comprobado en la cabecera; sustituye a la decodificación reducida y al límite de 400 MP de la CNN |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |
