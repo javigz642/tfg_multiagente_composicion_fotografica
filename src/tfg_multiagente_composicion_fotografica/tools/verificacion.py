@@ -59,6 +59,13 @@ class CapaVerificacion:
         grosor = cv2.FILLED if relleno else self.grosor
         cv2.rectangle(self.img, _px(p1), _px(p2), color, grosor)
 
+    def contorno(self, mascara: np.ndarray, color) -> None:
+        """Borde exterior de una máscara booleana (la silueta de un sujeto)."""
+        contornos, _ = cv2.findContours(
+            mascara.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )
+        cv2.drawContours(self.img, contornos, -1, color, self.grosor)
+
     def etiqueta(self, p, texto: str, color) -> None:
         """Texto corto en negro sobre un recuadro relleno de `color`, con su esquina superior
         izquierda en p.

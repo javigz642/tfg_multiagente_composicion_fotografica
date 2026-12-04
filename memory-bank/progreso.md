@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1–6 y selección del conjunto de datos hechas; siguen SAM y la anotación de calibración) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1–7 y selección del conjunto de datos hechas; siguen los criterios de organización, la anotación de calibración y la recalibración) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -38,15 +38,20 @@
   todas las cajas de YOLO con confianza ≥ 0,20 numeradas de izquierda a derecha, la imagen del
   triaje (solo números) y la de verificación (con clase y confianza), en
   `outputs/verificacion/deteccion/`. Determinista en las 100 fotos de calibración.
-- `uv run pytest`: 246 tests rápidos en verde (8 de la entrada, 62 del contrato, 8 del conjunto
-  de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37 de contexto y
-  10 de detección). `uv run pytest -m integracion`: 500 (luz y tono, líneas, saliencia,
-  contexto y detección en las fotos de calibración). `uv run ruff check`: sin avisos.
+- **Sujetos** (fase 1, tarea 7): `tools/sujetos.py` mide de 1 a 3 sujetos (cada uno, la unión
+  de sus cajas) con SAM: `d_tercios`, `d_centro` y `separacion_detalle` por sujeto y
+  `espacio_negativo`, con los motivos de lo no medido, su evidencia y la imagen de verificación
+  en `outputs/verificacion/sujetos/`. Determinista en las fotos de calibración.
+- `uv run pytest`: 313 tests rápidos en verde (8 de la entrada, 62 del contrato, 8 del conjunto
+  de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37 de contexto,
+  10 de detección y 67 de sujetos). `uv run pytest -m integracion`: 700 (luz y tono, líneas,
+  saliencia, contexto, detección y sujetos en las fotos de calibración). `uv run ruff check`:
+  sin avisos.
 
 ## Qué falta
 
-Fase 1: SAM con varios sujetos (tarea 7), la anotación de calibración (tarea 8) y la
-recalibración (tarea 9). Después, las fases 2 a 4.
+Fase 1: los criterios de organización y la anotación de calibración (tarea 8, con «máscara
+correcta: sí/no») y la recalibración (tarea 9). Después, las fases 2 a 4.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -56,7 +61,7 @@ Se definen más adelante, pero **en el momento indicado**:
 |---|---|---|
 | Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después. A tener en cuenta: medir con fotos de prueba que no se hayan usado para calibrar y dar intervalos de confianza de κ; anotar cada foto **antes** de ver la salida del sistema; `crewai eval` (un LLM como juez) sirve de comprobación, no de evaluación principal; para la elección del sujeto, el IoU entre la máscara unida del sistema y la de la anotación, no la coincidencia exacta de cajas; y la frecuencia de «sin caja» por contexto, que mide el límite declarado (2026-11-28) |
 | Prompts del triaje | Al construir el triaje (fase 2) | Definición concreta de perspectiva (qué cuenta como líneas que convergen). **Apunte (2026-11-27): pasar dos imágenes al VLM**, la original limpia y la misma con las cajas numeradas. Motivos: el κ 0,77 de perspectiva de la v1 se midió con la original sin cajas (`aplicabilidad_vlm.py`), y las cajas tapan contenido y añaden bordes rectos que meten ruido al juzgar la perspectiva. En el prompt, nombrar cada imagen («1: original; 2: con cajas, solo para elegir sujetos por su número»); mismo tamaño en las dos, para que cada caja señale el mismo contenido en la original; cajas de trazo fino. En 5b, solo la original. **Sujeto sin caja (2026-11-28):** una caja solo vale si contiene al sujeto entero; si el sujeto no tiene caja propia, su lista va vacía, y nunca se elige una caja solo porque exista. Es el caso trampa: en la calibración de la v1, YOLO daba caja de otro objeto en 1 foto con sujeto (el jarrón de una vela cuyo protagonista es el humo) y en 2 de arquitectura sin sujeto (un coche y una bicicleta delante del edificio). **Imágenes (2026-12-03):** la de cajas (`<foto>_cajas.png`) es la imagen de trabajo de 1024 px, así que la limpia debe ser también la de trabajo. Con el umbral de 0,20, 7 fotos de calibración tienen más de 10 cajas (máximo 20): conviene mirar en ellas si el VLM elige bien |
-| Recalibración de umbrales | Al final de la fase 1, después de portar las herramientas y de crear los conjuntos | En el Mac y **solo con el conjunto de calibración**. Incluye `escalas_lectura.json` (las escalas de lectura de las 11 métricas; hasta entonces, provisionales). **Los sujetos los marca el usuario** (organización y cajas) en las fotos de calibración: el triaje no existe hasta la fase 2, y así las escalas que dependen del sujeto (`d_tercios`, `d_centro`, `espacio_negativo`, `separacion_detalle`) no arrastran los errores del VLM (2026-11-28). **Al marcar (2026-11-28):** elegir entre las cajas de YOLO, igual que el sistema, o «sin caja»; guardar las **coordenadas** de cada caja, no su número, que cambia con el umbral; y escribir antes los criterios de organización (frontera entre grupo, varios y patrón) para usar el mismo texto en el prompt del triaje. **Validez en grupo:** empezar exigiendo todas las máscaras fiables, contar cuántas fotos de grupo quedan sin medir y decidir la tolerancia con esos datos |
+| Recalibración de umbrales | Al final de la fase 1, después de portar las herramientas y de crear los conjuntos | En el Mac y **solo con el conjunto de calibración**. Incluye `escalas_lectura.json` (las escalas de lectura de las 11 métricas; hasta entonces, provisionales). **Los sujetos los marca el usuario** (organización y cajas) en las fotos de calibración: el triaje no existe hasta la fase 2, y así las escalas que dependen del sujeto (`d_tercios`, `d_centro`, `espacio_negativo`, `separacion_detalle`) no arrastran los errores del VLM (2026-11-28). **Al marcar (2026-11-28):** elegir entre las cajas de YOLO, igual que el sistema, o «sin caja»; guardar las **coordenadas** de cada caja, no su número, que cambia con el umbral; y escribir antes los criterios de organización (frontera entre grupo, varios y patrón) para usar el mismo texto en el prompt del triaje. **Validez en grupo:** empezar exigiendo todas las máscaras fiables, contar cuántas fotos de grupo quedan sin medir y decidir la tolerancia con esos datos. **Fiabilidad de la máscara (2026-12-04):** los umbrales de score (0,90) y relleno (0,20–0,95) son heredados y no calibrados; la revisión visual de calibración muestra rechazos injustos (primer plano que llena la caja, retrato con score 0,80) y justos con scores parecidos. Aprobado por el usuario: al anotar, se marca si la máscara de cada sujeto anotado es correcta (sí/no), y con eso se fijan los umbrales y la tolerancia de los grupos (datos en `contextoActivo.md`) |
 | Conjunto de datos (Unsplash) | Descarga y separación: **hechas** (2026-12-01; diseño en `conjuntoDatos.md`). Anotación de calibración: fase 1, después de portar YOLO. Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta |
 | Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
 | Interfaz gráfica | Al final, solo si sobra tiempo | Se puede adaptar la de Streamlit de la v1 |
@@ -110,4 +115,9 @@ OpenCV).
 | 2026-12-03 | Entrada del Flow: límite de 80 MP, comprobado en la cabecera; sustituye a la decodificación reducida y al límite de 400 MP de la CNN |
 | 2026-12-03 | YOLO es un proponedor de regiones: su clase no se usa para medir ni se dibuja en la imagen del triaje (solo números, de izquierda a derecha); queda en la evidencia. El límite declarado se precisa: lo que limita es la caja, no la clase. Supresión de solapes sin mirar la clase (sin ella, 5 de 100 fotos de calibración tenían un objeto duplicado con otra clase); YOLO sobre la imagen de trabajo y en CPU |
 | 2026-12-03 | Umbral de YOLO: 0,20. Criterio fijado antes de ejecutar el experimento: el más bajo de {0,10; 0,15; 0,20; 0,25} con P90 ≤ 10 cajas por foto en calibración (0,15 dio 10,1 y no se relaja). Con 0,20, 24 de 100 fotos no tienen ninguna caja |
+| 2026-12-03 | SAM y sujetos: un solo módulo (`tools/sujetos.py`) con entrada independiente del triaje (cajas como fracción y descripción; la organización no entra); separación frente al fondo común; espacio negativo solo con todos los sujetos fiables; esqueleto con TODO en el núcleo |
+| 2026-12-03 | SAM caja a caja con el embedding calculado una vez: lo que sale de una caja no depende de las demás y cuesta lo mismo que en lote |
+| 2026-12-04 | La anotación de calibración incluye «máscara correcta: sí/no» por sujeto con caja, para calibrar la fiabilidad de SAM. Las imágenes de verificación de los tests se conservan en `outputs/` (el usuario quiere ver la salida de cada herramienta) |
+| 2026-12-04 | Cada modelo se queda donde está, ahora por lo medido y no por reproducibilidad: la CNN en la GPU; YOLO en CPU (en MPS, mismas cajas y no más rápido); SAM en CPU (no funciona en MPS con PyTorch 2.6) |
+| 2026-12-04 | Reproducibilidad proporcionada: el objetivo es un sistema funcional, no idéntico bit a bit. Basta R4 (misma foto y misma elección → mismas cifras, con el test de determinismo); una diferencia numérica solo se persigue si cambia alguna etiqueta o validez en calibración. Se quita el test de integración del lote de SAM |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |
