@@ -25,8 +25,10 @@ imagen de verificación.
 - **Decisiones de cálculo** (aprobadas por el usuario):
   1. Sobre la imagen de trabajo (1024 px); la v1 pasaba la original. Las cajas quedan en el
      mismo espacio que SAM, sin la conversión `rect_desde_bbox` de la v1.
-  2. En **CPU**, como SAM: las cajas van a SAM, y entre CPU y GPU pueden cambiar en los últimos
-     decimales. (En la v1 también corría en CPU: ultralytics no elige MPS si no se le pide.)
+  2. En **CPU**. El motivo inicial (las cajas van a SAM y entre CPU y GPU cambian decimales) ya
+     no vale con el criterio de reproducibilidad del 2026-12-04; el que vale es el medido ese
+     día: en MPS da las mismas cajas en las 100 fotos de calibración y no es más rápido (9,2 s
+     frente a 8,3 s).
   3. **Supresión de solapes sin mirar la clase** (`agnostic_nms=True`). Por defecto ultralytics
      solo suprime solapes entre cajas de la misma clase. Medido en calibración con 0,20: sin
      ella, 5 de las 100 fotos tendrían el mismo objeto dos veces con otra clase (f021 cow/horse,
@@ -139,16 +141,69 @@ imagen de verificación.
   16 paisaje, 14 animal y 12 producto. Dos fotos quedan a menos de 0,02 del umbral (f085 y
   f123). Es solo una descripción: no se ha tocado nada a partir de ella.
 
-## Composición espacial (`composicion_espacial_tool.py`)
+## Sujetos (`tools/sujetos.py`) — portada (2026-12-04)
 
-- `d_tercios`: distancia normalizada del ancla al punto fuerte más cercano. `d_centro`: al centro.
-  La v1 tenía además `patron_dominante` (tercios o centrada) y `margen_patron`: **desaparecen**,
-  porque `patron_dominante` nunca podía decir "ninguno". Lo cubren las etiquetas de `d_tercios` y
-  `d_centro`.
-- `d_equilibrio`: distancia del centro de masa del mapa de saliencia al centro del encuadre
-  (métrica global, no depende del sujeto).
-- **v1:** ancla = centro de la caja. **v2:** ancla = **centroide de la máscara** de SAM; un ancla
-  por sujeto en "varios"; ancla de la unión en "grupo". Hay que recalibrar las escalas de lectura.
+Une lo que en la v1 hacían `composicion_espacial_tool.py` (tercios y centro, anclados al centro
+de la caja) y `espacio_aislamiento_tool.py` (SAM con una caja, espacio negativo y
+`ratio_nitidez`). `d_equilibrio` ya está en `saliencia.py`.
+
+- **Un solo módulo:** las 4 métricas (`d_tercios`, `d_centro`, `separacion_detalle` por sujeto;
+  `espacio_negativo` global) salen de las mismas máscaras y de una sola pasada de SAM.
+- **Entrada independiente del triaje:** `analizar_sujetos(ruta, sujetos: list[SujetoAMedir])`,
+  de 1 a 3 sujetos; cada uno con `cajas: list[CajaFraccion]` (esquinas como fracción; `[]` si no
+  tiene caja) y `descripcion`. Sirve igual con la anotación de calibración (que guarda
+  coordenadas) que con el triaje. **La organización no entra:** único, grupo y varios se miden
+  con el mismo código; en ninguno y patrón la herramienta no se llama.
+- **SAM caja a caja con el embedding calculado una vez** (`SAM2Predictor.set_image` y una
+  petición por caja): lo que sale de una caja no depende de qué otras se elijan, y cuesta lo
+  mismo que pasarlas todas juntas. (En lote, el score solo cambiaba en el séptimo decimal: sin
+  efecto práctico.) El predictor necesita los parámetros que pone el envoltorio `SAM`
+  (`imgsz=1024`, `retina_masks=True`); sin ellos las máscaras salen muy distintas.
+- `conf=0.0` (por defecto ultralytics descarta en silencio las máscaras con score < 0,25) y CPU:
+  con PyTorch 2.6, SAM no funciona en MPS (`grid_sample` con borde "border", que ultralytics
+  usa al reescalar la máscara según las proporciones de la foto; el respaldo a CPU de PyTorch
+  no lo evita). El embedding tarda 0,9 s por foto en CPU (2026-12-04).
+  `cargar_segmentador` falla de forma ruidosa si faltan los pesos (la v1 los descargaba sola).
+- **Fiabilidad de una máscara:** score ≥ 0,90 y relleno (área de la máscara / área de su caja,
+  contando lo que se sale) entre 0,20 y 0,95. Un sujeto es fiable si tiene caja y lo son
+  **todas** sus máscaras. Castiga a los grupos grandes; la tolerancia se decide con datos en la
+  recalibración (ver `progreso.md`).
+- **Colocación:** ancla = **centroide de la máscara** del sujeto (de la unión, en un grupo). Desaparecen
+  `patron_dominante` y `margen_patron` (`patron_dominante` nunca podía decir "ninguno"). El
+  detalle de `d_tercios` («punto fuerte superior izquierdo»…) solo si no sale «lejos»: con un
+  sujeto centrado, los cuatro puntos están casi a la misma distancia y nombrar uno sería ruido
+  (mismo criterio que la dirección en saliencia). `d_centro` reutiliza `distancia_al_centro`
+  de `saliencia.py`.
+- **Espacio negativo:** 100 · (1 − cobertura de la unión de todos los sujetos); válido solo si
+  todos los sujetos son fiables.
+- **Separación frente al fondo común:** el fondo es lo que no es ningún sujeto, así que en
+  «varios» un sujeto no cuenta como fondo de otro. La zona de un sujeto sin caja sí cuenta como
+  fondo (no hay máscara con que apartarla). Se conservan el margen erosionado (1 % del lado
+  menor, núcleo cuadrado, sin margen si vacía una región), el Laplaciano con núcleo de 3 × 3 en
+  coma flotante y `VAR_LAPLACIANO_MIN` = 2594 (sensibilidad del 20 % en la v1: punto débil). La
+  imagen de trabajo es de 1024 px, como en la v1, así que el umbral sigue valiendo. El caso de
+  varianza total nula desaparece: queda por debajo de la textura mínima.
+- **Motivos** (los escribe el código, con la descripción entre paréntesis): sin caja («El
+  detector no reconoce este tipo de sujeto (el faro)…»), máscara no fiable («No se pudo recortar
+  con fiabilidad la silueta del sujeto (…)»), sin textura y sin fondo.
+- **Evidencia:** por caja, score, relleno y fiable; por sujeto, cobertura, ancla, punto fuerte
+  más cercano y varianzas. Se calcula **aunque la máscara no sea fiable** (sus métricas no se
+  publican): sirve para decidir la tolerancia de los grupos en la recalibración.
+- **Verificación** (`outputs/verificacion/sujetos/`): rejilla de tercios y puntos fuertes en
+  gris; por sujeto, en su color, sus cajas con la etiqueta `s1`…, el contorno de la máscara, el
+  ancla y la línea al punto fuerte; línea blanca al centro; resumen de máscaras fiables y citas.
+  Primitiva nueva `contorno` en `verificacion.py`.
+- **Estructura:** carga y segmentación (`cargar_segmentador`, `segmentador`, `segmentar`,
+  `a_pixeles`); núcleo del cálculo (`relleno_caja`, `mascara_fiable`, `union_mascaras`,
+  `centroide`, `punto_fuerte_mas_cercano`, `porcentaje_espacio_negativo`,
+  `varianzas_detalle` con `erosionar`, `indice_separacion`); métricas (`motivo_sujeto`,
+  `medir_tercios`, `medir_separacion`, `evaluar_cajas`, `medir_sujeto`,
+  `medir_espacio_negativo`); `analizar_sujetos` y la verificación.
+- **Tests** (`tests/test_sujetos.py`): 67 rápidos (núcleo con máscaras sintéticas, y la
+  herramienta con un SAM falso que devuelve la elipse inscrita en cada caja; 17
+  implementaciones equivocadas del núcleo las detecta algún test) y 200 de integración (cada
+  una de las 3 primeras cajas de YOLO como sujeto, dos veces para el determinismo, y todas las
+  cajas como un grupo).
 
 ## Líneas y dirección (`lineas_direccion_tool.py`) — la que necesita el ajuste
 
@@ -209,27 +264,6 @@ detección (`detectar_segmentos`, `angulos_grados`, `filtrar_fuga`), geometría 
   `medir_convergencia` compara `round(score, DECIMALES_NULO) > score_nulo` (`DECIMALES_NULO` =
   4), y la guarda de la tabla comprueba que no tiene más decimales. En calibración afectaba a 3
   fotos (f129, f166 y f198, con fuerza ≈ 1,0001 «débil»), que pasan a «no medida».
-
-## Espacio y aislamiento (`espacio_aislamiento_tool.py`)
-
-- Máscara del sujeto con SAM 2.1 base en CPU, a partir de la caja. Validez: `score ≥ 0,90` y
-  relleno de la caja entre 0,20 y 0,95.
-- `espacio_negativo` (en la v1, `ratio_espacio_negativo`) = 1 − cobertura de la máscara.
-- `separacion_detalle` (en la v1, `ratio_nitidez`; se renombra porque mide densidad de detalle,
-  no enfoque) = (var_figura − var_fondo) / (var_figura + var_fondo) de la varianza del
-  Laplaciano, con un margen erosionado en la frontera. Exige textura mínima
-  (`VAR_LAPLACIANO_MIN` = 2594, sensibilidad 20 % en la v1: punto débil).
-- **v2:** SAM recibe todas las cajas elegidas en una sola llamada (ultralytics 8.4.219 acepta N
-  cajas y calcula el embedding de la imagen una vez). Cada sujeto es la unión de las máscaras de
-  sus cajas; el espacio negativo usa la unión de todos y la separación mide cada sujeto frente al
-  fondo común. La condición "la caja viene de YOLO" se sustituye por la elección del sujeto que
-  hace el VLM.
-- **Validez de un grupo:** todas sus máscaras deben ser fiables. Castiga a los grupos grandes, y
-  además el relleno de la v1 es *área de la máscara / área de la caja* y cuenta lo que se sale de
-  la caja: una máscara que invade al vecino puede pasar de 0,95 aunque a la unión no le afecte. Se
-  empieza así y la tolerancia se decide con datos en la recalibración (ver `progreso.md`).
-- **Test al portarla:** la máscara de una caja debe ser idéntica sola y dentro de un lote. Si no
-  lo es, se llama a SAM caja a caja reutilizando el embedding (`set_image`).
 
 ## Luz y tono (`tools/luz_tono.py`) — portada (2026-12-01)
 

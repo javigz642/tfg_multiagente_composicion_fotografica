@@ -113,7 +113,10 @@ Por cada foto de calibración, el usuario marca:
   Las cajas son las de `tools/deteccion.py` (confianza ≥ 0,20), sobre la misma imagen numerada
   que verá el triaje, y las coordenadas van como fracción del ancho y del alto;
 - **hay perspectiva: sí/no**, para calibrar `fuerza_convergencia` solo donde aplica
-  (2026-12-01).
+  (2026-12-01);
+- **máscara correcta: sí/no** de cada sujeto con caja, mirando su máscara de SAM (2026-12-04):
+  con esa marca se fijan los umbrales de fiabilidad (score y relleno) y la tolerancia de los
+  grupos en la recalibración.
 
 ## Variantes degradadas
 

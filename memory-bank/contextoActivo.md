@@ -2,15 +2,42 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-03 (detección con YOLO)
+**Última actualización:** 2026-12-04 (SAM y sujetos, terminada)
 
 ## Foco actual
 
-**Tarea 6 de la fase 1, detección de cajas con YOLO: terminada** en la rama
-`feat/yolo-cajas`, pendiente de commit y de PR a `main`. La tarea 5 (CNN de contexto) ya está
-fusionada (PR #7). Siguen la **tarea 7, SAM con varios sujetos**, y la **anotación de
-calibración** (tarea 8), que ya se puede hacer: el umbral de YOLO está fijado. Antes de anotar
-hay que escribir los criterios de organización.
+**Tarea 7 de la fase 1, SAM con varios sujetos: terminada** en la rama `feat/sam-sujetos`,
+pendiente de commit y de PR a `main`. Sigue la **anotación de calibración** (tarea 8): antes de
+anotar hay que escribir los criterios de organización (decisión aplazada; propuesta del
+2026-12-03: grupo si se describiría la colocación de «ellos» como un todo, varios si se
+describiría la de cada uno, patrón si el protagonista es la repetición o hay más de 3
+protagonistas separados sin unidad; y un grupo del que el detector solo ve una parte no se mide
+como grupo). Al anotar se marca también «máscara correcta: sí/no».
+
+## Cambios recientes (2026-12-03 y 2026-12-04, SAM y sujetos)
+
+- Decisiones aprobadas por el usuario (detalle en `herramientas.md`): un solo módulo
+  `tools/sujetos.py`; entrada independiente del triaje (`SujetoAMedir` con cajas como fracción
+  y descripción; la organización no entra); fiabilidad por caja y sujeto fiable si lo son todas
+  sus máscaras; ancla = centroide de la máscara; espacio negativo solo con todos los sujetos
+  fiables; separación frente al fondo común; cajas ya en el espacio de trabajo; fallo ruidoso
+  si faltan los pesos.
+- SAM se llama caja a caja con el embedding calculado una vez (la alternativa prevista; en
+  lote, el score solo cambiaba en el séptimo decimal).
+- **Criterio de reproducibilidad** (decisión del usuario, 2026-12-04): el objetivo es un
+  sistema funcional, no reproducible bit a bit. Basta R4 (misma foto y misma elección de
+  sujetos → mismas cifras), que comprueba el test de determinismo. Una diferencia numérica solo
+  se persigue si cambia alguna etiqueta o alguna validez en calibración. Por eso se quitó el
+  test de integración del lote.
+- Decisión menor: el punto fuerte va en el detalle de `d_tercios` solo si no sale «lejos».
+- `tools/verificacion.py`: primitiva `contorno`.
+- `tools/sujetos.py` completo (detalle en `herramientas.md`).
+- `tests/test_sujetos.py`: 67 rápidos (núcleo con máscaras sintéticas y la herramienta con un
+  SAM falso que devuelve la elipse inscrita en cada caja) y 200 de integración (varios y grupo
+  en las fotos de calibración; el de grupo se salta en las 60 fotos con menos de 2 cajas).
+  17 implementaciones equivocadas del núcleo las detecta algún test. En total, 313 rápidos y
+  700 de integración, en verde; ruff sin avisos.
+- Dispositivo de cada modelo revisado con datos (ver `contextoTecnico.md`): sin cambios.
 
 ## Cambios recientes (2026-12-03, detección con YOLO)
 
@@ -167,10 +194,9 @@ queda cerrado hasta la fase 3.
    3. ~~Líneas (ajuste de convergencia).~~ Hecha y fusionada (2026-12-02, PR #5).
    4. ~~Saliencia y equilibrio.~~ Hecha y fusionada (2026-12-02, PR #6).
    5. ~~CNN de contexto y W.~~ Hecha y fusionada (2026-12-03, PR #7).
-   6. ~~YOLO con todas las cajas numeradas.~~ Hecha (2026-12-03; umbral 0,20); falta
-      fusionarla en `main`.
-   7. SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio negativo
-      y separación, con el test del lote.
+   6. ~~YOLO con todas las cajas numeradas.~~ Hecha y fusionada (2026-12-03, PR #8).
+   7. ~~SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio
+      negativo y separación.~~ Hecha (2026-12-04); falta fusionarla en `main`.
    8. Conjuntos de calibración y test: ~~selección, descarga, reparto y comprobación~~ (hechos,
       2026-12-01). YOLO ya está portado: escribir los criterios de organización y marcar en
       calibración organización, sujetos (entre las cajas de `<foto>_cajas.png`, guardando
@@ -185,6 +211,31 @@ queda cerrado hasta la fase 3.
   quedan por debajo de `RATIO_CROMATICO_MIN` (heredado de la v1, κ 0,91), y «complementario» sale
   en 33 de las 79 con color. Son datos descriptivos; la aplicabilidad del color no se anota en
   calibración.
+- **Para la recalibración (tarea 9): la textura mínima de la separación casi nunca se cumple.**
+  Tomando cada caja de YOLO de calibración como sujeto único (no son los sujetos anotados), 207
+  de 285 cajas dan máscara fiable, y de ellas solo 18 (9 %) pasan `VAR_LAPLACIANO_MIN` = 2594.
+  max(var_figura, var_fondo): P10 100, mediana 557, P90 2462. Ejemplo: el fondo de estanterías de
+  f020 da 652. El cálculo es el de la v1 (1024 px, Laplaciano 3 × 3 en coma flotante), donde ya
+  constaba como punto débil (sensibilidad del 20 %). Es un dato descriptivo, medido con la
+  implementación de referencia; no se ha tocado nada a partir de él.
+- **Para la recalibración (tarea 9): la fiabilidad de las máscaras** (revisión visual del
+  2026-12-04, cada caja de YOLO de calibración con su máscara; implementación de referencia).
+  Las máscaras de SAM son buenas en general. De 285 cajas, 207 fiables; 74 de los 78 rechazos
+  son por score. Las cajas de menos del 1 % del encuadre solo son fiables en el 48 %, y las de
+  más del 5 %, en más del 90 %. Rechazos injustos: f021 (primer plano de un caballo; la caja es
+  casi la foto y una máscara correcta da relleno 0,98) y f120 (retrato bien recortado con score
+  0,80). Rechazo justo: f198 (la máscara de la mujer invade la pierna del hombre y el fondo,
+  0,89). 40 cajas tienen el score entre 0,85 y 0,90, así que el score solo no separa bien las
+  máscaras buenas de las malas. **Grupos:** exigir todas las máscaras fiables tumba grupos que
+  la unión mide bien: f188 (rebaño, 19 de 20 fiables) y f027 (7 personas, 6 fiables; la que
+  falla está tapada por otra). Lo que falla en un miembro suele caer dentro de otro miembro, y
+  a la unión no le afecta. **Para los criterios de organización:** en f007 (estorninos) YOLO
+  ve 13 de unos 200 pájaros y en f188 faltan las ovejas del fondo; un grupo del que el
+  detector solo ve una parte no se puede medir como grupo.
+- Las imágenes de `outputs/verificacion/sujetos/` que dejan los tests de integración no son
+  sujetos reales (cajas de YOLO elegidas por posición, y el test de grupo sobrescribe el de
+  varios): sirven para ver cómo es la salida, no para juzgar qué se mide. Se conservan
+  (decisión del usuario).
 - **Propuesta pendiente de aprobación:** guardar cada respuesta del LLM junto al informe y medir
   la estabilidad del triaje repitiéndolo sobre una muestra (la temperatura no se puede fijar; ver
   `contextoTecnico.md`). Si se aprueba, pasa a las decisiones aplazadas de la fase 2.

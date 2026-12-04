@@ -23,7 +23,10 @@ Las versiones exactas están congeladas en `uv.lock`.
   experimentos y resultados.
 - **Windows (RTX 4060, CUDA 12.4):** solo para comparar. El `pyproject.toml` instala ahí torch con
   CUDA desde el índice de PyTorch.
-- SAM corre siempre en **CPU** (lección de la v1: entre CPU y GPU cambia algún píxel de la máscara).
+- **Dispositivo de cada modelo** (medido el 2026-12-04; ya no se elige por reproducibilidad):
+  la CNN usa la GPU si la hay (CUDA o MPS); YOLO, CPU (en MPS da las mismas cajas y no es más
+  rápido); SAM, CPU (no funciona en MPS con PyTorch 2.6). En Windows, YOLO y SAM también van en
+  CPU porque el dispositivo está fijado en el código, aunque allí CUDA los admitiría.
   YOLO también, porque sus cajas van a SAM (2026-12-03).
 - Dos máquinas distintas no dan resultados idénticos bit a bit: los resultados de la memoria se
   producen solo en el Mac.
@@ -71,6 +74,7 @@ src/tfg_multiagente_composicion_fotografica/
     lineas.py        # convergencia hacia un punto de fuga (Canny + Hough, modelo nulo)
     saliencia.py     # equilibrio visual (residuo espectral, centro de masa)
     deteccion.py     # YOLO: cajas numeradas para el triaje
+    sujetos.py       # SAM: colocación, espacio negativo y separación de 1 a 3 sujetos
 tests/             # tests de pytest (ayudas.py y conftest.py: fotos de calibración y limpieza)
 experimentos/      # conjunto_datos.py (selección y reparto) y umbral_yolo.py
 models/            # pesos de YOLO, SAM y la CNN
