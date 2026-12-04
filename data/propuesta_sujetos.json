@@ -1,0 +1,422 @@
+{
+  "f001": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f017": {
+    "s1_cajas": "2",
+    "s1_descripcion": "el hombre de pie",
+    "s1_papel": "principal",
+    "s2_cajas": "5",
+    "s2_descripcion": "la persona que camina",
+    "s2_papel": "principal",
+    "notas": "escena de tienda con 8 personas; elegidas las dos más visibles, dudoso"
+  },
+  "f019": {
+    "s1_cajas": "7",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f021": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el caballo",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f022": {
+    "s1_cajas": "2",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f027": {
+    "s1_cajas": "1,2,3,4,5,6,7",
+    "s1_descripcion": "el grupo de amigas",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f029": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el árbol",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f030": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la botella",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f032": {
+    "s1_cajas": "1,2,3,4,5",
+    "s1_descripcion": "el grupo de amigos",
+    "s1_papel": null,
+    "notas": "la caja 6 es una parte de la persona de la caja 5"
+  },
+  "f033": {
+    "s1_cajas": "1,2",
+    "s1_descripcion": "las dos mujeres",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f035": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la media naranja",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f037": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la barca",
+    "s1_papel": "principal",
+    "s2_cajas": "4",
+    "s2_descripcion": "la lancha",
+    "s2_papel": "principal",
+    "notas": "las cajas 2 y 5 son personas o bultos dentro de las barcas"
+  },
+  "f038": {
+    "s1_cajas": "1,2",
+    "s1_descripcion": "las dos personas que caminan",
+    "s1_papel": null,
+    "notas": "la caja 3 es la mochila"
+  },
+  "f044": {
+    "s1_cajas": "2,3",
+    "s1_descripcion": "las dos tazas de café",
+    "s1_papel": null,
+    "notas": "la caja 1 es la mesa"
+  },
+  "f049": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f054": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el ciervo",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f057": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el geco",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f065": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el pájaro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f066": {
+    "s1_cajas": "2",
+    "s1_descripcion": "la persona que camina",
+    "s1_papel": null,
+    "notas": "las cajas 1 y 3 son el bolso y un bulto"
+  },
+  "f067": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el león",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f068": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el frutero con peras",
+    "s1_papel": "principal",
+    "s2_cajas": "1",
+    "s2_descripcion": "la tabla con peras",
+    "s2_papel": "secundario",
+    "notas": "dudoso; ninguna caja contiene el frutero con sus peras; la caja 1 es la tabla con las peras de abajo"
+  },
+  "f071": {
+    "s1_cajas": "1,2",
+    "s1_descripcion": "la pareja",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f073": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el barco blanco",
+    "s1_papel": "principal",
+    "s2_cajas": "2",
+    "s2_descripcion": "el barco azul oscuro",
+    "s2_papel": "secundario",
+    "notas": "la caja 3 es una boya"
+  },
+  "f076": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el caballo de crin rubia",
+    "s1_papel": "principal",
+    "s2_cajas": "2",
+    "s2_descripcion": "el caballo de crin oscura",
+    "s2_papel": "principal",
+    "notas": null
+  },
+  "f079": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el reloj",
+    "s1_papel": null,
+    "notas": "la caja 1 solo coge la esfera (deja fuera la correa) y la 2 es el reflejo"
+  },
+  "f080": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f089": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el árbol",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f090": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el perro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f092": {
+    "s1_cajas": "2",
+    "s1_descripcion": "el perro",
+    "s1_papel": null,
+    "notas": "la caja 1 es la pasarela"
+  },
+  "f096": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el zorro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f097": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la mandarina",
+    "s1_papel": null,
+    "notas": "la caja deja fuera el tallo y la hoja, finos: se acepta como «casi entero»"
+  },
+  "f102": {
+    "s1_cajas": "3",
+    "s1_descripcion": "la oveja",
+    "s1_papel": null,
+    "notas": "la oveja que mira a cámara; las demás son fondo"
+  },
+  "f105": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el perro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f106": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": "la caja 2 es otra persona cortada en el borde"
+  },
+  "f109": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la persona",
+    "s1_papel": null,
+    "notas": "persona muy pequeña en las dunas"
+  },
+  "f111": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el bote de café",
+    "s1_papel": null,
+    "notas": "la caja incluye también el reflejo del bote"
+  },
+  "f115": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f116": {
+    "s1_cajas": "3",
+    "s1_descripcion": "la jarra",
+    "s1_papel": "principal",
+    "s2_cajas": "2",
+    "s2_descripcion": "la pera",
+    "s2_papel": "secundario",
+    "s3_cajas": "sin caja",
+    "s3_descripcion": "las uvas",
+    "s3_papel": "secundario",
+    "notas": "bodegón; las uvas no tienen caja y la caja 1 es la mesa"
+  },
+  "f120": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el hombre",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f123": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el faro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f125": {
+    "s1_cajas": "4",
+    "s1_descripcion": "la taza de café",
+    "s1_papel": "principal",
+    "s2_cajas": "sin caja",
+    "s2_descripcion": "la planta",
+    "s2_papel": "secundario",
+    "s3_cajas": "3",
+    "s3_descripcion": "el móvil",
+    "s3_papel": "secundario",
+    "notas": "la planta no tiene caja; la caja 1 es la mesa entera"
+  },
+  "f129": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el árbol",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f132": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el zorro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f135": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el faro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f137": {
+    "s1_cajas": "2",
+    "s1_descripcion": "el perro",
+    "s1_papel": null,
+    "notas": "la caja 1 es la barca"
+  },
+  "f140": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el reloj",
+    "s1_papel": null,
+    "notas": "la caja 1 contiene el reloj con la correa; la 2 solo la esfera"
+  },
+  "f142": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el pájaro",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f145": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la taza",
+    "s1_papel": "principal",
+    "s2_cajas": "3",
+    "s2_descripcion": "el portátil",
+    "s2_papel": "secundario",
+    "s3_cajas": "sin caja",
+    "s3_descripcion": "las notas adhesivas",
+    "s3_papel": "secundario",
+    "notas": "dudoso; escritorio con muchos objetos; las notas arrugadas no tienen caja"
+  },
+  "f148": {
+    "s1_cajas": "6",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f151": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el altavoz",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f164": {
+    "s1_cajas": "4",
+    "s1_descripcion": "la taza negra",
+    "s1_papel": "principal",
+    "s2_cajas": "3",
+    "s2_descripcion": "la taza gris",
+    "s2_papel": "secundario",
+    "notas": "las cajas cubren las tazas, no los platillos enteros; la 1 es la mesa y la 2 una zona oscura"
+  },
+  "f165": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el cisne",
+    "s1_papel": null,
+    "notas": "la caja no incluye el reflejo"
+  },
+  "f167": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el frasco",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f169": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el hombre",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f170": {
+    "s1_cajas": "sin caja",
+    "s1_descripcion": "el frasco y sus cajas",
+    "s1_papel": null,
+    "notas": "grupo con una sola caja (el frasco); las dos cajas del perfume no tienen caja de YOLO"
+  },
+  "f174": {
+    "s1_cajas": "3",
+    "s1_descripcion": "el caballo más grande",
+    "s1_papel": "principal",
+    "s2_cajas": "2",
+    "s2_descripcion": "el caballo más pequeño",
+    "s2_papel": "secundario",
+    "notas": "las cajas 1 y 4 son objetos lejanos"
+  },
+  "f175": {
+    "s1_cajas": "8",
+    "s1_descripcion": "el hombre",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f182": {
+    "s1_cajas": "1",
+    "s1_descripcion": "la mujer",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f185": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el hombre",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f188": {
+    "s1_cajas": "15",
+    "s1_descripcion": "la oveja que mira a cámara",
+    "s1_papel": "principal",
+    "s2_cajas": "18",
+    "s2_descripcion": "la oveja de espaldas",
+    "s2_papel": "secundario",
+    "notas": "REVISAR organización: anotada como varios, pero la guía pone f188 (rebaño) como ejemplo de grupo; si es grupo, el rebaño va sin caja porque faltan las ovejas del fondo"
+  },
+  "f189": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el caballo",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f198": {
+    "s1_cajas": "1,2",
+    "s1_descripcion": "la pareja",
+    "s1_papel": null,
+    "notas": null
+  },
+  "f200": {
+    "s1_cajas": "1",
+    "s1_descripcion": "el hombre",
+    "s1_papel": null,
+    "notas": null
+  }
+}
