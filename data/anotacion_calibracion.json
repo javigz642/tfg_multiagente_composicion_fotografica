@@ -1,0 +1,2001 @@
+{
+  "guia": "2026-12-04",
+  "anotador": "autor del TFG",
+  "confianza_min": 0.2,
+  "fotos": [
+    {
+      "foto": "f001",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.15177467465400696,
+              "y1": 0.062067669507695086,
+              "x2": 0.8424633741378784,
+              "y2": 0.9872883100313875,
+              "clase": "person",
+              "confianza": 0.9628053307533264
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f003",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f006",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f007",
+      "organizacion": "patron",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f017",
+      "organizacion": "varios",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.3431454300880432,
+              "y1": 0.5111462098062912,
+              "x2": 0.3882750868797302,
+              "y2": 0.7503142147120143,
+              "clase": "person",
+              "confianza": 0.8166883587837219
+            }
+          ],
+          "descripcion": "el hombre de pie",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [
+            {
+              "numero": 5,
+              "x1": 0.4792577624320984,
+              "y1": 0.4984632922757056,
+              "x2": 0.5206043124198914,
+              "y2": 0.68804909267034,
+              "clase": "person",
+              "confianza": 0.8353238701820374
+            }
+          ],
+          "descripcion": "la persona que camina",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "escena de tienda con 8 personas; elegidas las dos más visibles, dudoso"
+    },
+    {
+      "foto": "f019",
+      "organizacion": "unico",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 7,
+              "x1": 0.2756719505332432,
+              "y1": 0.4440823495388031,
+              "x2": 0.34833215618413216,
+              "y2": 0.582831084728241,
+              "clase": "person",
+              "confianza": 0.8614387512207031
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f020",
+      "organizacion": "patron",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f021",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.001588515333227209,
+              "y1": 0.0016275405650958419,
+              "x2": 1.0,
+              "y2": 0.9909746050834656,
+              "clase": "cow",
+              "confianza": 0.4892220199108124
+            }
+          ],
+          "descripcion": "el caballo",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f022",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.23507776856422424,
+              "y1": 0.34788108221596636,
+              "x2": 0.6101771593093872,
+              "y2": 0.9879467200673571,
+              "clase": "person",
+              "confianza": 0.9065673351287842
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": false
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f023",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f026",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f027",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.006949196113519305,
+              "y1": 0.19897469878196716,
+              "x2": 0.38552019673009075,
+              "y2": 0.7893753051757812,
+              "clase": "person",
+              "confianza": 0.8799563646316528
+            },
+            {
+              "numero": 2,
+              "x1": 0.11406481790402767,
+              "y1": 0.36736249923706055,
+              "x2": 0.5737992451687363,
+              "y2": 1.0,
+              "clase": "person",
+              "confianza": 0.9058477878570557
+            },
+            {
+              "numero": 3,
+              "x1": 0.17763709462632882,
+              "y1": 0.032639287412166595,
+              "x2": 0.4662348056468796,
+              "y2": 0.2975236773490906,
+              "clase": "person",
+              "confianza": 0.6521686315536499
+            },
+            {
+              "numero": 4,
+              "x1": 0.338257328156502,
+              "y1": 0.20462951064109802,
+              "x2": 0.5646443297086923,
+              "y2": 0.43850383162498474,
+              "clase": "person",
+              "confianza": 0.5902681946754456
+            },
+            {
+              "numero": 5,
+              "x1": 0.4624103087483963,
+              "y1": 0.015066266059875488,
+              "x2": 0.9261085308891587,
+              "y2": 0.3125864565372467,
+              "clase": "person",
+              "confianza": 0.898095428943634
+            },
+            {
+              "numero": 6,
+              "x1": 0.47302729363315615,
+              "y1": 0.2892513573169708,
+              "x2": 0.9590726164429069,
+              "y2": 0.9967430233955383,
+              "clase": "person",
+              "confianza": 0.8995652794837952
+            },
+            {
+              "numero": 7,
+              "x1": 0.6399745102152447,
+              "y1": 0.189808189868927,
+              "x2": 0.9991383482633798,
+              "y2": 0.5391062498092651,
+              "clase": "person",
+              "confianza": 0.6652798652648926
+            }
+          ],
+          "descripcion": "el grupo de amigas",
+          "papel": "principal",
+          "mascara_correcta": false
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f029",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el árbol",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f030",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.23067605690877946,
+              "y1": 0.2625349164009094,
+              "x2": 0.7161683463008026,
+              "y2": 0.7348227500915527,
+              "clase": "kite",
+              "confianza": 0.8833932876586914
+            }
+          ],
+          "descripcion": "la botella",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f031",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f032",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.044974613934755325,
+              "y1": 0.020096040541125883,
+              "x2": 0.33828791975975037,
+              "y2": 0.9885119664703995,
+              "clase": "person",
+              "confianza": 0.9027644395828247
+            },
+            {
+              "numero": 2,
+              "x1": 0.1886356770992279,
+              "y1": 0.313629463620899,
+              "x2": 0.4965001046657562,
+              "y2": 0.9894356378012739,
+              "clase": "person",
+              "confianza": 0.9041955471038818
+            },
+            {
+              "numero": 3,
+              "x1": 0.41047629714012146,
+              "y1": 0.253082208269852,
+              "x2": 0.5482654571533203,
+              "y2": 0.7026050377451429,
+              "clase": "person",
+              "confianza": 0.6012061834335327
+            },
+            {
+              "numero": 4,
+              "x1": 0.45005255937576294,
+              "y1": 0.42343622918003115,
+              "x2": 0.7627773284912109,
+              "y2": 0.9896576733183651,
+              "clase": "person",
+              "confianza": 0.9116092324256897
+            },
+            {
+              "numero": 5,
+              "x1": 0.665638267993927,
+              "y1": 0.38085118626569375,
+              "x2": 0.9786484837532043,
+              "y2": 0.9907469987170088,
+              "clase": "person",
+              "confianza": 0.9239960312843323
+            }
+          ],
+          "descripcion": "el grupo de amigos",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja 6 es una parte de la persona de la caja 5"
+    },
+    {
+      "foto": "f033",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.42365325301273826,
+              "y1": 0.2996408939361572,
+              "x2": 0.5209993155471041,
+              "y2": 0.4895698130130768,
+              "clase": "person",
+              "confianza": 0.8994253277778625
+            },
+            {
+              "numero": 2,
+              "x1": 0.5368932461109329,
+              "y1": 0.3939385712146759,
+              "x2": 0.6534530773889984,
+              "y2": 0.6021043062210083,
+              "clase": "person",
+              "confianza": 0.9050478339195251
+            }
+          ],
+          "descripcion": "las dos mujeres",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f035",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.4519413113594055,
+              "y1": 0.09596484008073107,
+              "x2": 0.8563908338546753,
+              "y2": 0.68701149501409,
+              "clase": "orange",
+              "confianza": 0.9640042781829834
+            }
+          ],
+          "descripcion": "la media naranja",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f036",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f037",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.19112630188465118,
+              "y1": 0.7917281791261913,
+              "x2": 0.43670669198036194,
+              "y2": 0.8544836855354198,
+              "clase": "boat",
+              "confianza": 0.7567744851112366
+            }
+          ],
+          "descripcion": "la barca",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [
+            {
+              "numero": 4,
+              "x1": 0.4838750958442688,
+              "y1": 0.7235842618075284,
+              "x2": 0.6705396771430969,
+              "y2": 0.7942361691830095,
+              "clase": "boat",
+              "confianza": 0.7567428946495056
+            }
+          ],
+          "descripcion": "la lancha",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "las cajas 2 y 5 son personas o bultos dentro de las barcas"
+    },
+    {
+      "foto": "f038",
+      "organizacion": "grupo",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.3320204019546509,
+              "y1": 0.2321656973830416,
+              "x2": 0.47729891538619995,
+              "y2": 0.8824205146856672,
+              "clase": "person",
+              "confianza": 0.9046570658683777
+            },
+            {
+              "numero": 2,
+              "x1": 0.5218660235404968,
+              "y1": 0.25342492693680124,
+              "x2": 0.6692476272583008,
+              "y2": 0.8786367824699872,
+              "clase": "person",
+              "confianza": 0.9105457663536072
+            }
+          ],
+          "descripcion": "las dos personas que caminan",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja 3 es la mochila"
+    },
+    {
+      "foto": "f040",
+      "organizacion": "patron",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f042",
+      "organizacion": "patron",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f043",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f044",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.32327657570936813,
+              "y1": 0.5112431645393372,
+              "x2": 0.6676392317517412,
+              "y2": 0.738801121711731,
+              "clase": "bowl",
+              "confianza": 0.5810626149177551
+            },
+            {
+              "numero": 3,
+              "x1": 0.34059292969465954,
+              "y1": 0.2872616648674011,
+              "x2": 0.6784708241213802,
+              "y2": 0.5127454996109009,
+              "clase": "bowl",
+              "confianza": 0.616778552532196
+            }
+          ],
+          "descripcion": "las dos tazas de café",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja 1 es la mesa"
+    },
+    {
+      "foto": "f046",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f049",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.0,
+              "y1": 0.011678504757583141,
+              "x2": 0.9919560241699219,
+              "y2": 0.9967654943466187,
+              "clase": "person",
+              "confianza": 0.9391250014305115
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f053",
+      "organizacion": "patron",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f054",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.31398406624794006,
+              "y1": 0.1710468331972758,
+              "x2": 0.687494695186615,
+              "y2": 0.8177924156188965,
+              "clase": "cow",
+              "confianza": 0.6426666378974915
+            }
+          ],
+          "descripcion": "el ciervo",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f057",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.2804051339626312,
+              "y1": 0.11978120370979364,
+              "x2": 0.9533666372299194,
+              "y2": 0.5366210043866673,
+              "clase": "bird",
+              "confianza": 0.38172852993011475
+            }
+          ],
+          "descripcion": "el geco",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f059",
+      "organizacion": "patron",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f062",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f063",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f065",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.20151719450950623,
+              "y1": 0.4058700844093605,
+              "x2": 0.35371869802474976,
+              "y2": 0.6766411675347223,
+              "clase": "bird",
+              "confianza": 0.9331395030021667
+            }
+          ],
+          "descripcion": "el pájaro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f066",
+      "organizacion": "unico",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.42723128243275754,
+              "y1": 0.6719156503677368,
+              "x2": 0.5665766025218796,
+              "y2": 0.932721734046936,
+              "clase": "person",
+              "confianza": 0.8848891854286194
+            }
+          ],
+          "descripcion": "la persona que camina",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "las cajas 1 y 3 son el bolso y un bulto"
+    },
+    {
+      "foto": "f067",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.005074846614253977,
+              "y1": 0.04162406921386719,
+              "x2": 0.9863198702452612,
+              "y2": 0.9988993406295776,
+              "clase": "bear",
+              "confianza": 0.3333495557308197
+            }
+          ],
+          "descripcion": "el león",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f068",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el frutero con peras",
+          "papel": "principal",
+          "mascara_correcta": null
+        },
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.004826164338737726,
+              "y1": 0.6942200422986162,
+              "x2": 0.9725980758666992,
+              "y2": 0.9355355987101356,
+              "clase": "dining table",
+              "confianza": 0.2518688440322876
+            }
+          ],
+          "descripcion": "la tabla con peras",
+          "papel": "secundario",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "dudoso; ninguna caja contiene el frutero con sus peras; la caja 1 es la tabla con las peras de abajo"
+    },
+    {
+      "foto": "f071",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.14425773285001603,
+              "y1": 0.25679999589920044,
+              "x2": 0.5661189730915506,
+              "y2": 0.9996367692947388,
+              "clase": "person",
+              "confianza": 0.23066553473472595
+            },
+            {
+              "numero": 2,
+              "x1": 0.21458341089511546,
+              "y1": 0.4074309468269348,
+              "x2": 0.8892200279795179,
+              "y2": 0.9986903071403503,
+              "clase": "person",
+              "confianza": 0.8801950216293335
+            }
+          ],
+          "descripcion": "la pareja",
+          "papel": "principal",
+          "mascara_correcta": false
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f072",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f073",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.15478615682633196,
+              "y1": 0.42917853593826294,
+              "x2": 0.46329227301592385,
+              "y2": 0.5917513966560364,
+              "clase": "boat",
+              "confianza": 0.8952403664588928
+            }
+          ],
+          "descripcion": "el barco blanco",
+          "papel": "principal",
+          "mascara_correcta": false
+        },
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.630692570587325,
+              "y1": 0.3262137174606323,
+              "x2": 0.8523692980490095,
+              "y2": 0.5542418360710144,
+              "clase": "boat",
+              "confianza": 0.8406232595443726
+            }
+          ],
+          "descripcion": "el barco azul oscuro",
+          "papel": "secundario",
+          "mascara_correcta": false
+        }
+      ],
+      "notas": "la caja 3 es una boya"
+    },
+    {
+      "foto": "f076",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.11923681199550629,
+              "y1": 0.3113460372969552,
+              "x2": 0.47481054067611694,
+              "y2": 0.8727996020722599,
+              "clase": "horse",
+              "confianza": 0.9423679709434509
+            }
+          ],
+          "descripcion": "el caballo de crin rubia",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.5775176286697388,
+              "y1": 0.24709331255154876,
+              "x2": 0.922014594078064,
+              "y2": 0.8816180187236529,
+              "clase": "horse",
+              "confianza": 0.9468288421630859
+            }
+          ],
+          "descripcion": "el caballo de crin oscura",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f079",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el reloj",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": "la caja 1 solo coge la esfera (deja fuera la correa) y la 2 es el reflejo"
+    },
+    {
+      "foto": "f080",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.12334954493905792,
+              "y1": 0.07796640694141388,
+              "x2": 0.7911849483366935,
+              "y2": 0.9969456791877747,
+              "clase": "person",
+              "confianza": 0.9267849922180176
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f081",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f084",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f085",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f086",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f089",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el árbol",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f090",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.35347986221313477,
+              "y1": 0.1360104692296898,
+              "x2": 0.9018937945365906,
+              "y2": 0.9900635302591184,
+              "clase": "dog",
+              "confianza": 0.9168302416801453
+            }
+          ],
+          "descripcion": "el perro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f092",
+      "organizacion": "unico",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.41839778598103006,
+              "y1": 0.38167333602905273,
+              "x2": 0.5754028499301228,
+              "y2": 0.6485549211502075,
+              "clase": "dog",
+              "confianza": 0.9302137494087219
+            }
+          ],
+          "descripcion": "el perro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja 1 es la pasarela"
+    },
+    {
+      "foto": "f096",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.1743673379080636,
+              "y1": 0.08989353477954865,
+              "x2": 0.731522216796875,
+              "y2": 0.7991902232170105,
+              "clase": "dog",
+              "confianza": 0.8164657354354858
+            }
+          ],
+          "descripcion": "el zorro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f097",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.35540667150774574,
+              "y1": 0.5290170907974243,
+              "x2": 0.6430132706377824,
+              "y2": 0.7209186553955078,
+              "clase": "orange",
+              "confianza": 0.9334288835525513
+            }
+          ],
+          "descripcion": "la mandarina",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja deja fuera el tallo y la hoja, finos: se acepta como «casi entero»"
+    },
+    {
+      "foto": "f101",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f102",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 3,
+              "x1": 0.43286409974098206,
+              "y1": 0.3271948627013265,
+              "x2": 0.7981979250907898,
+              "y2": 0.9837870220285008,
+              "clase": "sheep",
+              "confianza": 0.935151994228363
+            }
+          ],
+          "descripcion": "la oveja",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la oveja que mira a cámara; las demás son fondo"
+    },
+    {
+      "foto": "f104",
+      "organizacion": "patron",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f105",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.25662174820899963,
+              "y1": 0.03142773301021095,
+              "x2": 0.8670673370361328,
+              "y2": 0.9883619739163306,
+              "clase": "dog",
+              "confianza": 0.9282486438751221
+            }
+          ],
+          "descripcion": "el perro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f106",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.4283826965406555,
+              "y1": 0.021207427605986595,
+              "x2": 0.9583010644412011,
+              "y2": 0.9986570477485657,
+              "clase": "person",
+              "confianza": 0.9242850542068481
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja 2 es otra persona cortada en el borde"
+    },
+    {
+      "foto": "f109",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.49052900590798865,
+              "y1": 0.7082297205924988,
+              "x2": 0.5350634014973005,
+              "y2": 0.7893765568733215,
+              "clase": "person",
+              "confianza": 0.8495499491691589
+            }
+          ],
+          "descripcion": "la persona",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "persona muy pequeña en las dunas"
+    },
+    {
+      "foto": "f111",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.3813365697860718,
+              "y1": 0.09244321862504898,
+              "x2": 0.5897172689437866,
+              "y2": 0.9861784178247143,
+              "clase": "bottle",
+              "confianza": 0.7092342376708984
+            }
+          ],
+          "descripcion": "el bote de café",
+          "papel": "principal",
+          "mascara_correcta": false
+        }
+      ],
+      "notas": "la caja incluye también el reflejo del bote"
+    },
+    {
+      "foto": "f115",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.0898439625491145,
+              "y1": 0.20165212452411652,
+              "x2": 0.9993408740091184,
+              "y2": 0.9995554089546204,
+              "clase": "person",
+              "confianza": 0.9175684452056885
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f116",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 3,
+              "x1": 0.3698576092720032,
+              "y1": 0.29284305277420664,
+              "x2": 0.5360175371170044,
+              "y2": 0.7262139729474332,
+              "clase": "vase",
+              "confianza": 0.6192448735237122
+            }
+          ],
+          "descripcion": "la jarra",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.1824115365743637,
+              "y1": 0.6777047158628912,
+              "x2": 0.36271101236343384,
+              "y2": 0.8995845488858122,
+              "clase": "banana",
+              "confianza": 0.6964387893676758
+            }
+          ],
+          "descripcion": "la pera",
+          "papel": "secundario",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [],
+          "descripcion": "las uvas",
+          "papel": "secundario",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": "bodegón; las uvas no tienen caja y la caja 1 es la mesa"
+    },
+    {
+      "foto": "f118",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f120",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.003356552217155695,
+              "y1": 0.0011659425775907193,
+              "x2": 0.9901107549667358,
+              "y2": 0.9823232728835435,
+              "clase": "person",
+              "confianza": 0.9445452094078064
+            }
+          ],
+          "descripcion": "el hombre",
+          "papel": "principal",
+          "mascara_correcta": false
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f123",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el faro",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f125",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 4,
+              "x1": 0.4402245216705233,
+              "y1": 0.4464951157569885,
+              "x2": 0.9805750693044355,
+              "y2": 0.756684422492981,
+              "clase": "cup",
+              "confianza": 0.9330263733863831
+            }
+          ],
+          "descripcion": "la taza de café",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [],
+          "descripcion": "la planta",
+          "papel": "secundario",
+          "mascara_correcta": null
+        },
+        {
+          "cajas": [
+            {
+              "numero": 3,
+              "x1": 0.2844057055162894,
+              "y1": 0.2606998085975647,
+              "x2": 0.7867483547356122,
+              "y2": 0.44482845067977905,
+              "clase": "cell phone",
+              "confianza": 0.5983737111091614
+            }
+          ],
+          "descripcion": "el móvil",
+          "papel": "secundario",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la planta no tiene caja; la caja 1 es la mesa entera"
+    },
+    {
+      "foto": "f129",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el árbol",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f130",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f132",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.09178806539854346,
+              "y1": 0.3854815363883972,
+              "x2": 0.7435698746935713,
+              "y2": 0.7843407392501831,
+              "clase": "dog",
+              "confianza": 0.9078064560890198
+            }
+          ],
+          "descripcion": "el zorro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f135",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el faro",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f137",
+      "organizacion": "unico",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.3742448091506958,
+              "y1": 0.4954078793525696,
+              "x2": 0.5684754848480225,
+              "y2": 0.9249542355537415,
+              "clase": "dog",
+              "confianza": 0.9193602800369263
+            }
+          ],
+          "descripcion": "el perro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja 1 es la barca"
+    },
+    {
+      "foto": "f139",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f140",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.3486154729669744,
+              "y1": 0.2708500027656555,
+              "x2": 0.732818514021261,
+              "y2": 0.7612433433532715,
+              "clase": "clock",
+              "confianza": 0.42688339948654175
+            }
+          ],
+          "descripcion": "el reloj",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja 1 contiene el reloj con la correa; la 2 solo la esfera"
+    },
+    {
+      "foto": "f142",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.6393066048622131,
+              "y1": 0.47002008287969205,
+              "x2": 0.7780963182449341,
+              "y2": 0.6270650969302342,
+              "clase": "bird",
+              "confianza": 0.868436872959137
+            }
+          ],
+          "descripcion": "el pájaro",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f144",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f145",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.09211604297161102,
+              "y1": 0.3873583475748698,
+              "x2": 0.30121201276779175,
+              "y2": 0.700329409705268,
+              "clase": "cup",
+              "confianza": 0.9584921002388
+            }
+          ],
+          "descripcion": "la taza",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [
+            {
+              "numero": 3,
+              "x1": 0.3997766375541687,
+              "y1": 0.004144965360562007,
+              "x2": 0.9110971689224243,
+              "y2": 0.5202240414089627,
+              "clase": "laptop",
+              "confianza": 0.7873927354812622
+            }
+          ],
+          "descripcion": "el portátil",
+          "papel": "secundario",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [],
+          "descripcion": "las notas adhesivas",
+          "papel": "secundario",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": "dudoso; escritorio con muchos objetos; las notas arrugadas no tienen caja"
+    },
+    {
+      "foto": "f147",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f148",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 6,
+              "x1": 0.3045771087020024,
+              "y1": 0.3525102734565735,
+              "x2": 0.6345592957437912,
+              "y2": 0.9802810549736023,
+              "clase": "person",
+              "confianza": 0.9351579546928406
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f151",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.3418375551700592,
+              "y1": 0.19359828020470582,
+              "x2": 0.658676028251648,
+              "y2": 0.7760916343532349,
+              "clase": "cup",
+              "confianza": 0.6347360610961914
+            }
+          ],
+          "descripcion": "el altavoz",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f156",
+      "organizacion": "patron",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f164",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 4,
+              "x1": 0.4626273606217972,
+              "y1": 0.5679008364677429,
+              "x2": 0.7498403970877562,
+              "y2": 0.7404977679252625,
+              "clase": "cup",
+              "confianza": 0.9334626793861389
+            }
+          ],
+          "descripcion": "la taza negra",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [
+            {
+              "numero": 3,
+              "x1": 0.03050149551771396,
+              "y1": 0.4059196412563324,
+              "x2": 0.3128649821916751,
+              "y2": 0.5630788803100586,
+              "clase": "cup",
+              "confianza": 0.9493464231491089
+            }
+          ],
+          "descripcion": "la taza gris",
+          "papel": "secundario",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "las cajas cubren las tazas, no los platillos enteros; la 1 es la mesa y la 2 una zona oscura"
+    },
+    {
+      "foto": "f165",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.3834145963191986,
+              "y1": 0.35908438234913104,
+              "x2": 0.5517963171005249,
+              "y2": 0.529334814370084,
+              "clase": "bird",
+              "confianza": 0.760044276714325
+            }
+          ],
+          "descripcion": "el cisne",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "la caja no incluye el reflejo"
+    },
+    {
+      "foto": "f166",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f167",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.2995098829269409,
+              "y1": 0.24279984831809998,
+              "x2": 0.6817114353179932,
+              "y2": 0.7473911046981812,
+              "clase": "bottle",
+              "confianza": 0.5527057647705078
+            }
+          ],
+          "descripcion": "el frasco",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f169",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.05651702731847763,
+              "y1": 0.001805334631862536,
+              "x2": 0.9593203663825989,
+              "y2": 0.989988983654585,
+              "clase": "person",
+              "confianza": 0.944963276386261
+            }
+          ],
+          "descripcion": "el hombre",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f170",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el frasco y sus cajas",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": "grupo con una sola caja (el frasco); las dos cajas del perfume no tienen caja de YOLO"
+    },
+    {
+      "foto": "f174",
+      "organizacion": "varios",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 3,
+              "x1": 0.565421462059021,
+              "y1": 0.40585349654026087,
+              "x2": 0.7512906789779663,
+              "y2": 0.7072511746116795,
+              "clase": "horse",
+              "confianza": 0.9180364012718201
+            }
+          ],
+          "descripcion": "el caballo más grande",
+          "papel": "principal",
+          "mascara_correcta": true
+        },
+        {
+          "cajas": [
+            {
+              "numero": 2,
+              "x1": 0.24036464095115662,
+              "y1": 0.46882264803996127,
+              "x2": 0.4056944251060486,
+              "y2": 0.6409118562321395,
+              "clase": "horse",
+              "confianza": 0.915722131729126
+            }
+          ],
+          "descripcion": "el caballo más pequeño",
+          "papel": "secundario",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": "las cajas 1 y 4 son objetos lejanos"
+    },
+    {
+      "foto": "f175",
+      "organizacion": "unico",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 8,
+              "x1": 0.4519258439540863,
+              "y1": 0.13236166198641106,
+              "x2": 0.601435661315918,
+              "y2": 0.9572816460582906,
+              "clase": "person",
+              "confianza": 0.919571578502655
+            }
+          ],
+          "descripcion": "el hombre",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f176",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f179",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f180",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f182",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.0029074797882012956,
+              "y1": 0.09856729209423065,
+              "x2": 0.9958283992107313,
+              "y2": 0.9985967874526978,
+              "clase": "person",
+              "confianza": 0.959648072719574
+            }
+          ],
+          "descripcion": "la mujer",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f183",
+      "organizacion": "patron",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f184",
+      "organizacion": "ninguno",
+      "hay_perspectiva": false,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f185",
+      "organizacion": "unico",
+      "hay_perspectiva": true,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.2297453223085823,
+              "y1": 0.6391614079475403,
+              "x2": 0.3796973801777859,
+              "y2": 0.8675669431686401,
+              "clase": "person",
+              "confianza": 0.9214255213737488
+            }
+          ],
+          "descripcion": "el hombre",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f187",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f188",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [],
+          "descripcion": "el rebaño",
+          "papel": "principal",
+          "mascara_correcta": null
+        }
+      ],
+      "notas": "el detector no ve las ovejas del fondo"
+    },
+    {
+      "foto": "f189",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.0016341948788886197,
+              "y1": 0.0002860069216694683,
+              "x2": 0.9983504398826979,
+              "y2": 0.9974086880683899,
+              "clase": "horse",
+              "confianza": 0.9212751388549805
+            }
+          ],
+          "descripcion": "el caballo",
+          "papel": "principal",
+          "mascara_correcta": false
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f198",
+      "organizacion": "grupo",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.15301393501924507,
+              "y1": 0.17271947860717773,
+              "x2": 0.7507000039348672,
+              "y2": 0.9980124235153198,
+              "clase": "person",
+              "confianza": 0.9253658652305603
+            },
+            {
+              "numero": 2,
+              "x1": 0.302886720687624,
+              "y1": 0.2865617871284485,
+              "x2": 0.9721594730139652,
+              "y2": 1.0,
+              "clase": "person",
+              "confianza": 0.8197868466377258
+            }
+          ],
+          "descripcion": "la pareja",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    },
+    {
+      "foto": "f199",
+      "organizacion": "ninguno",
+      "hay_perspectiva": true,
+      "sujetos": [],
+      "notas": ""
+    },
+    {
+      "foto": "f200",
+      "organizacion": "unico",
+      "hay_perspectiva": false,
+      "sujetos": [
+        {
+          "cajas": [
+            {
+              "numero": 1,
+              "x1": 0.0,
+              "y1": 0.09776993095874786,
+              "x2": 1.0,
+              "y2": 0.9986492395401001,
+              "clase": "person",
+              "confianza": 0.9495489597320557
+            }
+          ],
+          "descripcion": "el hombre",
+          "papel": "principal",
+          "mascara_correcta": true
+        }
+      ],
+      "notas": ""
+    }
+  ]
+}
