@@ -477,14 +477,20 @@ def medida(
     detalle: str | None = None,
     escalas: EscalasLectura | None = None,
 ) -> Metrica:
-    """Métrica válida. La etiqueta la calcula la escala; en las categóricas es el valor."""
+    """Métrica válida. La etiqueta la calcula la escala; en las categóricas es el valor.
+
+    La etiqueta se lee del valor redondeado a los decimales de la cita: así la cifra que se cita
+    y su etiqueta nunca se contradicen (0,0826 se cita «0,083» y, con un umbral de 0,083, lleva
+    la etiqueta superior, como un valor igual al umbral).
+    """
     ficha = obtener_ficha(nombre)
     if ficha.tipo == "categorica":
         return Metrica(
             ficha=nombre, sujeto=sujeto, valida=True, valor=valor, etiqueta=valor, detalle=detalle
         )
     valor = float(valor)  # acepta también los float de numpy
-    etiqueta = leer_etiqueta(nombre, valor, escalas or escalas_vigentes())
+    redondeado = round(valor, ficha.decimales)
+    etiqueta = leer_etiqueta(nombre, redondeado, escalas or escalas_vigentes())
     return Metrica(
         ficha=nombre, sujeto=sujeto, valida=True, valor=valor, etiqueta=etiqueta, detalle=detalle
     )

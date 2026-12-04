@@ -85,8 +85,9 @@ Los umbrales **no** van en la ficha: van en `parametros/escalas_lectura.json`, q
 recalibración. Así, recalibrar solo toca ese fichero.
 
 ```json
-{"version": "…", "provisional": true,
- "escalas": {"d_equilibrio": {"umbrales": [0.02, 0.14], "origen": "referencias de la v1"}}}
+{"version": "2026-12-04-recalibracion", "provisional": false,
+ "escalas": {"d_equilibrio": {"umbrales": [0.037, 0.076],
+                              "origen": "terciles (P33 y P67) de las fotos de calibración, n = 100"}}}
 ```
 
 - Una métrica continua con n etiquetas tiene n − 1 umbrales crecientes. Se anota el origen de
@@ -98,12 +99,132 @@ recalibración. Así, recalibrar solo toca ese fichero.
   `d_centro` suman como mucho 1/6 de la diagonal, que es la distancia entre el centro y
   cualquier punto fuerte. Así no puede salir "cerca de un punto fuerte" y "centrado" a la vez.
   La comprueban la guarda al cargar y un test.
-- **Escalas provisionales** (aprobadas el 2026-11-28; solo `d_equilibrio` viene de la v1):
-  `d_tercios` [0,03; 0,08] · `d_centro` [0,08] · `d_equilibrio` [0,02; 0,14] ·
-  `fuerza_convergencia` [1,5; 3,0] · `espacio_negativo` [50; 80] % · `separacion_detalle`
-  [−0,2; 0,2] · `luminosidad_media` [35; 65] · `contraste` [15; 25] · recortes [1] %.
-- Hasta la recalibración se usan umbrales **provisionales**, marcados como tales (de la v1 donde
-  existen). Ningún resultado de la memoria se produce con ellos.
+- **Escalas recalibradas** (2026-12-04, `"provisional": false`; método y resultados abajo):
+  `d_tercios` [0,042; 0,083] · `d_centro` [0,083] · `d_equilibrio` [0,037; 0,076] ·
+  `fuerza_convergencia` [2,3; 3,0] · `espacio_negativo` [73,5; 93,2] % · `separacion_detalle`
+  [−0,33; 0,33] · `luminosidad_media` [36,0; 66,5] · `contraste` [18,6; 24,3] · recortes [1] %.
+- Las provisionales (2026-11-28) eran `d_tercios` [0,03; 0,08] · `d_centro` [0,08] ·
+  `d_equilibrio` [0,02; 0,14] · `fuerza_convergencia` [1,5; 3,0] · `espacio_negativo` [50; 80] ·
+  `separacion_detalle` [−0,2; 0,2] · `luminosidad_media` [35; 65] · `contraste` [15; 25].
+  Ningún resultado de la memoria se produce con ellas.
+- **La etiqueta se lee del valor redondeado como en la cita** (`medida()`, 2026-12-04): sin
+  ello, 0,0826 se citaría «0,083» con la etiqueta inferior a un umbral de 0,083.
+
+## Recalibración: método (fijado el 2026-12-04, antes de cruzar ningún dato)
+
+Aprobado por el usuario antes de ejecutar nada. Solo con las 100 fotos de calibración y los
+sujetos anotados (`data/anotacion_calibracion.json`). Script: `experimentos/recalibrar.py`. Se
+hace en este orden, porque cada paso decide qué valores entran en el siguiente.
+
+**A1. Fiabilidad de una máscara (score y relleno).** Verdad de referencia: «máscara correcta»
+de los sujetos de **una sola caja** (único y varios); los grupos van en A2.
+- Candidatas: score mínimo en {0,80; 0,85; 0,88; 0,90; 0,92} × relleno en [0,20; 0,95] (con
+  tope) o [0,20; ∞) (sin tope). El mínimo de 0,20 queda por definición.
+- Precisión = máscaras correctas / máscaras aceptadas. Se elige, entre las candidatas con
+  precisión ≥ 95 %, la que acepta más máscaras correctas. Si empatan, la heredada (0,90 con
+  tope) si está entre ellas; si no, la de score más alto, y con tope antes que sin tope.
+- Si ninguna llega al 95 %: la de mayor precisión (empate: la que acepta más correctas), y se
+  declara como límite. Una candidata que no acepta ninguna máscara no se considera.
+
+**A2. Fiabilidad de un grupo.** Con los umbrales de A1, primero la regla actual: el grupo es
+fiable si lo son **todas** sus máscaras. Única alternativa: es fiable si como mucho el **10 %**
+del área de la unión lo aportan solo máscaras no fiables (|unión − unión de las fiables| /
+|unión| ≤ 0,10). Se adopta solo si no acepta ningún grupo marcado incorrecto que «todas»
+rechazara **y** recupera al menos un grupo marcado correcto. Pocos grupos: es una comprobación,
+no una estimación.
+
+**A3. Textura mínima de la separación.** Pasa a ser un suelo de ruido: el **P10** de
+max(var_figura, var_fondo) en los sujetos anotados con máscara fiable (reglas de A1 y A2) y
+con fondo, redondeado a un entero. Se descarta así el 10 % de casos más planos. Comprobación
+descriptiva, que no decide nada: mirar las fotos rechazadas.
+
+**A4. `RATIO_CROMATICO_MIN`** = 0,17 se mantiene (κ 0,91 en la v1; no se anota el color en
+calibración).
+
+**B. Escalas de lectura.** Por definición donde hay base teórica; terciles (P33 y P67,
+interpolación lineal de numpy) donde no. Todos los umbrales se redondean a los `decimales` de
+su ficha, y la etiqueta se lee del valor **redondeado como en la cita**: así una cita igual a
+un umbral lleva siempre la etiqueta superior.
+
+| Métrica | Método | Umbrales |
+|---|---|---|
+| `luminosidad_media` | Definición: L* de las reflectancias 9 % y 36 %, un paso (1 EV) por debajo y por encima del gris medio del 18 % (zonas IV y VI) | L*(0,09), L*(0,36) |
+| `recorte_sombras`, `recorte_luces` | Definición: más del 1 % del encuadre ya es una zona visible | 1 |
+| `d_tercios` | Definición: la mitad del camino entre el centro y un punto fuerte (1/6 de la diagonal) es del punto fuerte; «sobre» es la mitad de «cerca» | 1/24, 1/12 |
+| `d_centro` | Definición: la otra mitad del camino | 1/12 |
+| `separacion_detalle` | Definición: una zona con el doble de varianza que la otra, (2 − 1) / (2 + 1) | −1/3, 1/3 |
+| `d_equilibrio` | Terciles, las 100 fotos | P33, P67 |
+| `contraste` | Terciles, las 100 fotos | P33, P67 |
+| `espacio_negativo` | Terciles, fotos con sujeto y medida válida (A1–A2) | P33, P67 |
+| `fuerza_convergencia` | Terciles, fotos con perspectiva «sí» y medida válida (< 30 valores: escala menos estable, se declara) | P33, P67 |
+
+## Recalibración: resultados (2026-12-04)
+
+`uv run python experimentos/recalibrar.py`, en el Mac. Escribe
+`parametros/escalas_lectura.json` y `data/recalibracion.json` (todas las medidas y cada
+decisión, para la memoria). Los umbrales de A1–A3 se copiaron a `tools/sujetos.py`.
+
+**A1.** 57 sujetos de una caja (51 correctas, 6 incorrectas; sin filtro, precisión 0,895).
+**Ninguna candidata llega al 95 %** (límite declarado): la de mayor precisión es **score ≥
+0,92 sin tope de relleno** (53 aceptadas, 50 correctas, precisión 0,943). Rechaza 1 correcta
+y 3 incorrectas; acepta 3 incorrectas. El score de SAM no separa bien las máscaras malas: las
+otras candidatas quedan entre 0,909 y 0,943. Quitar el tope de relleno solo recupera una
+máscara correcta (un primer plano que llena su caja), en todos los scores.
+
+| Score mínimo | Con tope 0,95 (acept. / correctas / precisión) | Sin tope |
+|---|---|---|
+| 0,80 | 55 / 50 / 0,909 | 56 / 51 / 0,911 |
+| 0,85 | 54 / 50 / 0,926 | 55 / 51 / 0,927 |
+| 0,88 | 54 / 50 / 0,926 | 55 / 51 / 0,927 |
+| 0,90 (heredado) | 53 / 49 / 0,925 | 54 / 50 / 0,926 |
+| **0,92** | 52 / 49 / 0,942 | **53 / 50 / 0,943** |
+
+Por qué no se llega al 95 % (análisis descriptivo del 2026-12-04, hecho después de la
+recalibración; no cambia nada):
+- Las 6 máscaras incorrectas y su score: f120 0,797, f073 s2 0,835 y f022 0,901 (las rechaza
+  la regla elegida); f073 s1 0,952, f189 0,956 y f111 0,981 (las acepta). **El score de SAM no
+  detecta 3 de las 6 máscaras incorrectas**: tienen más score que la mayoría de las correctas.
+  Sirve como filtro grueso, no como garantía. La única correcta rechazada es f037 s2 (0,890).
+- La diferencia con el objetivo es menor que una máscara: con 53 aceptadas, cada una mueve la
+  precisión casi 2 puntos. IC 95 % (Wilson): 50/53 → [0,85; 0,98], que incluye el 95 %; sin
+  filtro, 51/57 → [0,79; 0,95].
+- Con un objetivo del 90 % saldría score ≥ 0,88 sin tope (55 aceptadas, 51 correctas, 0,927):
+  una correcta y una incorrecta más que la elegida. Un score de 0,953 (fuera de la rejilla)
+  llegaría al 95,7 %, pero con 44 correctas en vez de 50; con 0,982, al 100 % con solo 22. Subir
+  el umbral cambiaría muchos «medido» correctos por «no se pudo medir» para evitar un error.
+- Para la memoria: «objetivo del 95 %, alcanzado 94,3 % (IC 95 % [0,85; 0,98]); el score de
+  SAM no detecta 3 de las 6 máscaras incorrectas, con score ≥ 0,95».
+
+**A2.** 7 grupos con caja. La tolerancia del 10 % solo recupera f027 (6 de 7 máscaras
+fiables, 5,8 % de la unión no fiable), que está marcado como incorrecto: **se queda «todas
+fiables»**. Con ella, 5 grupos fiables (f032, f033, f038, f044 y f071) y 2 no (f027 y f198).
+f071 (la pareja) pasa como fiable con la máscara marcada incorrecta, y f198 (marcado
+correcto) no pasa: 1 de sus 2 máscaras no es fiable (42,8 % de la unión).
+
+**A3.** `VAR_LAPLACIANO_MIN` = **101** (P10 de 58 sujetos; antes 2594, que solo dejaba pasar
+el 9 %). Rechaza 5 sujetos: f080, f115 y f182 (retratos en clave baja sobre fondo oscuro),
+f167 (frasco sobre fondo liso) y f145 s2 (portátil en una foto muy desenfocada). Al mirarlos,
+los cuatro primeros son lisos de verdad; f145 es dudoso.
+
+**B. Recuento con las escalas nuevas** (descriptivo; en los terciles es casi un tercio por
+construcción):
+
+| Métrica | n | Recuento |
+|---|---|---|
+| `luminosidad_media` | 100 | 38 clave baja · 43 media · 19 alta |
+| `recorte_sombras` | 100 | 46 sin recorte · 54 apreciable |
+| `recorte_luces` | 100 | 76 sin recorte · 24 apreciable |
+| `d_tercios` | 58 | 5 sobre un punto fuerte · 11 cerca · 42 lejos |
+| `d_centro` | 58 | 24 centrado · 34 no centrado |
+| `separacion_detalle` | 53 | 12 fondo con más detalle · 7 parecido · 34 sujeto con más detalle |
+| `d_equilibrio` | 100 | 32 · 34 · 34 |
+| `contraste` | 100 | 32 · 34 · 34 |
+| `espacio_negativo` | 45 | 15 poco · 14 moderado · 16 mucho |
+| `fuerza_convergencia` | 18 | 5 débil · 5 clara · 8 fuerte (empates en 3,0 al redondear) |
+
+Para la memoria: el recorte de sombras sale «apreciable» en más de la mitad de las fotos (hay
+muchos fondos negros en el conjunto, que está diseñado para cubrir casos, como la clave baja).
+Es un dato descriptivo: el umbral se fijó por definición y no se cambia.
 
 ## Quién usa qué
 
@@ -141,12 +262,14 @@ informe.
 
 - **Aplica si:** `hay_sujeto` = organización único, grupo o varios (triaje); `hay_perspectiva` =
   respuesta del triaje; `color_suficiente` = ratio de píxeles cromáticos ≥ 0,17 (código, κ 0,91).
-- **Máscara fiable:** score de SAM ≥ 0,90 y relleno de la caja entre 0,20 y 0,95. En un sujeto
+- **Máscara fiable** (recalibrada el 2026-12-04): score de SAM ≥ 0,92 y relleno de la caja
+  ≥ 0,20, sin tope. En un sujeto
   de varias cajas («grupo»), lo tienen que ser todas sus máscaras. Un sujeto **sin caja** no tiene
   máscara: sus métricas no son válidas, y el motivo lo dice («El detector no reconoce este tipo de
   sujeto (el faro), así que no se pudo medir su colocación»). Si algún sujeto no tiene caja,
   `espacio_negativo` tampoco es válido, porque faltaría su área. **Textura mínima:**
-  `VAR_LAPLACIANO_MIN` (punto débil heredado: sensibilidad del 20 % en la v1).
+  `VAR_LAPLACIANO_MIN` = 101, un suelo de ruido (P10 de calibración, 2026-12-04; el 2594
+  heredado de la v1 solo dejaba pasar el 9 %).
 - **Detalle:** nombres de los colores, 12 sectores de 30° fijos en código (ver
   `herramientas.md`); la dirección del equilibrio, en 8 sectores de 45° y solo si no está
   "equilibrado".

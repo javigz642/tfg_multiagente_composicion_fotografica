@@ -16,6 +16,8 @@ from tfg_multiagente_composicion_fotografica.tools.imagen import cargar_imagen, 
 from tfg_multiagente_composicion_fotografica.tools.sujetos import (
     MARGEN_FRONTERA,
     PUNTOS_FUERTES,
+    RELLENO_MIN,
+    SCORE_MIN,
     VAR_LAPLACIANO_MIN,
     CajaFraccion,
     SujetoAMedir,
@@ -24,6 +26,7 @@ from tfg_multiagente_composicion_fotografica.tools.sujetos import (
     cargar_segmentador,
     centroide,
     indice_separacion,
+    mascara_fiable,
     medir_separacion,
     medir_tercios,
     porcentaje_espacio_negativo,
@@ -537,12 +540,27 @@ def test_score_bajo_no_es_fiable_pero_deja_evidencia(analizar):
     assert ev.ancla is not None  # la evidencia se calcula igual
 
 
-def test_mascara_que_llena_la_caja_no_es_fiable(analizar):
+def test_mascara_que_llena_la_caja_es_fiable(analizar):
+    # Sin tope de relleno: un primer plano llena su caja con una máscara correcta
     pedidos = [sujeto(caja_centrada(200, 200))]
     informe = analizar(pedidos, rellena_caja=True)
     validar_informe(informe, pedidos)
     assert informe.evidencia.sujetos[0].cajas[0].relleno == pytest.approx(1.0)
-    assert not informe.evidencia.sujetos[0].fiable
+    assert informe.evidencia.sujetos[0].fiable
+
+
+@pytest.mark.parametrize(
+    "score, relleno, fiable",
+    [
+        (SCORE_MIN, 0.5, True),  # score igual al mínimo: vale
+        (SCORE_MIN - 0.01, 0.5, False),
+        (0.95, RELLENO_MIN, True),
+        (0.95, RELLENO_MIN - 0.01, False),
+        (0.95, 1.3, True),  # se sale de la caja: sin tope superior
+    ],
+)
+def test_mascara_fiable(score, relleno, fiable):
+    assert mascara_fiable(score, relleno) is fiable
 
 
 def test_grupo_ancla_en_el_centroide_de_la_union(analizar):

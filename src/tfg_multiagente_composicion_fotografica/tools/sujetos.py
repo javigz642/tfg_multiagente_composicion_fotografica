@@ -59,24 +59,26 @@ DISPOSITIVO_SAM = "cpu"
 # `SAM.predict`; se fija aquí para que no cambie en silencio con otra versión.
 LADO_ENTRADA_SAM = 1024
 
-# Fiabilidad de una máscara (comprobados a ojo, no calibrados).
-# SCORE_MIN: la calidad que SAM predice para su propia máscara.
-# Relleno = área de la máscara / área de su caja. Muy bajo: SAM se quedó con una parte del
-# objeto. Muy alto: la máscara ocupa toda la caja o se sale de ella, y un objeto real casi nunca
-# llena un rectángulo, así que se ha comido fondo.
-SCORE_MIN = 0.90
+# Fiabilidad de una máscara (recalibración del 2026-12-04, experimentos/recalibrar.py).
+# SCORE_MIN: la calidad que SAM predice para su propia máscara. Elegido frente a la anotación
+# «máscara correcta» de los sujetos de una caja: la regla más precisa de las candidatas
+# (94,3 %; ninguna llegaba al 95 % fijado, límite declarado).
+# Relleno = área de la máscara / área de su caja. Por debajo de RELLENO_MIN, SAM se quedó con
+# una parte del objeto (por definición). Sin tope superior: el de 0,95 rechazaba primeros planos
+# que llenan su caja con una máscara correcta, y quitarlo no aceptaba ninguna incorrecta.
+SCORE_MIN = 0.92
 RELLENO_MIN = 0.20
-RELLENO_MAX = 0.95
 
 # Separación del fondo.
 # MARGEN_FRONTERA: franja que se descuenta a cada lado del contorno, como fracción del lado
 # menor de la imagen. En el borde de la silueta el Laplaciano responde al salto entre sujeto y
 # fondo, no al detalle de ninguno de los dos.
 MARGEN_FRONTERA = 0.01
-# Textura mínima: si ni el sujeto ni el fondo llegan a esta varianza, comparar su detalle no
-# significa nada. Depende de la resolución, por eso se mide siempre en la imagen de trabajo.
-# Ajustado con fotos anotadas; su sensibilidad es baja (20 %): es un punto débil conocido.
-VAR_LAPLACIANO_MIN = 2594.0
+# Textura mínima: si ni el sujeto ni el fondo llegan a esta varianza, el índice compara ruido
+# con ruido y no significa nada. Es un suelo de ruido: el P10 de max(var_figura, var_fondo) en
+# los sujetos anotados con máscara fiable de calibración (recalibración del 2026-12-04).
+# Depende de la resolución, por eso se mide siempre en la imagen de trabajo.
+VAR_LAPLACIANO_MIN = 101.0
 
 # Los cuatro puntos fuertes (cruces de las líneas de tercios): nombre y posición como fracción
 # del ancho y del alto.
@@ -225,8 +227,7 @@ def a_pixeles(caja: CajaFraccion, ancho: int, alto: int) -> tuple[float, float, 
 def relleno_caja(mascara: np.ndarray, caja_px: tuple[float, float, float, float]) -> float:
     """Área de la máscara / área de su caja (x1, y1, x2, y2 en píxeles).
 
-    Cuenta toda la máscara, también lo que se salga de la caja: por eso puede pasar de 1, y así
-    una máscara que invade al vecino no pasa por buena.
+    Cuenta toda la máscara, también lo que se salga de la caja: por eso puede pasar de 1.
     """
     x1, y1, x2, y2 = caja_px
     area_mascara = np.count_nonzero(mascara)
@@ -235,8 +236,8 @@ def relleno_caja(mascara: np.ndarray, caja_px: tuple[float, float, float, float]
 
 
 def mascara_fiable(score: float, relleno: float) -> bool:
-    """Una máscara es fiable si SAM confía en ella y su relleno es razonable (ver constantes)."""
-    return score >= SCORE_MIN and RELLENO_MIN <= relleno <= RELLENO_MAX
+    """Una máscara es fiable si SAM confía en ella y no se quedó con una parte (ver constantes)."""
+    return score >= SCORE_MIN and relleno >= RELLENO_MIN
 
 
 def union_mascaras(mascaras: list[np.ndarray], forma: tuple[int, int]) -> np.ndarray:
@@ -265,12 +266,7 @@ def centroide(mascara: np.ndarray) -> tuple[float, float]:
     media_y = float(np.mean(filas))
     return (media_x, media_y)
 
-PUNTOS_FUERTES = (
-    ("superior izquierdo", 1 / 3, 1 / 3),
-    ("superior derecho", 2 / 3, 1 / 3),
-    ("inferior izquierdo", 1 / 3, 2 / 3),
-    ("inferior derecho", 2 / 3, 2 / 3),
-)
+
 def punto_fuerte_mas_cercano(
     punto: tuple[float, float], ancho: int, alto: int
 ) -> tuple[int, float]:

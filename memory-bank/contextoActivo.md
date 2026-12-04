@@ -2,37 +2,49 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-04 (anotación de calibración, terminada)
+**Última actualización:** 2026-12-04 (recalibración: la fase 1 está terminada)
 
 ## Foco actual
 
-**Tarea 8 de la fase 1, anotación de calibración: terminada** en la rama
-`feat/anotacion-calibracion`, pendiente de commit y PR. Lo siguiente es la **tarea 9,
-recalibración**, en una rama nueva; antes de mirar ningún dato hay que fijar con el usuario el
-método de cada umbral (decisión aplazada de `progreso.md`).
-
-`importar` ejecutado: `data/anotacion_calibracion.json` con 100 fotos (28 ninguno, 44 unico, 9
-grupo, 10 varios, 9 patron), 76 sujetos (12 sin caja), perspectiva sí en 22 y **56 de 64
-máscaras correctas**. Incorrectas: f022, f027 (grupo de 7), f071 (pareja), f073 (los dos
-barcos), f111, f120 y f189. No se han cruzado todavía con el score ni el relleno de SAM: eso es
-la recalibración. Las notas de f017, f068 y f145 siguen diciendo «dudoso» (son libres y solo
-descriptivas).
-
-Historia de la anotación: el usuario ha anotado organización y perspectiva de las 100 fotos (28 ninguno, 44 unico, 8
-grupo, 11 varios, 9 patron; perspectiva sí en 22). Luego ha propuesto los sujetos de las 63
-fotos con sujeto, escritos en la hoja (validada sin errores; copia de la propuesta en
-`data/propuesta_sujetos.json`). El usuario los ha revisado: **acepta 62 de 63 sin cambios** y
-cambia f188 de «varios» (dos ovejas) a «grupo» sin caja («el rebaño»), que es lo que la guía
-ponía como ejemplo de grupo parcial. Hay que declararlo en la memoria al hablar del sesgo de
-anclaje. `segmentar` ejecutado: hoja de máscaras `data/anotacion_mascaras.xlsx` con **64
-sujetos con caja** en 55 fotos.
-
-Después, la segunda pasada del usuario («máscara correcta») e `importar`.
+**Fase 1 terminada.** La tarea 9, la recalibración, está hecha en la rama
+`feat/recalibracion`, pendiente de commit y PR (la tarea 8 se fusionó con el PR #10). Lo
+siguiente es la **fase 2, Flow y agentes**, en una rama nueva. Al empezarla hay que recordar
+al usuario las decisiones aplazadas de esa fase (`progreso.md`): los prompts del triaje (con
+la guía de anotación de `conjuntoDatos.md`) y el registro de cada ejecución.
 
 **Anotación del test (fase 3):** se decide en ese momento (decisión del usuario, 2026-12-04).
 El usuario pedirá hojas de cálculo para la anotación de referencia, como las de calibración.
 Recomendación pendiente para entonces: sin preanotación del LLM, porque esa anotación es la
 referencia con la que se mide la elección de sujetos del VLM.
+
+## Cambios recientes (2026-12-04, recalibración)
+
+- **Método fijado con el usuario antes de cruzar ningún dato** y anotado antes de ejecutar
+  nada (`metricas.md`, «Recalibración: método»). Al concretarlo se precisaron dos puntos de la
+  propuesta: la tolerancia de grupo se adopta si no acepta ningún grupo incorrecto **que
+  «todas» rechazara**, y la etiqueta se lee del valor redondeado (redondear solo los umbrales
+  no evitaba que una cita igual al umbral saliera con la etiqueta inferior).
+- `experimentos/recalibrar.py` ejecutado en el Mac: escribe `parametros/escalas_lectura.json`
+  (`"provisional": false`) y `data/recalibracion.json`. Resultados en `metricas.md`
+  («Recalibración: resultados»):
+  - Máscara fiable: score ≥ 0,92 y relleno ≥ 0,20, **sin tope**. Precisión 0,943: ninguna
+    candidata llegaba al 95 % fijado, y no se relaja (límite declarado; el score de SAM separa
+    mal las máscaras malas).
+  - Grupos: se queda «todas fiables» (la tolerancia solo recuperaba f027, marcado incorrecto).
+  - `VAR_LAPLACIANO_MIN` = 101 (antes 2594). Los 5 rechazados se miraron: 4 lisos y f145 dudoso.
+  - Escalas: por definición `luminosidad_media` [36,0; 66,5], recortes [1], `d_tercios`
+    [0,042; 0,083], `d_centro` [0,083] y `separacion_detalle` [−0,33; 0,33]; terciles
+    `d_equilibrio` [0,037; 0,076], `contraste` [18,6; 24,3], `espacio_negativo` [73,5; 93,2]
+    y `fuerza_convergencia` [2,3; 3,0] (n = 18).
+- `tools/sujetos.py`: nuevos `SCORE_MIN` y `VAR_LAPLACIANO_MIN`, sin `RELLENO_MAX`; quitada una
+  definición duplicada de `PUNTOS_FUERTES`. `metricas.py`: `medida()` lee la etiqueta del valor
+  redondeado a los decimales de la cita.
+- Tests: `tests/test_recalibrar.py` (27 rápidos, reglas de decisión con datos sintéticos); en
+  `test_metricas.py`, la lectura redondeada y los decimales de los umbrales reales; en
+  `test_sujetos.py`, `mascara_fiable` y la máscara que llena su caja (ahora fiable). En total,
+  410 rápidos en verde; integración, 640 en verde y 60 saltados; ruff sin avisos.
+- Para la memoria: el recorte de sombras sale «apreciable» en 54 de 100 fotos (umbral por
+  definición, no se cambia), y `fuerza_convergencia` se fija con solo 18 valores.
 
 ## Cambios recientes (2026-12-04, anotación de calibración)
 
@@ -238,39 +250,22 @@ queda cerrado hasta la fase 3.
    6. ~~YOLO con todas las cajas numeradas.~~ Hecha y fusionada (2026-12-03, PR #8).
    7. ~~SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio
       negativo y separación.~~ Hecha y fusionada (2026-12-04, PR #9).
-   8. ~~Conjuntos de calibración y test y anotación de calibración.~~ Hecha (2026-12-04),
-      pendiente de PR.
-   9. Recalibración con el conjunto de calibración, escalas de lectura incluidas.
-2. **Fase 2 — Flow y agentes.**
+   8. ~~Conjuntos de calibración y test y anotación de calibración.~~ Hecha y fusionada
+      (2026-12-04, PR #10).
+   9. ~~Recalibración con el conjunto de calibración, escalas de lectura incluidas.~~ Hecha
+      (2026-12-04), pendiente de PR.
+2. **Fase 2 — Flow y agentes**: triaje con cajas numeradas, agentes técnico y visual,
+   consolidar, verificador de citas y registro de cada ejecución.
 
 ## Decisiones activas y consideraciones
 
 - La v1 (`../tfg_multiagente_fotografia_UAH`) es **solo referencia de lectura**: no se modifica.
-- **Para la recalibración (tarea 9), sin tocar nada antes:** en calibración, 21 de 100 fotos
-  quedan por debajo de `RATIO_CROMATICO_MIN` (heredado de la v1, κ 0,91), y «complementario» sale
-  en 33 de las 79 con color. Son datos descriptivos; la aplicabilidad del color no se anota en
-  calibración.
-- **Para la recalibración (tarea 9): la textura mínima de la separación casi nunca se cumple.**
-  Tomando cada caja de YOLO de calibración como sujeto único (no son los sujetos anotados), 207
-  de 285 cajas dan máscara fiable, y de ellas solo 18 (9 %) pasan `VAR_LAPLACIANO_MIN` = 2594.
-  max(var_figura, var_fondo): P10 100, mediana 557, P90 2462. Ejemplo: el fondo de estanterías de
-  f020 da 652. El cálculo es el de la v1 (1024 px, Laplaciano 3 × 3 en coma flotante), donde ya
-  constaba como punto débil (sensibilidad del 20 %). Es un dato descriptivo, medido con la
-  implementación de referencia; no se ha tocado nada a partir de él.
-- **Para la recalibración (tarea 9): la fiabilidad de las máscaras** (revisión visual del
-  2026-12-04, cada caja de YOLO de calibración con su máscara; implementación de referencia).
-  Las máscaras de SAM son buenas en general. De 285 cajas, 207 fiables; 74 de los 78 rechazos
-  son por score. Las cajas de menos del 1 % del encuadre solo son fiables en el 48 %, y las de
-  más del 5 %, en más del 90 %. Rechazos injustos: f021 (primer plano de un caballo; la caja es
-  casi la foto y una máscara correcta da relleno 0,98) y f120 (retrato bien recortado con score
-  0,80). Rechazo justo: f198 (la máscara de la mujer invade la pierna del hombre y el fondo,
-  0,89). 40 cajas tienen el score entre 0,85 y 0,90, así que el score solo no separa bien las
-  máscaras buenas de las malas. **Grupos:** exigir todas las máscaras fiables tumba grupos que
-  la unión mide bien: f188 (rebaño, 19 de 20 fiables) y f027 (7 personas, 6 fiables; la que
-  falla está tapada por otra). Lo que falla en un miembro suele caer dentro de otro miembro, y
-  a la unión no le afecta. **Para los criterios de organización:** en f007 (estorninos) YOLO
-  ve 13 de unos 200 pájaros y en f188 faltan las ovejas del fondo; un grupo del que el
-  detector solo ve una parte no se puede medir como grupo.
+- **Datos previos a la recalibración** (revisión visual del 2026-12-04, con cada caja de YOLO
+  como sujeto): ya resueltos por la recalibración, con el resultado en `metricas.md`. Se
+  conserva lo que sirve para la memoria: 21 de 100 fotos sin color suficiente
+  (`RATIO_CROMATICO_MIN` se mantiene); las cajas de menos del 1 % del encuadre solo daban
+  máscara fiable en el 48 %; y en f007 (estorninos) y f188 (rebaño) el detector solo ve una
+  parte del grupo, que por eso va sin caja.
 - Las imágenes de `outputs/verificacion/sujetos/` que dejan los tests de integración no son
   sujetos reales (cajas de YOLO elegidas por posición, y el test de grupo sobrescribe el de
   varios): sirven para ver cómo es la salida, no para juzgar qué se mide. Se conservan
