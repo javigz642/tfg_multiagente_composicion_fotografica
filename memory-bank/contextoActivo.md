@@ -2,17 +2,58 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-04 (SAM y sujetos, terminada)
+**Última actualización:** 2026-12-04 (anotación de calibración, terminada)
 
 ## Foco actual
 
-**Tarea 7 de la fase 1, SAM con varios sujetos: terminada** en la rama `feat/sam-sujetos`,
-pendiente de commit y de PR a `main`. Sigue la **anotación de calibración** (tarea 8): antes de
-anotar hay que escribir los criterios de organización (decisión aplazada; propuesta del
-2026-12-03: grupo si se describiría la colocación de «ellos» como un todo, varios si se
-describiría la de cada uno, patrón si el protagonista es la repetición o hay más de 3
-protagonistas separados sin unidad; y un grupo del que el detector solo ve una parte no se mide
-como grupo). Al anotar se marca también «máscara correcta: sí/no».
+**Tarea 8 de la fase 1, anotación de calibración: terminada** en la rama
+`feat/anotacion-calibracion`, pendiente de commit y PR. Lo siguiente es la **tarea 9,
+recalibración**, en una rama nueva; antes de mirar ningún dato hay que fijar con el usuario el
+método de cada umbral (decisión aplazada de `progreso.md`).
+
+`importar` ejecutado: `data/anotacion_calibracion.json` con 100 fotos (28 ninguno, 44 unico, 9
+grupo, 10 varios, 9 patron), 76 sujetos (12 sin caja), perspectiva sí en 22 y **56 de 64
+máscaras correctas**. Incorrectas: f022, f027 (grupo de 7), f071 (pareja), f073 (los dos
+barcos), f111, f120 y f189. No se han cruzado todavía con el score ni el relleno de SAM: eso es
+la recalibración. Las notas de f017, f068 y f145 siguen diciendo «dudoso» (son libres y solo
+descriptivas).
+
+Historia de la anotación: el usuario ha anotado organización y perspectiva de las 100 fotos (28 ninguno, 44 unico, 8
+grupo, 11 varios, 9 patron; perspectiva sí en 22). Luego ha propuesto los sujetos de las 63
+fotos con sujeto, escritos en la hoja (validada sin errores; copia de la propuesta en
+`data/propuesta_sujetos.json`). El usuario los ha revisado: **acepta 62 de 63 sin cambios** y
+cambia f188 de «varios» (dos ovejas) a «grupo» sin caja («el rebaño»), que es lo que la guía
+ponía como ejemplo de grupo parcial. Hay que declararlo en la memoria al hablar del sesgo de
+anclaje. `segmentar` ejecutado: hoja de máscaras `data/anotacion_mascaras.xlsx` con **64
+sujetos con caja** en 55 fotos.
+
+Después, la segunda pasada del usuario («máscara correcta») e `importar`.
+
+**Anotación del test (fase 3):** se decide en ese momento (decisión del usuario, 2026-12-04).
+El usuario pedirá hojas de cálculo para la anotación de referencia, como las de calibración.
+Recomendación pendiente para entonces: sin preanotación del LLM, porque esa anotación es la
+referencia con la que se mide la elección de sujetos del VLM.
+
+## Cambios recientes (2026-12-04, anotación de calibración)
+
+- **Guía de anotación fijada** (aprobada por el usuario; decisión aplazada de los criterios de
+  organización) en `conjuntoDatos.md`: protagonista, las cinco organizaciones, «caja que
+  contiene al sujeto entero o casi», grupo parcial → sin caja, perspectiva con la definición de
+  la v1 (la del κ 0,77), máscara correcta, sin «dudoso». El mismo texto irá al prompt del
+  triaje.
+- **Anotación en hojas de cálculo** (el usuario la prefirió a la terminal, y quiere solo
+  anotar: las imágenes van dentro de las filas y los scripts los ejecuta el asistente):
+  `experimentos/anotar_calibracion.py` con `preparar`, `segmentar` e `importar`. Dos hojas: la
+  de sujetos (foto limpia y foto con cajas) y la de máscaras (una fila por sujeto con caja),
+  para no escribir nunca en la primera. La imagen de máscara es propia (cajas y contorno, sin
+  score ni fiabilidad) para no condicionar «máscara correcta».
+- `preparar` ejecutado: `data/cajas_calibracion.json` (detección congelada: 100 fotos, 24 sin
+  cajas, máximo 20, igual que en el experimento del umbral) y la hoja de sujetos vacía (20 MB).
+- openpyxl viene con CrewAI y no se declara (decisión del usuario).
+  `tests/test_anotar_calibracion.py`: 60 rápidos. En total, 373 rápidos en verde; ruff sin
+  avisos.
+- Visto: ultralytics instala `pi-heif` por su cuenta al ejecutar los tests (ver
+  `contextoTecnico.md`). No se actúa (decisión del usuario): no cambia ningún resultado.
 
 ## Cambios recientes (2026-12-03 y 2026-12-04, SAM y sujetos)
 
@@ -196,11 +237,9 @@ queda cerrado hasta la fase 3.
    5. ~~CNN de contexto y W.~~ Hecha y fusionada (2026-12-03, PR #7).
    6. ~~YOLO con todas las cajas numeradas.~~ Hecha y fusionada (2026-12-03, PR #8).
    7. ~~SAM con varios sujetos (cada sujeto es la unión de sus cajas): colocación, espacio
-      negativo y separación.~~ Hecha (2026-12-04); falta fusionarla en `main`.
-   8. Conjuntos de calibración y test: ~~selección, descarga, reparto y comprobación~~ (hechos,
-      2026-12-01). YOLO ya está portado: escribir los criterios de organización y marcar en
-      calibración organización, sujetos (entre las cajas de `<foto>_cajas.png`, guardando
-      coordenadas) y «hay perspectiva».
+      negativo y separación.~~ Hecha y fusionada (2026-12-04, PR #9).
+   8. ~~Conjuntos de calibración y test y anotación de calibración.~~ Hecha (2026-12-04),
+      pendiente de PR.
    9. Recalibración con el conjunto de calibración, escalas de lectura incluidas.
 2. **Fase 2 — Flow y agentes.**
 
@@ -236,9 +275,9 @@ queda cerrado hasta la fase 3.
   sujetos reales (cajas de YOLO elegidas por posición, y el test de grupo sobrescribe el de
   varios): sirven para ver cómo es la salida, no para juzgar qué se mide. Se conservan
   (decisión del usuario).
-- **Propuesta pendiente de aprobación:** guardar cada respuesta del LLM junto al informe y medir
-  la estabilidad del triaje repitiéndolo sobre una muestra (la temperatura no se puede fijar; ver
-  `contextoTecnico.md`). Si se aprueba, pasa a las decisiones aplazadas de la fase 2.
+- **Registro de cada ejecución** (aprobado por el usuario, 2026-12-04): guardar las respuestas
+  del LLM, la latencia, los tokens y el coste de cada ejecución. Se construye en la fase 2, con
+  el Flow, y se analiza en la fase 3 (ver decisiones aplazadas en `progreso.md`).
 
 ## Aprendizajes de la v1 que conviene tener presentes
 
