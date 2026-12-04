@@ -1,16 +1,73 @@
 {
-  "version": "2026-11-28-provisional",
-  "provisional": true,
+  "version": "2026-12-04-recalibracion",
+  "provisional": false,
   "escalas": {
-    "d_tercios": {"umbrales": [0.03, 0.08], "origen": "provisional, sin datos"},
-    "d_centro": {"umbrales": [0.08], "origen": "provisional, sin datos"},
-    "d_equilibrio": {"umbrales": [0.02, 0.14], "origen": "referencias de la v1"},
-    "fuerza_convergencia": {"umbrales": [1.5, 3.0], "origen": "ejemplo de metricas.md"},
-    "espacio_negativo": {"umbrales": [50.0, 80.0], "origen": "provisional, sin datos"},
-    "separacion_detalle": {"umbrales": [-0.2, 0.2], "origen": "provisional, sin datos"},
-    "luminosidad_media": {"umbrales": [35.0, 65.0], "origen": "provisional, sin datos"},
-    "contraste": {"umbrales": [15.0, 25.0], "origen": "provisional, sin datos"},
-    "recorte_sombras": {"umbrales": [1.0], "origen": "provisional, sin datos"},
-    "recorte_luces": {"umbrales": [1.0], "origen": "provisional, sin datos"}
+    "d_tercios": {
+      "umbrales": [
+        0.042,
+        0.083
+      ],
+      "origen": "por definición: del centro a un punto fuerte hay 1/6 de la diagonal; la mitad cercana al punto es «cerca» (1/12) y «sobre» es la mitad de «cerca» (1/24)"
+    },
+    "d_centro": {
+      "umbrales": [
+        0.083
+      ],
+      "origen": "por definición: la mitad del camino entre el centro y un punto fuerte (1/12 de la diagonal)"
+    },
+    "d_equilibrio": {
+      "umbrales": [
+        0.037,
+        0.076
+      ],
+      "origen": "terciles (P33 y P67) de las fotos de calibración, n = 100"
+    },
+    "fuerza_convergencia": {
+      "umbrales": [
+        2.3,
+        3.0
+      ],
+      "origen": "terciles (P33 y P67) de las fotos de calibración con perspectiva y medida válida, n = 18"
+    },
+    "espacio_negativo": {
+      "umbrales": [
+        73.5,
+        93.2
+      ],
+      "origen": "terciles (P33 y P67) de las fotos de calibración con sujeto y medida válida, n = 45"
+    },
+    "separacion_detalle": {
+      "umbrales": [
+        -0.33,
+        0.33
+      ],
+      "origen": "por definición: una zona con el doble de varianza que la otra, (2 − 1) / (2 + 1)"
+    },
+    "luminosidad_media": {
+      "umbrales": [
+        36.0,
+        66.5
+      ],
+      "origen": "por definición: L* de las reflectancias 9 % y 36 %, un paso (1 EV) por debajo y por encima del gris medio del 18 % (zonas IV y VI)"
+    },
+    "contraste": {
+      "umbrales": [
+        18.6,
+        24.3
+      ],
+      "origen": "terciles (P33 y P67) de las fotos de calibración, n = 100"
+    },
+    "recorte_sombras": {
+      "umbrales": [
+        1.0
+      ],
+      "origen": "por definición: más del 1 % del encuadre es una zona visible"
+    },
+    "recorte_luces": {
+      "umbrales": [
+        1.0
+      ],
+      "origen": "por definición: más del 1 % del encuadre es una zona visible"
+    }
   }
 }
