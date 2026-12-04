@@ -76,7 +76,8 @@ src/tfg_multiagente_composicion_fotografica/
     deteccion.py     # YOLO: cajas numeradas para el triaje
     sujetos.py       # SAM: colocación, espacio negativo y separación de 1 a 3 sujetos
 tests/             # tests de pytest (ayudas.py y conftest.py: fotos de calibración y limpieza)
-experimentos/      # conjunto_datos.py (selección y reparto) y umbral_yolo.py
+experimentos/      # conjunto_datos.py (selección y reparto), umbral_yolo.py y
+                   # anotar_calibracion.py (hoja de anotación, máscaras e importación)
 models/            # pesos de YOLO, SAM y la CNN
 memory-bank/       # este memory bank
 data/  outputs/    # fotos y salidas regenerables (no versionados)
@@ -102,6 +103,13 @@ data/  outputs/    # fotos y salidas regenerables (no versionados)
 - **Aviso `objc ... AVFFrameReceiver is implemented in both`** al importar `crewai_files` y
   OpenCV juntos: PyAV (`av`, dependencia de crewai-files) y OpenCV incluyen la misma librería de
   captura de vídeo de macOS. No afecta porque el sistema no usa vídeo.
+- **Ultralytics instala `pi-heif` por su cuenta** (visto el 2026-12-04): sustituye `Image.open`
+  de PIL y, cuando PIL no reconoce un fichero, ejecuta `check_requirements("pi-heif")`, que lo
+  instala en `.venv` fuera del `uv.lock`. Lo dispara algún test rápido (probablemente el de un
+  fichero que no es una imagen en `test_main.py`). `uv sync` lo vuelve a quitar. El sistema no
+  lo usa: solo añade la lectura de HEIC a PIL, y las herramientas leen con OpenCV
+  (`cargar_imagen`). No se desactiva (decisión del usuario, 2026-12-04). Si algún día molestara,
+  la variable de entorno `YOLO_AUTOINSTALL=false` lo evita.
 
 ## Herramientas de desarrollo
 
@@ -118,6 +126,8 @@ Grupo `dev` del `pyproject.toml` (se instala con `uv sync`, no forma parte del s
 
   `--strict-markers` hace que un marcador mal escrito sea un error. `tests/` está en el
   `pythonpath` para poder importar módulos de ayuda de los tests.
+- **openpyxl** (3.1.5): crea y lee las hojas de anotación de calibración. Viene con CrewAI y no
+  se declara en el `pyproject.toml` (decisión del usuario, 2026-12-04).
 - **ruff:** `uv run ruff check` (y `--fix` para lo seguro). Líneas de 100 caracteres; reglas
   E, W, F, I, B y UP. No se usa `ruff format`.
 - Se ejecutan los dos después de cada cambio de código.
