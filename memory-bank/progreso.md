@@ -5,7 +5,7 @@
 | Fase | Qué incluye | Termina cuando… | Estado |
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
-| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | En curso (tareas 1–8 hechas; sigue la recalibración) |
+| 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | Pendiente |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
@@ -17,7 +17,8 @@
 - `uv run kickoff <foto>` ejecuta el Flow (solo valida la entrada) y deja traza en CrewAI AMP.
 - **Contrato de métricas** (fase 1, tarea 1): `metricas.py` con el registro de las 11 fichas,
   `Metrica` con su validador, `id` y `cita` calculados, `InformeHerramienta`, y carga y guarda de
-  `parametros/escalas_lectura.json` (provisional).
+  `parametros/escalas_lectura.json` (recalibrada; la etiqueta se lee del valor redondeado como
+  en la cita).
 - **Conjunto de datos** (fase 1, tarea 8, adelantada; fusionado en `main` con el PR #2): 200
   fotos, 100 en `data/calibracion/` y 100 en `data/test/` (cerrado hasta la fase 3), con
   `experimentos/conjunto_datos.py` y su `comprobar` correcto.
@@ -47,15 +48,21 @@
   terminada en `data/anotacion_calibracion.json`: 100 fotos, 76 sujetos (12 sin caja),
   perspectiva sí en 22 y 56 de 64 máscaras correctas; detección congelada en
   `data/cajas_calibracion.json`.
-- `uv run pytest`: 373 tests rápidos en verde (8 de la entrada, 62 del contrato, 8 del conjunto
+- **Recalibración** (fase 1, tarea 9): `experimentos/recalibrar.py` fija la fiabilidad de las
+  máscaras, la textura mínima y las escalas de lectura con el método aprobado antes de mirar
+  los datos (`metricas.md`). Escribe `parametros/escalas_lectura.json` (ya no provisional) y
+  `data/recalibracion.json` (medidas y decisiones).
+- `uv run pytest`: 410 tests rápidos en verde (8 de la entrada, 67 del contrato, 8 del conjunto
   de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37 de contexto,
-  10 de detección, 67 de sujetos y 60 de la anotación). `uv run pytest -m integracion`: 700 (luz y tono, líneas,
-  saliencia, contexto, detección y sujetos en las fotos de calibración). `uv run ruff check`:
-  sin avisos.
+  10 de detección, 72 de sujetos, 60 de la anotación y 27 de la recalibración).
+  `uv run pytest -m integracion`: 640 en verde y 60 saltados (el de grupo en las fotos con
+  menos de 2 cajas), en luz y tono, líneas, saliencia, contexto, detección y sujetos sobre las
+  fotos de calibración, con las escalas y los umbrales recalibrados. `uv run ruff check`: sin
+  avisos.
 
 ## Qué falta
 
-Fase 1: la recalibración (tarea 9). Después, las fases 2 a 4.
+Las fases 2 a 4. La fase 1 está hecha (2026-12-04).
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -65,7 +72,7 @@ Se definen más adelante, pero **en el momento indicado**:
 |---|---|---|
 | Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después. A tener en cuenta: medir con fotos de prueba que no se hayan usado para calibrar y dar intervalos de confianza de κ; anotar cada foto **antes** de ver la salida del sistema; `crewai eval` (un LLM como juez) sirve de comprobación, no de evaluación principal; para la elección del sujeto, el IoU entre la máscara unida del sistema y la de la anotación, no la coincidencia exacta de cajas; y la frecuencia de «sin caja» por contexto, que mide el límite declarado (2026-11-28) |
 | Prompts del triaje | Al construir el triaje (fase 2) | Definición concreta de perspectiva (qué cuenta como líneas que convergen). **Apunte (2026-11-27): pasar dos imágenes al VLM**, la original limpia y la misma con las cajas numeradas. Motivos: el κ 0,77 de perspectiva de la v1 se midió con la original sin cajas (`aplicabilidad_vlm.py`), y las cajas tapan contenido y añaden bordes rectos que meten ruido al juzgar la perspectiva. En el prompt, nombrar cada imagen («1: original; 2: con cajas, solo para elegir sujetos por su número»); mismo tamaño en las dos, para que cada caja señale el mismo contenido en la original; cajas de trazo fino. En 5b, solo la original. **Sujeto sin caja (2026-11-28):** una caja solo vale si contiene al sujeto entero; si el sujeto no tiene caja propia, su lista va vacía, y nunca se elige una caja solo porque exista. Es el caso trampa: en la calibración de la v1, YOLO daba caja de otro objeto en 1 foto con sujeto (el jarrón de una vela cuyo protagonista es el humo) y en 2 de arquitectura sin sujeto (un coche y una bicicleta delante del edificio). **Imágenes (2026-12-03):** la de cajas (`<foto>_cajas.png`) es la imagen de trabajo de 1024 px, así que la limpia debe ser también la de trabajo. Con el umbral de 0,20, 7 fotos de calibración tienen más de 10 cajas (máximo 20): conviene mirar en ellas si el VLM elige bien |
-| Recalibración de umbrales | Al final de la fase 1, después de portar las herramientas y de crear los conjuntos | En el Mac y **solo con el conjunto de calibración**. Incluye `escalas_lectura.json` (las escalas de lectura de las 11 métricas; hasta entonces, provisionales). **Los sujetos los marca el usuario** (organización y cajas) en las fotos de calibración: el triaje no existe hasta la fase 2, y así las escalas que dependen del sujeto (`d_tercios`, `d_centro`, `espacio_negativo`, `separacion_detalle`) no arrastran los errores del VLM (2026-11-28). **Al marcar (2026-11-28):** elegir entre las cajas de YOLO, igual que el sistema, o «sin caja»; guardar las **coordenadas** de cada caja, no su número, que cambia con el umbral; y escribir antes los criterios de organización (frontera entre grupo, varios y patrón) para usar el mismo texto en el prompt del triaje. **Validez en grupo:** empezar exigiendo todas las máscaras fiables, contar cuántas fotos de grupo quedan sin medir y decidir la tolerancia con esos datos. **Fiabilidad de la máscara (2026-12-04):** los umbrales de score (0,90) y relleno (0,20–0,95) son heredados y no calibrados; la revisión visual de calibración muestra rechazos injustos (primer plano que llena la caja, retrato con score 0,80) y justos con scores parecidos. Aprobado por el usuario: al anotar, se marca si la máscara de cada sujeto anotado es correcta (sí/no), y con eso se fijan los umbrales y la tolerancia de los grupos (datos en `contextoActivo.md`) |
+| Recalibración de umbrales | **Hecha** (2026-12-04) | Método fijado antes de cruzar ningún dato y resultados en `metricas.md` (secciones «Recalibración»); script `experimentos/recalibrar.py`. Se hizo solo con el conjunto de calibración y los sujetos anotados por el usuario, para que las escalas que dependen del sujeto no arrastren los errores del VLM |
 | Conjunto de datos (Unsplash) | Descarga y separación: **hechas** (2026-12-01; diseño en `conjuntoDatos.md`). Anotación de calibración: fase 1, después de portar YOLO. Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta. **Anotación del test (2026-12-04):** en hojas de cálculo como las de calibración, que el asistente genera cuando el usuario las pida; si se preanota con un LLM se decide entonces (recomendación: no, porque es la referencia con la que se mide el VLM) |
 | Registro de cada ejecución | Se construye en la fase 2, con el Flow; se analiza en la fase 3 | Aprobado por el usuario (2026-12-04). Un fichero por ejecución con la salida estructurada de cada llamada al LLM, tokens de entrada y salida, latencia de cada paso (también de las herramientas de visión), modelo y fecha. El coste se calcula con los tokens y la tarifa del modelo, anotada con su fecha porque las tarifas cambian. Comprobar en la versión instalada de CrewAI cómo da los tokens. Las respuestas guardadas son la única forma de reproducir un informe (el modelo ignora la temperatura). En la fase 3: latencia, tokens y coste por foto, y estabilidad del triaje repitiéndolo sobre una muestra, con los criterios fijados antes de ver resultados |
 | Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
@@ -131,4 +138,6 @@ OpenCV).
 | 2026-12-04 | Calibración: el usuario anota organización y perspectiva asi como proponer los sujetos (63 fotos, 77 sujetos, 11 sin caja) y el usuario los revisa. Propuesta guardada en `data/propuesta_sujetos.json`; el sesgo de anclaje se declara como límite |
 | 2026-12-04 | Anotación del test: se decide en la fase 3, con hojas de cálculo como las de calibración. `pi-heif`: no se desactiva la autoinstalación de ultralytics (no cambia ningún resultado). Registro de cada ejecución (respuestas del LLM, latencia, tokens y coste): se construye en la fase 2 y se analiza en la fase 3 |
 | 2026-12-04 | Revisión de los sujetos propuestos: el usuario acepta 62 de 63 sin cambios y pasa f188 de «varios» (dos ovejas) a «grupo» sin caja (el detector no ve las ovejas del fondo), como en el ejemplo de la guía. Hoja de máscaras regenerada: 64 sujetos con caja |
+| 2026-12-04 | Método de la recalibración fijado antes de cruzar ningún dato (`metricas.md`): fiabilidad de la máscara con la precisión ≥ 95 % frente a «máscara correcta»; grupos con «todas fiables» y una única alternativa (≤ 10 % de la unión aportado por máscaras no fiables); textura mínima = P10 (suelo de ruido); `RATIO_CROMATICO_MIN` se mantiene; escalas por definición donde hay teoría (clave tonal ±1 EV, recortes 1 %, colocación por geometría, separación con cociente 2) y terciles donde no; umbrales redondeados a los decimales de la cita y etiqueta leída del valor redondeado |
+| 2026-12-04 | Resultados de la recalibración, con el método sin tocar: máscara fiable con score ≥ 0,92 y relleno ≥ 0,20 sin tope (precisión 0,943: ninguna candidata llegaba al 95 %, límite declarado); grupos con «todas fiables» (la tolerancia solo recuperaba f027, marcado incorrecto); `VAR_LAPLACIANO_MIN` = 101 (antes 2594); escalas de lectura definitivas (`"provisional": false`). Se quita una definición duplicada de `PUNTOS_FUERTES` en `sujetos.py` |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

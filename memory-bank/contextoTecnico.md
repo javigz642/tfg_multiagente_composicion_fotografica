@@ -76,8 +76,9 @@ src/tfg_multiagente_composicion_fotografica/
     deteccion.py     # YOLO: cajas numeradas para el triaje
     sujetos.py       # SAM: colocación, espacio negativo y separación de 1 a 3 sujetos
 tests/             # tests de pytest (ayudas.py y conftest.py: fotos de calibración y limpieza)
-experimentos/      # conjunto_datos.py (selección y reparto), umbral_yolo.py y
-                   # anotar_calibracion.py (hoja de anotación, máscaras e importación)
+experimentos/      # conjunto_datos.py (selección y reparto), umbral_yolo.py,
+                   # anotar_calibracion.py (hoja de anotación, máscaras e importación) y
+                   # recalibrar.py (fiabilidad de SAM, textura mínima y escalas de lectura)
 models/            # pesos de YOLO, SAM y la CNN
 memory-bank/       # este memory bank
 data/  outputs/    # fotos y salidas regenerables (no versionados)

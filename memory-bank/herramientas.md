@@ -164,10 +164,11 @@ de la caja) y `espacio_aislamiento_tool.py` (SAM con una caja, espacio negativo 
   usa al reescalar la máscara según las proporciones de la foto; el respaldo a CPU de PyTorch
   no lo evita). El embedding tarda 0,9 s por foto en CPU (2026-12-04).
   `cargar_segmentador` falla de forma ruidosa si faltan los pesos (la v1 los descargaba sola).
-- **Fiabilidad de una máscara:** score ≥ 0,90 y relleno (área de la máscara / área de su caja,
-  contando lo que se sale) entre 0,20 y 0,95. Un sujeto es fiable si tiene caja y lo son
-  **todas** sus máscaras. Castiga a los grupos grandes; la tolerancia se decide con datos en la
-  recalibración (ver `progreso.md`).
+- **Fiabilidad de una máscara** (recalibrada el 2026-12-04; ver `metricas.md`): score ≥ 0,92
+  y relleno (área de la máscara / área de su caja, contando lo que se sale) ≥ 0,20, **sin
+  tope**: el de 0,95 heredado rechazaba primeros planos que llenan su caja. Un sujeto es
+  fiable si tiene caja y lo son **todas** sus máscaras: la tolerancia del 10 % de la unión no
+  se adoptó en la recalibración (solo recuperaba un grupo marcado incorrecto).
 - **Colocación:** ancla = **centroide de la máscara** del sujeto (de la unión, en un grupo). Desaparecen
   `patron_dominante` y `margen_patron` (`patron_dominante` nunca podía decir "ninguno"). El
   detalle de `d_tercios` («punto fuerte superior izquierdo»…) solo si no sale «lejos»: con un
@@ -180,9 +181,10 @@ de la caja) y `espacio_aislamiento_tool.py` (SAM con una caja, espacio negativo 
   «varios» un sujeto no cuenta como fondo de otro. La zona de un sujeto sin caja sí cuenta como
   fondo (no hay máscara con que apartarla). Se conservan el margen erosionado (1 % del lado
   menor, núcleo cuadrado, sin margen si vacía una región), el Laplaciano con núcleo de 3 × 3 en
-  coma flotante y `VAR_LAPLACIANO_MIN` = 2594 (sensibilidad del 20 % en la v1: punto débil). La
-  imagen de trabajo es de 1024 px, como en la v1, así que el umbral sigue valiendo. El caso de
-  varianza total nula desaparece: queda por debajo de la textura mínima.
+  coma flotante. `VAR_LAPLACIANO_MIN` pasa de 2594 (v1, sensibilidad del 20 %; solo dejaba
+  pasar el 9 % de los sujetos) a **101**, un suelo de ruido recalibrado (P10 en calibración,
+  2026-12-04). El caso de varianza total nula desaparece: queda por debajo de la textura
+  mínima.
 - **Motivos** (los escribe el código, con la descripción entre paréntesis): sin caja («El
   detector no reconoce este tipo de sujeto (el faro)…»), máscara no fiable («No se pudo recortar
   con fiabilidad la silueta del sujeto (…)»), sin textura y sin fondo.

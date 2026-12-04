@@ -50,7 +50,8 @@
 5. Como mucho una foto por autor en cada fila y tres en total (dos fotos de una misma sesión en
    calibración y test serían casi la misma foto a los dos lados).
 6. Excluidas las fotos de la v1 (`data/ids_excluidos.txt`): con ellas se ajustaron umbrales que
-   se heredan (`RATIO_CROMATICO_MIN`, `VAR_LAPLACIANO_MIN`).
+   se heredan (`RATIO_CROMATICO_MIN`; `VAR_LAPLACIANO_MIN` se recalibró después, el
+   2026-12-04).
 7. Sin fotos de pago (Unsplash+) y con lado mayor ≥ 2048 px en el original.
 8. Licencia de Unsplash: descarga por el endpoint oficial y atribución guardada.
 9. Las filas que no piden blanco y negro van **en color** (ni blanco y negro ni sepia): si no, la
@@ -96,6 +97,7 @@ data/
   anotacion_mascaras.xlsx     # versionado: hoja de máscaras (anotación en bruto)
   propuesta_sujetos.json      # versionado: sujetos propuestos por el usuario antes de la revisión
   anotacion_calibracion.json  # versionado: anotación validada, la que lee la recalibración
+  recalibracion.json          # versionado: medidas de calibración y cada decisión de la recalibración
   calibracion/fNNN.jpg   # no versionado
   test/fNNN.jpg          # no versionado; cerrado hasta la fase 3
   _seleccion/            # no versionado: búsquedas, miniaturas, hojas y descargas
