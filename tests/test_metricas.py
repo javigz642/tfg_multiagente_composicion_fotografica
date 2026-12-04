@@ -203,6 +203,23 @@ def test_medida_calcula_la_etiqueta_con_la_escala():
     assert (m.valida, m.etiqueta, m.detalle) == (True, "algo desplazado", "hacia la derecha")
 
 
+@pytest.mark.parametrize(
+    "valor, etiqueta",
+    [
+        (0.0196, "algo desplazado"),  # se cita «0,020», igual al umbral → etiqueta superior
+        (0.01949, "equilibrado"),  # se cita «0,019»
+        (0.1396, "desplazado"),  # se cita «0,140»
+    ],
+)
+def test_la_etiqueta_se_lee_del_valor_citado(valor, etiqueta):
+    m = medida("d_equilibrio", valor, escalas=ESCALAS_PRUEBA)
+    assert m.etiqueta == etiqueta
+
+
+def test_medida_conserva_el_valor_sin_redondear():
+    assert medida("d_equilibrio", 0.0196, escalas=ESCALAS_PRUEBA).valor == 0.0196
+
+
 def test_medida_acepta_float_de_numpy():
     m = medida("d_equilibrio", np.float32(0.5), escalas=ESCALAS_PRUEBA)
     assert type(m.valor) is float
@@ -249,9 +266,15 @@ def test_informe_rechaza_metricas_repetidas():
 # --- Escalas de lectura: guarda al cargar ---
 
 
-def test_las_escalas_reales_cargan_y_son_provisionales():
+def test_las_escalas_reales_cargan_y_no_son_provisionales():
     escalas = cargar_escalas()
-    assert escalas.provisional  # hasta la recalibración
+    assert not escalas.provisional  # salen de la recalibración
+
+
+def test_los_umbrales_reales_tienen_los_decimales_de_la_cita():
+    for nombre, escala in cargar_escalas().escalas.items():
+        decimales = FICHAS[nombre].decimales
+        assert all(u == round(u, decimales) for u in escala.umbrales), nombre
 
 
 def test_restriccion_de_colocacion_en_las_escalas_reales():
