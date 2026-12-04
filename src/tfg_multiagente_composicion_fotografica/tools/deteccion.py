@@ -55,8 +55,8 @@ IOU_NMS = 0.5
 NMS_SIN_CLASE = True
 
 LADO_ENTRADA_YOLO = 640  # px: el tamaño con el que se entrenó YOLO11m
-# CPU siempre, como SAM: las cajas van a SAM, y entre CPU y GPU pueden cambiar en los últimos
-# decimales (y una caja justo en el umbral, aparecer o desaparecer).
+# CPU: en la GPU del Mac (MPS) da las mismas cajas y no es más rápido (medido en las fotos de
+# calibración: con imágenes de 640 px, mover los datos a la GPU cuesta más de lo que ahorra).
 DISPOSITIVO_YOLO = "cpu"
 
 # Colores de las cajas, por turnos: dos cajas vecinas se distinguen aunque se solapen.
