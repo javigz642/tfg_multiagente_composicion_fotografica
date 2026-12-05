@@ -14,6 +14,7 @@ from tfg_multiagente_composicion_fotografica.metricas import (
     InformeHerramienta,
     medida,
 )
+from tfg_multiagente_composicion_fotografica.observaciones import Observacion, Observaciones
 from tfg_multiagente_composicion_fotografica.tools.contexto import Contexto
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja, Deteccion
 from tfg_multiagente_composicion_fotografica.tools.luz_tono import EvidenciaLuzTono
@@ -104,18 +105,26 @@ def informe_luz_tono() -> InformeHerramienta:
     )
 
 
-def agente_falso(respuesta: BaseModel) -> SimpleNamespace:
-    """Un agente que siempre da la misma respuesta estructurada."""
-    return SimpleNamespace(
-        kickoff=lambda *a, **k: SimpleNamespace(
+def agente_falso(*respuestas: BaseModel) -> SimpleNamespace:
+    """Un agente que da la respuesta del esquema que se le pide: el agente visual hace dos
+    tareas (triaje y observaciones), cada una con su esquema."""
+    por_esquema = {type(respuesta): respuesta for respuesta in respuestas}
+
+    def kickoff(mensaje, response_format=None, input_files=None):
+        respuesta = por_esquema[response_format]
+        return SimpleNamespace(
             pydantic=respuesta, raw=respuesta.model_dump_json(), usage_metrics=None
         )
-    )
+
+    return SimpleNamespace(kickoff=kickoff)
 
 
 # La crítica que pasa el verificador con el único hecho de las herramientas falsas
 CRITICA = Critica(
     parrafos=[Parrafo(dimension="luz_tono", texto="Clave media [luminosidad_media = 50,0].")]
+)
+OBSERVACIONES = Observaciones(
+    observaciones=[Observacion(aspecto="luz", texto="Una luz lateral y suave modela al perro.")]
 )
 
 
@@ -149,7 +158,9 @@ def flow_falso(tmp_path, monkeypatch):
     monkeypatch.setattr(main, "crear_agente_tecnico", lambda: agente_falso(CRITICA))
 
     def lanzar(triaje: Triaje):
-        monkeypatch.setattr(main, "crear_agente_visual", lambda: agente_falso(triaje))
+        monkeypatch.setattr(
+            main, "crear_agente_visual", lambda: agente_falso(triaje, OBSERVACIONES)
+        )
         flow = main.AnalisisComposicionFlow()
         flow.kickoff(inputs={"ruta_imagen": str(foto)})
         return flow.state, medidos
@@ -175,6 +186,7 @@ def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
     # consolidar espera a SAM: si se ejecutara antes, fallaría por falta del informe de sujetos
     assert [hecho.id for hecho in estado.consolidacion.hechos] == ["luminosidad_media"]
     assert estado.critica.critica == CRITICA
+    assert estado.observaciones.observaciones == OBSERVACIONES
 
 
 def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
@@ -190,3 +202,4 @@ def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
     assert [hecho.id for hecho in estado.consolidacion.hechos] == ["luminosidad_media"]
     assert estado.consolidacion.contexto == "animal"
     assert estado.critica.critica == CRITICA
+    assert estado.observaciones.observaciones == OBSERVACIONES

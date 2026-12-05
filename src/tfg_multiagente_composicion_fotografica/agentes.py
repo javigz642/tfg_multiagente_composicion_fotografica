@@ -12,6 +12,7 @@ Todos los agentes llaman a Gemini del mismo modo (ver memory-bank/patronesSistem
   ruidoso. Cada intento, también los rechazados, se guarda con su respuesta, tokens y latencia.
 """
 
+import re
 import string
 import time
 from collections.abc import Callable
@@ -29,6 +30,10 @@ MODELO_LLM = "gemini/gemini-3.5-flash-lite"
 MAX_REINTENTOS = 2
 
 SIN_ESQUEMA = "La respuesta no sigue el esquema pedido."
+
+# Una cifra con sus separadores: «93», «0,5», «1.000». Los verificadores buscan cifras que el
+# agente no puede tener: fuera de las citas en la crítica, en cualquier sitio en las observaciones.
+PATRON_CIFRA = re.compile(r"\d+(?:[.,]\d+)*")
 
 # Huecos de la plantilla de corrección, la misma forma en todos los agentes
 HUECOS_CORRECCION = {"prompt", "respuesta", "errores"}

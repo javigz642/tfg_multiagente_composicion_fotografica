@@ -9,8 +9,9 @@ Recibe dos imágenes del mismo tamaño, la de trabajo de la detección:
     2. la misma con las cajas numeradas, solo para elegir los sujetos por su número
        (Set-of-Mark prompting, Yang et al., 2023).
 
-Los textos del agente están en `prompts/agente_visual.yaml`, con su versión, que se guarda con
-cada resultado. Las definiciones del prompt son las de la guía de anotación de calibración
+Los textos del agente están en `prompts/agente_visual.yaml` (los carga `agente_visual.py`), con
+su versión, que se guarda con cada resultado. Las definiciones del prompt son las de la guía de
+anotación de calibración
 (memory-bank/conjuntoDatos.md), para que el sistema y la anotación de referencia decidan con
 las mismas reglas.
 
@@ -19,28 +20,16 @@ escribe coordenadas. El código comprueba que la respuesta es coherente y, si no
 la llamada con los errores (ver `agentes.py`); después, fallo ruidoso.
 """
 
-from functools import cache
-from pathlib import Path
 from typing import Literal, get_args
 
-from crewai import Agent
 from crewai_files import ImageFile
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, Field
 
-from tfg_multiagente_composicion_fotografica.agentes import (
-    HUECOS_CORRECCION,
-    Intento,
-    TextosAgente,
-    comprobar_huecos,
-    crear_agente,
-    leer_yaml,
-    pedir_con_reintentos,
-)
+from tfg_multiagente_composicion_fotografica.agente_visual import prompts_vigentes
+from tfg_multiagente_composicion_fotografica.agentes import Intento, pedir_con_reintentos
 from tfg_multiagente_composicion_fotografica.metricas import MAX_SUJETOS
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja, Deteccion
 from tfg_multiagente_composicion_fotografica.tools.sujetos import CajaFraccion, SujetoAMedir
-
-PROMPTS_PATH = Path(__file__).resolve().parent / "prompts" / "agente_visual.yaml"
 
 Organizacion = Literal["ninguno", "unico", "grupo", "varios", "patron"]
 ORGANIZACIONES: tuple[str, ...] = get_args(Organizacion)
@@ -93,54 +82,6 @@ class ResultadoTriaje(BaseModel):
 
 def hay_sujeto(triaje: Triaje) -> bool:
     return triaje.sujetos.organizacion in ORGANIZACIONES_CON_SUJETO
-
-
-# --- Textos del agente (prompts/agente_visual.yaml) ---
-
-
-class TextosCajas(BaseModel):
-    """Lo que el prompt dice de las cajas, según cuántas tenga la foto."""
-
-    model_config = ConfigDict(extra="forbid")
-    ninguna: str
-    una: str
-    varias: str  # con {n}
-
-
-class TextosTriaje(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    cajas: TextosCajas
-    plantilla: str  # con {cajas}
-    correccion: str  # con {prompt}, {respuesta} y {errores}
-
-
-class PromptsAgenteVisual(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-    version: str = Field(min_length=1)
-    agente: TextosAgente
-    triaje: TextosTriaje
-
-
-# Huecos que debe tener cada texto: ni le falta ninguno ni sobra ninguno
-HUECOS = {
-    "triaje.cajas.ninguna": set(),
-    "triaje.cajas.una": set(),
-    "triaje.cajas.varias": {"n"},
-    "triaje.plantilla": {"cajas"},
-    "triaje.correccion": HUECOS_CORRECCION,
-}
-
-
-def cargar_prompts(ruta: Path = PROMPTS_PATH) -> PromptsAgenteVisual:
-    prompts = leer_yaml(ruta, PromptsAgenteVisual)
-    comprobar_huecos(prompts, HUECOS, PROMPTS_PATH.name)
-    return prompts
-
-
-@cache
-def prompts_vigentes() -> PromptsAgenteVisual:
-    """Los textos del agente visual, cargados una sola vez por ejecución."""
-    return cargar_prompts()
 
 
 # --- Coherencia ---
@@ -211,11 +152,6 @@ def prompt_triaje(n_cajas: int) -> str:
 
 
 # --- Agente ---
-
-
-def crear_agente_visual() -> Agent:
-    """El agente visual: ve la foto, nunca las cifras (ver memory-bank/patronesSistema.md)."""
-    return crear_agente(prompts_vigentes().agente)
 
 
 def decidir_triaje(deteccion: Deteccion, agente) -> ResultadoTriaje:

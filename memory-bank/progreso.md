@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
-| 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **En curso**: tareas 1 (triaje), 2 (consolidar) y 3 (crítica) hechas |
+| 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **En curso**: tareas 1 (triaje), 2 (consolidar), 3 (crítica) y 4 (observaciones) hechas |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
 
@@ -14,9 +14,15 @@
 
 - `uv sync` crea el entorno; todas las dependencias importan (OpenCV contrib con saliencia, MPS
   disponible).
-- `uv run kickoff <foto>` ejecuta el Flow hasta consolidar (validar la entrada; detección y
-  medidas globales en paralelo; triaje; SAM si hay sujeto; consolidar) y deja traza en CrewAI
-  AMP. Todavía no produce informe.
+- `uv run kickoff <foto>` ejecuta el Flow hasta la crítica (validar la entrada; detección y
+  medidas globales en paralelo; triaje y observaciones en paralelo; SAM si hay sujeto;
+  consolidar; crítica) y deja traza en CrewAI AMP. Todavía no produce informe.
+- **Observaciones visuales no medidas** (fase 2, tarea 4): `observaciones.py` con el agente
+  visual (sección `observaciones` de `prompts/agente_visual.yaml`, versión 2026-12-05), una
+  lista cerrada de 10 aspectos, de 0 a 3 observaciones y su verificador (sin cifras ni
+  corchetes). Textos y guardas del agente visual en `agente_visual.py`. Probado con Gemini
+  en 3 fotos de calibración (2026-12-05): las 3 pasan el verificador al primer intento,
+  unos 2.100 tokens por llamada (≈ 3,5 s).
 - **Consolidar** (fase 2, tarea 2): `consolidar.py` reparte cada métrica en hecho citable
   (ordenado por W), «no se pudo medir» (agrupado por regla, sujeto y motivo), discrepancia o
   nada, con guardas de coherencia. Probado con las herramientas reales y la anotación como
@@ -69,12 +75,12 @@
   máscaras, la textura mínima y las escalas de lectura con el método aprobado antes de mirar
   los datos (`metricas.md`). Escribe `parametros/escalas_lectura.json` (ya no provisional) y
   `data/recalibracion.json` (medidas y decisiones).
-- `uv run pytest`: 554 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
+- `uv run pytest`: 583 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
   del conjunto de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37
   de contexto, 10 de detección, 72 de sujetos, 60 de la anotación, 27 de la recalibración,
-  59 del triaje, 34 de consolidar, 10 de las piezas comunes de los agentes y 39 de la
-  crítica). `uv run pytest -m api`: 5 del triaje y 2 de la crítica con Gemini (cuestan
-  dinero).
+  59 del triaje, 34 de consolidar, 10 de las piezas comunes de los agentes, 39 de la
+  crítica y 29 de las observaciones). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
+  y 3 de las observaciones con Gemini (cuestan dinero).
   `uv run pytest -m integracion`: 640 en verde y 60 saltados (el de grupo en las fotos con
   menos de 2 cajas), en luz y tono, líneas, saliencia, contexto, detección y sujetos sobre las
   fotos de calibración, con las escalas y los umbrales recalibrados. `uv run ruff check`: sin
@@ -83,7 +89,7 @@
 ## Qué falta
 
 Fase 2, en tareas con su rama: ~~1 triaje~~ (hecha) · ~~2 consolidar~~ (hecha) · ~~3 crítica
-(agente técnico y verificador de citas)~~ (hecha) · 4 observaciones (5b) · 5 informe y registro de cada ejecución ·
+(agente técnico y verificador de citas)~~ (hecha) · ~~4 observaciones (5b)~~ (hecha) · 5 informe y registro de cada ejecución ·
 6 `crewai run` y `crewai eval` (con permiso del usuario). Después, las fases 3 y 4.
 
 ## Decisiones aplazadas (no olvidar)
@@ -92,7 +98,7 @@ Se definen más adelante, pero **en el momento indicado**:
 
 | Qué | Cuándo | Notas |
 |---|---|---|
-| Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después. A tener en cuenta: medir con fotos de prueba que no se hayan usado para calibrar y dar intervalos de confianza de κ; anotar cada foto **antes** de ver la salida del sistema; `crewai eval` (un LLM como juez) sirve de comprobación, no de evaluación principal; para la elección del sujeto, el IoU entre la máscara unida del sistema y la de la anotación, no la coincidencia exacta de cajas; y la frecuencia de «sin caja» por contexto, que mide el límite declarado (2026-11-28) |
+| Criterios de éxito de los experimentos | Antes de la evaluación (fase 3) y **antes de ver ningún resultado** | Como en la v1: no se relajan después. A tener en cuenta: medir con fotos de prueba que no se hayan usado para calibrar y dar intervalos de confianza de κ; anotar cada foto **antes** de ver la salida del sistema; `crewai eval` (un LLM como juez) sirve de comprobación, no de evaluación principal; para la elección del sujeto, el IoU entre la máscara unida del sistema y la de la anotación, no la coincidencia exacta de cajas; y la frecuencia de «sin caja» por contexto, que mide el límite declarado (2026-11-28). **Observaciones (5b), anotado el 2026-12-05:** tasa de solape con las reglas medidas (también con `crewai eval`), número de observaciones por foto y reparto de aspectos; en la primera prueba siempre dio 3, «planos» salió en las 3 fotos y en f175 comentó la perspectiva como «líneas guía» |
 | Prompts del triaje | **Hecho** (2026-12-04): `prompts/agente_visual.yaml`, con la guía de anotación, las dos imágenes y sin el contexto de la CNN (ver `patronesSistema.md`) | Notas que llevaron al prompt: definición concreta de perspectiva (qué cuenta como líneas que convergen). **Apunte (2026-11-27): pasar dos imágenes al VLM**, la original limpia y la misma con las cajas numeradas. Motivos: el κ 0,77 de perspectiva de la v1 se midió con la original sin cajas (`aplicabilidad_vlm.py`), y las cajas tapan contenido y añaden bordes rectos que meten ruido al juzgar la perspectiva. En el prompt, nombrar cada imagen («1: original; 2: con cajas, solo para elegir sujetos por su número»); mismo tamaño en las dos, para que cada caja señale el mismo contenido en la original; cajas de trazo fino. En 5b, solo la original. **Sujeto sin caja (2026-11-28):** una caja solo vale si contiene al sujeto entero; si el sujeto no tiene caja propia, su lista va vacía, y nunca se elige una caja solo porque exista. Es el caso trampa: en la calibración de la v1, YOLO daba caja de otro objeto en 1 foto con sujeto (el jarrón de una vela cuyo protagonista es el humo) y en 2 de arquitectura sin sujeto (un coche y una bicicleta delante del edificio). **Imágenes (2026-12-03):** la de cajas (`<foto>_cajas.png`) es la imagen de trabajo de 1024 px, así que la limpia debe ser también la de trabajo. Con el umbral de 0,20, 7 fotos de calibración tienen más de 10 cajas (máximo 20): conviene mirar en ellas si el VLM elige bien |
 | Recalibración de umbrales | **Hecha** (2026-12-04) | Método fijado antes de cruzar ningún dato y resultados en `metricas.md` (secciones «Recalibración»); script `experimentos/recalibrar.py`. Se hizo solo con el conjunto de calibración y los sujetos anotados por el usuario, para que las escalas que dependen del sujeto no arrastren los errores del VLM |
 | Conjunto de datos (Unsplash) | Descarga y separación: **hechas** (2026-12-01; diseño en `conjuntoDatos.md`). Anotación de calibración: fase 1, después de portar YOLO. Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta. **Anotación del test (2026-12-04):** en hojas de cálculo como las de calibración, que el asistente genera cuando el usuario las pida; si se preanota con un LLM se decide entonces (recomendación: no, porque es la referencia con la que se mide el VLM) |
@@ -169,5 +175,7 @@ OpenCV).
 | 2026-12-05 | El usuario revisa el prompt del triaje y lo aprueba como primera versión; se cierra la tarea 1 de la fase 2. Siguiente: consolidar (`feat/consolidar`) |
 | 2026-12-05 | Crítica medida (aprobada por el usuario, sin esqueleto con TODO): el agente técnico recibe los hechos por dimensión en el orden de W, sin los pesos ni lo no medido, y devuelve un párrafo por dimensión con hechos; el verificador exige citas exactas en el párrafo de su dimensión, todos los hechos citados y ninguna cifra fuera de las citas; no comprueba que el texto respete la lectura (límite declarado, lo juzga `crewai eval`). Piezas comunes de los agentes en `agentes.py` (reorganización del triaje sin cambiar su comportamiento) |
 | 2026-12-05 | Tras la primera prueba de la crítica con Gemini, el usuario aprueba dos cambios y cerrar la tarea con el resultado que salga: el `que_mide` de `esquema_cromatico` explica cada esquema (no bastó por sí solo) y una regla del prompt prohíbe «lectura» y «detalle» y pide explicar las categorías (prompt 2026-12-05.3). Lo que queda (copiar «qué mide», intensificar alguna lectura, efectos no medidos) va a los criterios de la fase 3 y a `crewai eval` |
+| 2026-12-05 | Observaciones visuales no medidas (aprobado por el usuario, sin esqueleto con TODO): el agente visual solo ve la foto limpia (sin cifras, contexto ni sujetos), recibe las 9 reglas medidas generadas del registro y elige de 0 a 3 aspectos de una lista cerrada de 10; verificador sin cifras ni corchetes; en el Flow, en paralelo con el triaje (cuelga de `detectar`). Los textos del agente visual pasan a `agente_visual.py` y su `goal` se generaliza a las dos tareas (prompt 2026-12-05) |
+| 2026-12-05 | Tras la prueba de las observaciones con Gemini (3 fotos, todas al primer intento), el usuario decide cerrar la tarea sin tocar el prompt: no se ajusta por casos sueltos. El solape con reglas medidas (f175), el relleno hasta el máximo y el comodín «planos» se miden con los criterios de la fase 3 |
 | 2026-12-05 | Consolidar (aprobado por el usuario, sin esqueleto con TODO): módulo propio; aplicabilidad por `aplica_si` (color desde la evidencia de luz y tono); orden por W con desempate por `Dimension`; lo no medido agrupado por regla, sujeto y motivo; discrepancias solo en las reglas del triaje; guardas de coherencia; en el Flow, `and_(medir_globales, or_(medir_sujetos, SIN_SUJETO))` |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |
