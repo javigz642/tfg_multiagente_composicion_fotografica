@@ -1,12 +1,13 @@
 #!/usr/bin/env python
 """Punto de entrada del Flow de análisis compositivo (ver memory-bank/patronesSistema.md).
 
-    validar_entrada ─┬─ detectar ── triaje ──┬─ con_sujeto → medir_sujetos
-                     │                       └─ sin_sujeto
-                     └─ medir_globales
+    validar_entrada ─┬─ detectar ── triaje ──┬─ con_sujeto → medir_sujetos ─┐
+                     │                       └─ sin_sujeto ─────────────────┤
+                     └─ medir_globales ─────────────────────────────────────┴─ consolidar
 
 `detectar` y `medir_globales` escuchan al mismo paso, así que el Flow los ejecuta a la vez.
-Los pasos que faltan (consolidar, crítica, observaciones y ensamblar) se añaden en la fase 2.
+`consolidar` espera a las dos ramas: a las medidas globales y a SAM (o al triaje, si no hay
+sujeto). Los pasos que faltan (crítica, observaciones y ensamblar) se añaden en la fase 2.
 
 Formas de lanzarlo:
     uv run kickoff /ruta/a/la/foto.jpg
@@ -16,10 +17,11 @@ Formas de lanzarlo:
 import sys
 from pathlib import Path
 
-from crewai.flow import Flow, listen, router, start
+from crewai.flow import Flow, and_, listen, or_, router, start
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
+from tfg_multiagente_composicion_fotografica.consolidar import Consolidacion, consolidar_medidas
 from tfg_multiagente_composicion_fotografica.metricas import InformeHerramienta
 from tfg_multiagente_composicion_fotografica.tools.contexto import Contexto, clasificar_contexto
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Deteccion, detectar_cajas
@@ -98,6 +100,7 @@ class EstadoAnalisis(BaseModel):
     informes_globales: list[InformeHerramienta] = []  # luz y tono, líneas y saliencia
     triaje: ResultadoTriaje | None = None
     informe_sujetos: InformeHerramienta | None = None  # None si la escena no tiene sujeto
+    consolidacion: Consolidacion | None = None
 
 
 class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
@@ -136,6 +139,16 @@ class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
         """SAM con las cajas elegidas: colocación, espacio negativo y separación."""
         sujetos = sujetos_a_medir(self.state.triaje.triaje, self.state.deteccion.cajas)
         self.state.informe_sujetos = analizar_sujetos(self.state.ruta_validada, sujetos)
+
+    @listen(and_(medir_globales, or_(medir_sujetos, SIN_SUJETO)))
+    def consolidar(self) -> None:
+        """Aplicable × medible: hechos ordenados por W, lo no medido y las discrepancias."""
+        self.state.consolidacion = consolidar_medidas(
+            self.state.triaje.triaje,
+            self.state.contexto,
+            self.state.informes_globales,
+            self.state.informe_sujetos,
+        )
 
 
 def kickoff():

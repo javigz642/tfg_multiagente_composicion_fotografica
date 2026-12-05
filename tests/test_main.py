@@ -8,9 +8,14 @@ from pydantic import BaseModel
 
 from tfg_multiagente_composicion_fotografica import main
 from tfg_multiagente_composicion_fotografica.main import validar_ruta_imagen
-from tfg_multiagente_composicion_fotografica.metricas import DIMENSIONES, InformeHerramienta
+from tfg_multiagente_composicion_fotografica.metricas import (
+    DIMENSIONES,
+    InformeHerramienta,
+    medida,
+)
 from tfg_multiagente_composicion_fotografica.tools.contexto import Contexto
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja, Deteccion
+from tfg_multiagente_composicion_fotografica.tools.luz_tono import EvidenciaLuzTono
 from tfg_multiagente_composicion_fotografica.triaje import SujetoElegido, Sujetos, Triaje
 
 
@@ -87,6 +92,17 @@ def informe_vacio() -> InformeHerramienta:
     return InformeHerramienta(metricas=[], evidencia=EvidenciaVacia(), verificacion_path="")
 
 
+def informe_luz_tono() -> InformeHerramienta:
+    """Una métrica y la evidencia de color, que consolidar necesita para el esquema cromático."""
+    evidencia = EvidenciaLuzTono(
+        ancho=20, alto=10, ratio_cromatico=0.0, color_suficiente=False, matices=[], pesos=[],
+        spread=0.0,
+    )
+    return InformeHerramienta(
+        metricas=[medida("luminosidad_media", 50.0)], evidencia=evidencia, verificacion_path=""
+    )
+
+
 @pytest.fixture
 def flow_falso(tmp_path, monkeypatch):
     """Sustituye las herramientas y el agente del Flow; devuelve una función que lo lanza con
@@ -110,7 +126,8 @@ def flow_falso(tmp_path, monkeypatch):
 
     monkeypatch.setattr(main, "detectar_cajas", lambda ruta: deteccion)
     monkeypatch.setattr(main, "clasificar_contexto", lambda ruta: contexto)
-    for herramienta in ("analizar_luz_tono", "analizar_lineas", "analizar_saliencia"):
+    monkeypatch.setattr(main, "analizar_luz_tono", lambda ruta: informe_luz_tono())
+    for herramienta in ("analizar_lineas", "analizar_saliencia"):
         monkeypatch.setattr(main, herramienta, lambda ruta: informe_vacio())
     monkeypatch.setattr(main, "analizar_sujetos", medir)
 
@@ -143,6 +160,8 @@ def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
     assert [[s.descripcion for s in sujetos] for sujetos in medidos] == [["el perro"]]
     assert medidos[0][0].cajas[0].x1 == 0.1
     assert estado.informe_sujetos is not None
+    # consolidar espera a SAM: si se ejecutara antes, fallaría por falta del informe de sujetos
+    assert [hecho.id for hecho in estado.consolidacion.hechos] == ["luminosidad_media"]
 
 
 def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
@@ -155,3 +174,5 @@ def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
     assert medidos == []
     assert estado.informe_sujetos is None
     assert len(estado.informes_globales) == 3
+    assert [hecho.id for hecho in estado.consolidacion.hechos] == ["luminosidad_media"]
+    assert estado.consolidacion.contexto == "animal"
