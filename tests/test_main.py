@@ -1,10 +1,17 @@
-"""Tests de la validación de la imagen de entrada del Flow."""
+"""Tests del Flow: validación de la imagen de entrada y recorrido de los pasos."""
+
+from types import SimpleNamespace
 
 import pytest
 from PIL import Image
+from pydantic import BaseModel
 
 from tfg_multiagente_composicion_fotografica import main
 from tfg_multiagente_composicion_fotografica.main import validar_ruta_imagen
+from tfg_multiagente_composicion_fotografica.metricas import DIMENSIONES, InformeHerramienta
+from tfg_multiagente_composicion_fotografica.tools.contexto import Contexto
+from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja, Deteccion
+from tfg_multiagente_composicion_fotografica.triaje import SujetoElegido, Sujetos, Triaje
 
 
 def guardar_imagen(ruta, ancho=20, alto=10):
@@ -67,3 +74,84 @@ def test_rechaza_imagen_que_pil_no_quiere_abrir(tmp_path, monkeypatch):
     monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 5000)
     with pytest.raises(ValueError, match="Redúcela"):
         validar_ruta_imagen(str(foto))
+
+
+# --- Recorrido del Flow, con herramientas y agente falsos ---
+
+
+class EvidenciaVacia(BaseModel):
+    pass
+
+
+def informe_vacio() -> InformeHerramienta:
+    return InformeHerramienta(metricas=[], evidencia=EvidenciaVacia(), verificacion_path="")
+
+
+@pytest.fixture
+def flow_falso(tmp_path, monkeypatch):
+    """Sustituye las herramientas y el agente del Flow; devuelve una función que lo lanza con
+    la respuesta de triaje indicada y apunta qué sujetos recibe SAM."""
+    monkeypatch.setenv("CREWAI_TRACING_ENABLED", "false")
+    foto = guardar_imagen(tmp_path / "foto.jpg")
+    caja = Caja(numero=1, x1=0.1, y1=0.2, x2=0.5, y2=0.9, clase="dog", confianza=0.9)
+    deteccion = Deteccion(
+        cajas=[caja], confianza_min=0.2, ancho=20, alto=10, limpia_path=str(foto),
+        cajas_path=str(foto), verificacion_path=str(foto),
+    )
+    contexto = Contexto(
+        etiqueta="animal", confianza=0.9, pesos=dict.fromkeys(DIMENSIONES, 0.25),
+        probabilidades={"animal": 0.9}, umbral=0.85,
+    )
+    medidos = []
+
+    def medir(ruta, sujetos):
+        medidos.append(sujetos)
+        return informe_vacio()
+
+    monkeypatch.setattr(main, "detectar_cajas", lambda ruta: deteccion)
+    monkeypatch.setattr(main, "clasificar_contexto", lambda ruta: contexto)
+    for herramienta in ("analizar_luz_tono", "analizar_lineas", "analizar_saliencia"):
+        monkeypatch.setattr(main, herramienta, lambda ruta: informe_vacio())
+    monkeypatch.setattr(main, "analizar_sujetos", medir)
+
+    def lanzar(triaje: Triaje):
+        agente = SimpleNamespace(
+            kickoff=lambda *a, **k: SimpleNamespace(
+                pydantic=triaje, raw=triaje.model_dump_json(), usage_metrics=None
+            )
+        )
+        monkeypatch.setattr(main, "crear_agente_visual", lambda: agente)
+        flow = main.AnalisisComposicionFlow()
+        flow.kickoff(inputs={"ruta_imagen": str(foto)})
+        return flow.state, medidos
+
+    return lanzar
+
+
+def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
+    triaje = Triaje(
+        sujetos=Sujetos(
+            motivo="un perro", organizacion="unico",
+            sujetos=[SujetoElegido(cajas=[1], descripcion="el perro", papel="principal")],
+        ),
+        motivo_perspectiva="no hay líneas", hay_perspectiva=False,
+    )
+    estado, medidos = flow_falso(triaje)
+
+    assert estado.contexto.etiqueta == "animal" and len(estado.informes_globales) == 3
+    assert estado.triaje.triaje == triaje
+    assert [[s.descripcion for s in sujetos] for sujetos in medidos] == [["el perro"]]
+    assert medidos[0][0].cajas[0].x1 == 0.1
+    assert estado.informe_sujetos is not None
+
+
+def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
+    triaje = Triaje(
+        sujetos=Sujetos(motivo="un paisaje", organizacion="ninguno", sujetos=[]),
+        motivo_perspectiva="no hay líneas", hay_perspectiva=False,
+    )
+    estado, medidos = flow_falso(triaje)
+
+    assert medidos == []
+    assert estado.informe_sujetos is None
+    assert len(estado.informes_globales) == 3
