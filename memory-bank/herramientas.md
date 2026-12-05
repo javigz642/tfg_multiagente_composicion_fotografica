@@ -59,11 +59,14 @@ imagen de verificación.
 - **Estructura:** `cargar_detector` (fallo ruidoso si faltan los pesos: ultralytics los
   descargaría) y `detector()`, `predecir(img, confianza_min) -> list[CajaYolo]` (en píxeles),
   `numerar` y `detectar_cajas(ruta) -> Deteccion` (cajas, `confianza_min`, dimensiones de la
-  original y las dos rutas). No publica métricas.
-- **Dos imágenes** en `outputs/verificacion/deteccion/`: `<foto>_cajas.png`, la del triaje (a
-  1024 px, trazo fino y número sobre un recuadro del color de la caja, sin ningún texto más) y
-  `<foto>_deteccion.png`, la de verificación (con clase y confianza; con muchas cajas las
-  etiquetas se solapan). Colores por turnos (cian, magenta, amarillo, verde, naranja).
+  original y las tres rutas). No publica métricas.
+- **Tres imágenes** en `outputs/verificacion/deteccion/`, todas a 1024 px:
+  `<foto>_limpia.png`, la imagen de trabajo sin marcas (primera imagen del triaje; añadida el
+  2026-12-04, idéntica a la de trabajo en las 100 fotos de calibración); `<foto>_cajas.png`,
+  la segunda del triaje (trazo fino y número sobre un recuadro del color de la caja, sin
+  ningún texto más), y `<foto>_deteccion.png`, la de verificación (con clase y confianza; con
+  muchas cajas las etiquetas se solapan). Colores por turnos (cian, magenta, amarillo, verde,
+  naranja).
 
 ## Saliencia y equilibrio (`tools/saliencia.py`) — portada (2026-12-02)
 

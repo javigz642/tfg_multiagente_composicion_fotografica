@@ -96,7 +96,8 @@ class Deteccion(BaseModel):
     confianza_min: float
     ancho: int  # dimensiones de la foto original, en píxeles
     alto: int
-    cajas_path: str  # imagen con las cajas numeradas: la que ve el triaje
+    limpia_path: str  # imagen de trabajo sin marcas: la primera que ve el triaje
+    cajas_path: str  # la misma, con las cajas numeradas: la segunda que ve el triaje
     verificacion_path: str  # la misma, con la clase y la confianza de cada caja
 
 
@@ -192,6 +193,7 @@ def detectar_cajas(ruta_imagen) -> Deteccion:
         confianza_min=CONFIANZA_MIN,
         ancho=ancho,
         alto=alto,
+        limpia_path=guardar_limpia(ruta_imagen, trabajo),
         cajas_path=dibujar_cajas_numeradas(ruta_imagen, trabajo, cajas),
         verificacion_path=dibujar_verificacion(ruta_imagen, trabajo, cajas),
     )
@@ -207,6 +209,17 @@ def a_pixeles(caja: Caja, capa: CapaVerificacion) -> tuple[tuple, tuple]:
 def color_caja(caja: Caja) -> tuple:
     """Color de la caja: los de COLORES_CAJAS, por turnos según su número."""
     return COLORES_CAJAS[(caja.numero - 1) % len(COLORES_CAJAS)]
+
+
+def guardar_limpia(ruta_imagen, trabajo) -> str:
+    """La imagen de trabajo tal cual: la foto que el triaje mira para decidir la organización y
+    la perspectiva.
+
+    Tiene el mismo tamaño que la de las cajas, así que cada caja señala el mismo contenido en
+    las dos. Las cajas tapan parte de la foto y sus bordes rectos meterían ruido al juzgar la
+    perspectiva; por eso el triaje recibe también la foto sin marcas.
+    """
+    return CapaVerificacion(ruta_imagen, "deteccion", trabajo).guardar("limpia")
 
 
 def dibujar_cajas_numeradas(ruta_imagen, trabajo, cajas: list[Caja]) -> str:

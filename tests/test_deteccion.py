@@ -125,11 +125,14 @@ def test_imagen_sin_objetos_no_da_cajas(tmp_path, borrar_verificaciones):
     ruta = tmp_path / "gris.png"
     cv2.imwrite(str(ruta), np.full((ALTO, ANCHO, 3), 128, np.uint8))
     deteccion = detectar_cajas(ruta)
-    borrar_verificaciones.extend([deteccion.cajas_path, deteccion.verificacion_path])
+    borrar_verificaciones.extend(
+        [deteccion.limpia_path, deteccion.cajas_path, deteccion.verificacion_path]
+    )
 
     assert deteccion.cajas == []
     assert deteccion.confianza_min == CONFIANZA_MIN
     assert (deteccion.ancho, deteccion.alto) == (ANCHO, ALTO)
+    assert_fichero_valido(deteccion.limpia_path, "La imagen limpia del triaje")
     assert_fichero_valido(deteccion.cajas_path, "La imagen del triaje")
     assert_fichero_valido(deteccion.verificacion_path, "La imagen de verificación")
 
@@ -155,11 +158,12 @@ def test_fotos_de_calibracion(ruta):
     for a, b in combinations(cajas, 2):
         assert iou(a, b) <= IOU_NMS, f"las cajas {a.numero} y {b.numero} se solapan demasiado"
 
-    # Las dos imágenes tienen el tamaño de la imagen de trabajo
-    alto_t, ancho_t = reescalar(cargar_imagen(ruta)).shape[:2]
-    for imagen in (deteccion.cajas_path, deteccion.verificacion_path):
+    # Las tres imágenes tienen el tamaño de la imagen de trabajo, y la limpia es ella misma
+    trabajo = reescalar(cargar_imagen(ruta))
+    for imagen in (deteccion.limpia_path, deteccion.cajas_path, deteccion.verificacion_path):
         assert_fichero_valido(imagen, "La imagen")
-        assert cv2.imread(imagen).shape[:2] == (alto_t, ancho_t)
+        assert cv2.imread(imagen).shape[:2] == trabajo.shape[:2]
+    assert np.array_equal(cv2.imread(deteccion.limpia_path), trabajo)
 
     # Determinismo (R4): la misma foto da exactamente las mismas cajas
     assert detectar_cajas(ruta).model_dump() == deteccion.model_dump()

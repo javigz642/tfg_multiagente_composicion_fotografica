@@ -1,9 +1,12 @@
 #!/usr/bin/env python
-"""Punto de entrada del Flow de análisis compositivo.
+"""Punto de entrada del Flow de análisis compositivo (ver memory-bank/patronesSistema.md).
 
-Esqueleto de la fase 0: de momento el Flow solo valida la imagen de entrada. Los pasos
-del análisis (preparar, triaje, medir_sujeto, consolidar, crítica y ensamblar) se añaden
-en las fases 1 y 2; ver memory-bank/patronesSistema.md.
+    validar_entrada ─┬─ detectar ── triaje ──┬─ con_sujeto → medir_sujetos
+                     │                       └─ sin_sujeto
+                     └─ medir_globales
+
+`detectar` y `medir_globales` escuchan al mismo paso, así que el Flow los ejecuta a la vez.
+Los pasos que faltan (consolidar, crítica, observaciones y ensamblar) se añaden en la fase 2.
 
 Formas de lanzarlo:
     uv run kickoff /ruta/a/la/foto.jpg
@@ -13,9 +16,26 @@ Formas de lanzarlo:
 import sys
 from pathlib import Path
 
-from crewai.flow import Flow, start
+from crewai.flow import Flow, listen, router, start
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
+
+from tfg_multiagente_composicion_fotografica.metricas import InformeHerramienta
+from tfg_multiagente_composicion_fotografica.tools.contexto import Contexto, clasificar_contexto
+from tfg_multiagente_composicion_fotografica.tools.deteccion import Deteccion, detectar_cajas
+from tfg_multiagente_composicion_fotografica.tools.lineas import analizar_lineas
+from tfg_multiagente_composicion_fotografica.tools.luz_tono import analizar_luz_tono
+from tfg_multiagente_composicion_fotografica.tools.saliencia import analizar_saliencia
+from tfg_multiagente_composicion_fotografica.tools.sujetos import analizar_sujetos
+from tfg_multiagente_composicion_fotografica.triaje import (
+    CON_SUJETO,
+    SIN_SUJETO,
+    ResultadoTriaje,
+    crear_agente_visual,
+    decidir_triaje,
+    hay_sujeto,
+    sujetos_a_medir,
+)
 
 FORMATOS_ADMITIDOS = {".jpg", ".jpeg", ".png", ".webp"}
 
@@ -66,9 +86,18 @@ def validar_ruta_imagen(ruta_imagen: str) -> Path:
 
 
 class EstadoAnalisis(BaseModel):
-    """Estado del Flow. `ruta_imagen` es la entrada: llega por `kickoff(inputs=...)`."""
+    """Estado del Flow. `ruta_imagen` es la entrada: llega por `kickoff(inputs=...)`.
+
+    El resto lo van rellenando los pasos; None hasta que su paso termina.
+    """
 
     ruta_imagen: str = ""
+    ruta_validada: str = ""  # absoluta; la usan los pasos que no la reciben como argumento
+    deteccion: Deteccion | None = None
+    contexto: Contexto | None = None
+    informes_globales: list[InformeHerramienta] = []  # luz y tono, líneas y saliencia
+    triaje: ResultadoTriaje | None = None
+    informe_sujetos: InformeHerramienta | None = None  # None si la escena no tiene sujeto
 
 
 class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
@@ -76,8 +105,37 @@ class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
 
     @start()
     def validar_entrada(self) -> str:
-        """Primer paso del Flow: valida la imagen de entrada."""
-        return str(validar_ruta_imagen(self.state.ruta_imagen))
+        """Primer paso del Flow: valida la imagen de entrada y devuelve su ruta absoluta."""
+        self.state.ruta_validada = str(validar_ruta_imagen(self.state.ruta_imagen))
+        return self.state.ruta_validada
+
+    @listen(validar_entrada)
+    def detectar(self, ruta: str) -> None:
+        """Cajas de YOLO numeradas, y las dos imágenes que verá el triaje."""
+        self.state.deteccion = detectar_cajas(ruta)
+
+    @listen(validar_entrada)
+    def medir_globales(self, ruta: str) -> None:
+        """Lo que se mide sin saber cuál es el sujeto: contexto y W, luz y tono, líneas y
+        saliencia. Si alguna regla no aplica (perspectiva), lo decide después consolidar."""
+        self.state.contexto = clasificar_contexto(ruta)
+        self.state.informes_globales = [
+            analizar_luz_tono(ruta),
+            analizar_lineas(ruta),
+            analizar_saliencia(ruta),
+        ]
+
+    @router(detectar)
+    def triaje(self) -> str:
+        """El agente visual decide la organización, los sujetos y la perspectiva."""
+        self.state.triaje = decidir_triaje(self.state.deteccion, crear_agente_visual())
+        return CON_SUJETO if hay_sujeto(self.state.triaje.triaje) else SIN_SUJETO
+
+    @listen(CON_SUJETO)
+    def medir_sujetos(self) -> None:
+        """SAM con las cajas elegidas: colocación, espacio negativo y separación."""
+        sujetos = sujetos_a_medir(self.state.triaje.triaje, self.state.deteccion.cajas)
+        self.state.informe_sujetos = analizar_sujetos(self.state.ruta_validada, sujetos)
 
 
 def kickoff():
