@@ -2,22 +2,66 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-05 (fase 2, cierre de la tarea 3: crítica medida)
+**Última actualización:** 2026-12-05 (fase 2, tarea 4: observaciones visuales no medidas)
 
 ## Foco actual
 
-**Fase 2, tarea 3 (crítica medida)** escrita en la rama `feat/critica`. Las tareas 1
-(triaje, PR #13) y 2 (consolidar, PR #14) están fusionadas. Plan de la fase 2 en
-`progreso.md` («Qué falta»).
+**Fase 2, tarea 4 (observaciones visuales no medidas, 5b)** cerrada (2026-12-05) en la rama
+`feat/observaciones`, pendiente de commit y PR. Las tareas 1 (triaje, PR #13), 2 (consolidar,
+PR #14) y 3 (crítica, PR #15) están fusionadas. Plan de la fase 2 en `progreso.md` («Qué
+falta»).
 
-Tarea 3 cerrada (2026-12-05), pendiente de commit y PR. El usuario revisó el prompt
-(`prompts/agente_tecnico.yaml`) y autorizó las pruebas con Gemini; tras ellas aprobó dos
-cambios y se cerró con el resultado de la tercera versión, sin más vueltas (ver «Cambios
-recientes»). Lo siguiente es la tarea 4, **observaciones visuales no medidas** (5b, agente
-visual), en una rama nueva.
+El usuario autorizó la prueba con Gemini y, tras leerla, decidió cerrar sin tocar el prompt
+(ver «Cambios recientes»): lo que se vio va a los criterios de la fase 3. Lo siguiente es la
+tarea 5, **ensamblar el informe y registro de cada ejecución**, en una rama nueva; ahí toca
+la decisión aplazada del registro (ver `progreso.md`).
 
 El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera versión
 (2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
+
+## Cambios recientes (2026-12-05, observaciones)
+
+- Enfoque aprobado por el usuario, que pidió que lo escribiera entero. Detalle en
+  `patronesSistema.md` («Observaciones visuales no medidas (5b)»):
+  - solo la foto limpia, sin cifras, sin contexto de la CNN y sin los sujetos del triaje;
+  - las 9 reglas medidas en el prompt, generadas del registro de fichas;
+  - lista cerrada de 10 aspectos (horizonte, líneas guía, encuadre natural, simetría,
+    ritmo, planos, dirección, distracciones, luz y punto de vista); de 0 a 3 observaciones;
+  - verificador: máximo 3, sin aspecto repetido, sin texto vacío, sin cifras ni corchetes;
+  - en el Flow cuelga de `detectar`, a la vez que el triaje (antes estaba previsto después
+    de consolidar).
+- `agente_visual.py` (nuevo): carga de `prompts/agente_visual.yaml` con sus guardas (también
+  una definición por aspecto), `ASPECTOS` y `crear_agente_visual`, que salen de `triaje.py`
+  (sin cambiar su comportamiento). Hacía falta porque el YAML tiene ya dos tareas y su
+  modelo prohíbe campos desconocidos.
+- `observaciones.py` (nuevo): esquema (`Observacion`, `Observaciones`,
+  `ResultadoObservaciones`), `reglas_medidas`, `prompt_observaciones`,
+  `errores_observaciones` y `observar`. `PATRON_CIFRA` pasa de `critica.py` a `agentes.py`.
+- `prompts/agente_visual.yaml`, versión **2026-12-05**: sección `observaciones` y `goal`
+  generalizado a las dos tareas («Analizar fotografías: decidir qué hay que medir en ellas y
+  comentar lo que las medidas no cubren»). El cambio del `goal` también llega al triaje.
+- `main.py`: paso `observaciones` (escucha a `detectar`) y `state.observaciones`.
+- Tests: `test_observaciones.py` (29 rápidos; 9 implementaciones equivocadas del verificador
+  las detecta algún test, probado con un plugin fuera del repositorio), los recorridos del
+  Flow de `test_main.py` comprueban también las observaciones (el agente falso responde
+  según el esquema que se le pide) y `test_observaciones_api.py` (3, `-m api`, sin lanzar).
+  En total, 583 rápidos en verde; ruff sin avisos.
+- **Prueba con Gemini** (con permiso del usuario; resultados en
+  `outputs/observaciones_api/`): f175, f123 y f188 pasan el verificador **al primer
+  intento**. Unos 1.850 tokens de entrada y 190–260 de salida por llamada (≈ 2.100 en
+  total), unos 3,5 s cada una. Observaciones al leerlas (3 fotos, no es una evaluación):
+  - Siempre da **3 observaciones**, el máximo: nunca calla, aunque el prompt lo permite.
+  - **«planos» sale en las 3 fotos**; los demás: líneas guía, dirección, horizonte, luz (2)
+    y ritmo (en f188, el caso que se buscaba).
+  - **Solape con una regla medida en f175:** en «líneas guía» comenta que las líneas de la
+    calle llevan la mirada hacia el fondo, que es la perspectiva (medida con
+    `fuerza_convergencia`), aunque el prompt lo excluye. Roces más leves: «luz dramática y
+    apagada» (f123, cerca de la clave tonal) y «atmósfera dorada» (f188, cerca del color).
+  - Respeta el resto: sin cifras ni posiciones respecto a los tercios; en f123, la altura del
+    horizonte («por debajo de la mitad»), que es del aspecto horizonte y no se mide.
+- **Cierre** (decisión del usuario): sin tocar el prompt, porque no se ajusta por casos
+  sueltos. Anotados en los criterios de la fase 3 (`progreso.md`): tasa de solape con las
+  reglas medidas, número de observaciones por foto y reparto de aspectos.
 
 ## Cambios recientes (2026-12-05, crítica medida)
 
@@ -378,9 +422,10 @@ queda cerrado hasta la fase 3.
       Hecho y fusionado (2026-12-05, PR #13).
    2. ~~Consolidar: aplicable × medible, hechos ordenados por W, «no se pudo medir» y
       discrepancias. Solo código.~~ Hecho y fusionado (2026-12-05, PR #14).
-   3. ~~Crítica medida (agente técnico) y verificador de citas, con reintento.~~ Hecha
-      (2026-12-05), pendiente de commit y PR.
-   4. Observaciones visuales no medidas (5b, agente visual).
+   3. ~~Crítica medida (agente técnico) y verificador de citas, con reintento.~~ Hecha y
+      fusionada (2026-12-05, PR #15).
+   4. ~~Observaciones visuales no medidas (5b, agente visual).~~ Hecha (2026-12-05),
+      pendiente de commit y PR.
    5. Ensamblar el informe y registro de cada ejecución.
    6. `crewai run` y `crewai eval` (cuestan dinero: con permiso del usuario).
 

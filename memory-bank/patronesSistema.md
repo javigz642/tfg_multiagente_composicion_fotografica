@@ -19,24 +19,29 @@ foto
                     YOLO → todas las cajas, numeradas y dibujadas sobre la foto
                     saliencia · luz y tono · líneas (Hough, punto de fuga)
  │
- ▼
-[2 triaje]          AGENTE VISUAL (VLM)
-                    ve: foto limpia + la misma con cajas numeradas (sin el contexto de la CNN)
-                    decide: aplicabilidad semántica + organización y sujetos
-                    NO ve ninguna métrica → triaje ciego por construcción (R3)
-                    router: sin sujeto (ninguno, patrón) → no se llama a SAM
- │
- ▼
+ ├──────────────────────────────┐   en paralelo, en cuanto está la detección
+ ▼                              ▼
+[2 triaje]                   [5b observaciones]
+AGENTE VISUAL (VLM)          AGENTE VISUAL (VLM)
+ve: foto limpia + la misma   ve: solo la foto limpia, SIN cifras
+con cajas numeradas (sin     comenta de 0 a 3 aspectos de una lista
+el contexto de la CNN)       cerrada que no cubren las herramientas
+decide: aplicabilidad
+semántica + organización
+y sujetos
+NO ve ninguna métrica → triaje ciego por construcción (R3)
+router: sin sujeto (ninguno, patrón) → no se llama a SAM
+ │                              │
+ ▼                              │
 [3 medir_sujeto]    CÓDIGO: SAM con las cajas elegidas · tercios · espacio negativo · Laplaciano
 [4 consolidar]      CÓDIGO: aplicable y medible    → hechos citables, ordenados por W
                             aplicable y no medible → lista "no se pudo medir"
- │
- ├──────────────────────────────┐   en paralelo
- ▼                              ▼
-[5a crítica medida]          [5b observaciones]
-AGENTE TÉCNICO               AGENTE VISUAL
-texto, SIN imagen            VLM, SIN cifras
-solo hechos, citados         solo reglas que no cubren las herramientas
+ │                              │
+ ▼                              │
+[5a crítica medida]             │
+AGENTE TÉCNICO                  │
+texto, SIN imagen               │
+solo hechos, citados            │
  └──────────────┬───────────────┘
                 ▼
 [6 ensamblar]       CÓDIGO: verificador de citas (reintenta 5a si falla) → informe final
@@ -129,10 +134,34 @@ El verificador (`errores_critica`) comprueba con código:
 **Límite declarado:** no comprueba que el texto respete la lectura (que no diga «fuerte» si es
 «débil»); lo juzga `crewai eval`. Reintentos y fallo ruidoso como en el triaje.
 
+## Observaciones visuales no medidas (5b)
+
+`observaciones.py` (2026-12-05). El agente visual recibe **solo la foto limpia**: ni cifras,
+ni el contexto de la CNN, ni los sujetos del triaje. El prompt le da las 9 reglas que ya
+miden las herramientas (generadas del registro de fichas, para no comentarlas) y una **lista
+cerrada de aspectos** (`ASPECTOS` en `agente_visual.py`, definiciones en el YAML): horizonte,
+líneas guía, encuadre natural, simetría, ritmo, planos, dirección, distracciones, luz
+(dirección y calidad, no la exposición) y punto de vista. Devuelve `Observaciones`: de 0 a 3
+`Observacion` (aspecto y texto). Se admite cero: mejor callar que inventar.
+
+- **Lista cerrada** porque con temas libres comentaría una regla medida con otro nombre
+  («el sujeto está a la izquierda» como equilibrio) y contradiría lo medido; además, en la
+  fase 3 se pueden contar los aspectos. El coste: se pierde alguna observación imprevista.
+- **En el Flow cuelga de `detectar`** y se ejecuta a la vez que el triaje (solo necesita la
+  foto limpia); el diagrama anterior lo ponía después de consolidar.
+- **Verificador** (`errores_observaciones`): como mucho 3, sin repetir aspecto, sin textos
+  vacíos, **ninguna cifra** (no tiene medidas: sería inventada) y **ningún corchete** (no
+  puede parecer una cita). Reintentos y fallo ruidoso como en el triaje.
+- **Límite declarado:** no comprueba que el texto no hable de una regla medida; lo juzgan
+  `crewai eval` y los criterios de la fase 3.
+- El informe (tarea 5) las presenta aparte, marcadas como no medidas (R2).
+
 **Piezas comunes de los agentes** (`agentes.py`, 2026-12-05): modelo, `MAX_REINTENTOS`,
 `Intento`, `TextosAgente`, lectura del YAML y comprobación de sus huecos, y
-`pedir_con_reintentos` (el bucle de llamadas con los errores). El triaje y la crítica las
-usan; las usarán también las observaciones (5b).
+`pedir_con_reintentos` (el bucle de llamadas con los errores) y `PATRON_CIFRA`. Las usan el
+triaje, la crítica y las observaciones. **El agente visual** (`agente_visual.py`): carga
+`prompts/agente_visual.yaml` (sus dos tareas) con sus guardas, `ASPECTOS` y
+`crear_agente_visual`.
 
 ## Varios sujetos (nivel imprescindible)
 

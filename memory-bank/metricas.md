@@ -233,7 +233,7 @@ Es un dato descriptivo: el umbral se fijó por definición y no se cambia.
 | Triaje (2) | Las reglas que decide el VLM, generadas del registro: hay sujeto (organización) y hay perspectiva |
 | Consolidar (4) | Cruza `aplica_si` con `valida` (ver `patronesSistema.md`); `dimension` da el orden por W y `regla` agrupa lo no medido |
 | Agente técnico (5a) | Solo hechos: regla, qué mide, etiqueta, detalle y cita, agrupados por dimensión en el orden de W (sin los pesos). Las métricas por sujeto llevan la `descripcion` del triaje ("el perro"), así que puede nombrar al sujeto sin ver la imagen |
-| Agente visual (5b) | Solo los nombres de las reglas ya medidas, para no repetirlas |
+| Agente visual (5b) | Solo los nombres de las 9 reglas que cubren las herramientas (los `regla` del registro, sin repetir), para no comentarlas |
 | Verificador (5a) | Cada cita del texto debe ser, carácter a carácter, una de las citas de los hechos, en el párrafo de su dimensión; todos los hechos citados; ninguna cifra fuera de las citas (ver `patronesSistema.md`) |
 | Informe | El texto de "no se pudo medir" (sale de `motivo`), la evidencia y la imagen de verificación |
 

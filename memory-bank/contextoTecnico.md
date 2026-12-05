@@ -66,12 +66,14 @@ src/tfg_multiagente_composicion_fotografica/
                    # límite de 80 MP) y scripts kickoff / plot
   metricas.py      # contrato: fichas, métricas, informes y escalas de lectura
   agentes.py       # piezas comunes: modelo, YAML con sus huecos, reintentos, Intento
+  agente_visual.py # textos del agente visual (sus dos tareas), aspectos y crear_agente_visual
   triaje.py        # agente visual: esquema, coherencia y cajas → SujetoAMedir
   consolidar.py    # aplicable × medible: hechos ordenados por W, no medido y discrepancias
   critica.py       # agente técnico: prompt con los hechos y verificador de citas
+  observaciones.py # agente visual (5b): aspectos no medidos, sin cifras, y su verificador
   prompts/         # textos de los agentes, un YAML por agente con su `version`
                    # (agente_visual.yaml, agente_tecnico.yaml); los carga el módulo del
-                   # agente, con su guarda
+                   # agente (agente_visual.py, critica.py), con su guarda
   parametros/      # escalas_lectura.json, modelo_nulo_fuga.json, pesos_contextuales.json (W)
   tools/           # herramientas de visión (fase 1)
     imagen.py        # carga y reescalado al lado de trabajo (1024 px)
@@ -155,9 +157,10 @@ Grupo `dev` del `pyproject.toml` (se instala con `uv sync`, no forma parte del s
 - **openpyxl** (3.1.5): crea y lee las hojas de anotación de calibración. Viene con CrewAI y no
   se declara en el `pyproject.toml` (decisión del usuario, 2026-12-04).
 - **PyYAML** (6.0): lee `prompts/*.yaml`. Como openpyxl, viene con CrewAI y no se declara.
-- **Tests con Gemini** (`-m api`): guardan cada resultado en `outputs/triaje_api/<foto>.json`
-  y `outputs/critica_api/<foto>.json`, para no tener que repetir una llamada si se pierde la
-  salida de la consola. `-m api` lanza todos (7 llamadas como mínimo); para uno solo, con su
+- **Tests con Gemini** (`-m api`): guardan cada resultado en `outputs/triaje_api/<foto>.json`,
+  `outputs/critica_api/<foto>.json` y `outputs/observaciones_api/<foto>.json`, para no tener
+  que repetir una llamada si se pierde la salida de la consola. `-m api` lanza todos (10
+  llamadas como mínimo); para uno solo, con su
   fichero: `uv run pytest tests/test_critica_api.py -m api -s`. Los de la crítica usan la
   anotación de calibración como triaje, para no pagar también la llamada del agente visual.
 - **ruff:** `uv run ruff check` (y `--fix` para lo seguro). Líneas de 100 caracteres; reglas
