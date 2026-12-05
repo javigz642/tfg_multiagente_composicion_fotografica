@@ -18,12 +18,9 @@ import json
 import pytest
 from ayudas import DIR_CALIBRACION, RAIZ
 
+from tfg_multiagente_composicion_fotografica.agente_visual import crear_agente_visual
 from tfg_multiagente_composicion_fotografica.tools.deteccion import detectar_cajas
-from tfg_multiagente_composicion_fotografica.triaje import (
-    crear_agente_visual,
-    decidir_triaje,
-    errores_triaje,
-)
+from tfg_multiagente_composicion_fotografica.triaje import decidir_triaje, errores_triaje
 
 FOTOS = ("f175", "f123", "f017", "f188", "f068")
 DIR_SALIDA = RAIZ / "outputs" / "triaje_api"

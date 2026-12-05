@@ -13,6 +13,11 @@ import yaml
 from crewai_files import format_multimodal_content
 from pydantic import ValidationError
 
+from tfg_multiagente_composicion_fotografica.agente_visual import (
+    PROMPTS_PATH,
+    cargar_prompts,
+    prompts_vigentes,
+)
 from tfg_multiagente_composicion_fotografica.agentes import (
     MAX_REINTENTOS,
     SIN_ESQUEMA,
@@ -23,16 +28,13 @@ from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja, Detecc
 from tfg_multiagente_composicion_fotografica.triaje import (
     CONDICIONES_DEL_TRIAJE,
     ORGANIZACIONES,
-    PROMPTS_PATH,
     SujetoElegido,
     Sujetos,
     Triaje,
-    cargar_prompts,
     decidir_triaje,
     errores_triaje,
     hay_sujeto,
     prompt_triaje,
-    prompts_vigentes,
     sujetos_a_medir,
     texto_cajas,
 )

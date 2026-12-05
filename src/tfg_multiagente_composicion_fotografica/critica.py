@@ -26,6 +26,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from tfg_multiagente_composicion_fotografica.agentes import (
     HUECOS_CORRECCION,
+    PATRON_CIFRA,
     Intento,
     TextosAgente,
     comprobar_huecos,
@@ -41,8 +42,6 @@ PROMPTS_PATH = Path(__file__).resolve().parent / "prompts" / "agente_tecnico.yam
 
 # Todo lo que va entre corchetes, sin corchetes dentro: «[d_tercios_s1 = 0,138]»
 PATRON_CORCHETES = re.compile(r"\[[^\[\]]*\]")
-# Una cifra con sus separadores: «93», «0,5», «1.000»
-PATRON_CIFRA = re.compile(r"\d+(?:[.,]\d+)*")
 
 
 # --- Esquema de la respuesta ---
