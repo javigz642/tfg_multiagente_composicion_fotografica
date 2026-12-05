@@ -66,6 +66,7 @@ src/tfg_multiagente_composicion_fotografica/
                    # límite de 80 MP) y scripts kickoff / plot
   metricas.py      # contrato: fichas, métricas, informes y escalas de lectura
   triaje.py        # agente visual: esquema, coherencia, reintentos y cajas → SujetoAMedir
+  consolidar.py    # aplicable × medible: hechos ordenados por W, no medido y discrepancias
   prompts/         # textos de los agentes, un YAML por agente con su `version`
                    # (agente_visual.yaml); los carga el módulo del agente, con su guarda
   parametros/      # escalas_lectura.json, modelo_nulo_fuga.json, pesos_contextuales.json (W)
@@ -112,6 +113,10 @@ data/  outputs/    # fotos y salidas regenerables (no versionados)
   no las reescala.
 - **Pasos del Flow en paralelo:** los métodos síncronos se ejecutan en hilos y los que escuchan
   al mismo paso se lanzan a la vez (así van `detectar` y `medir_globales`).
+- **Unir dos ramas:** `@listen(and_(medir_globales, or_(medir_sujetos, SIN_SUJETO)))` espera
+  a las medidas globales y a SAM, o a la etiqueta del router si no hay sujeto. Comprobado con
+  un Flow de juguete (2026-12-05): se ejecuta una sola vez y al final en los 4 casos (con y
+  sin sujeto, termine antes una rama u otra).
 
 ## Problemas conocidos
 
