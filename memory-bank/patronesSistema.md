@@ -110,6 +110,30 @@ Son dos preguntas distintas y nunca se mezclan:
   de un sujeto que el triaje no eligió; `esquema_cromatico` sin color suficiente; un id en dos
   informes.
 
+## Crítica medida (5a) y verificador de citas
+
+`critica.py` (2026-12-05). El agente técnico recibe el contexto de la CNN en una frase, las
+dimensiones con hechos en el orden de W y, de cada hecho, regla, sujeto, qué mide, lectura,
+detalle y cita. **No recibe los pesos W como números** (podría escribirlos sin cita) ni lo no
+medido (lo escribe el código). Devuelve `Critica`: un `Parrafo` (dimensión y texto) por cada
+dimensión con hechos.
+
+El verificador (`errores_critica`) comprueba con código:
+- todo lo que va entre corchetes es, carácter a carácter, una cita de los hechos;
+- cada cita está en el párrafo de su dimensión, y **todos los hechos se citan** (ya están
+  filtrados: ninguno sobra);
+- **no hay cifras fuera de las citas** (sin contar los nombres de los sujetos, que pueden
+  llevar un número);
+- un párrafo por dimensión con hechos, en el orden de W.
+
+**Límite declarado:** no comprueba que el texto respete la lectura (que no diga «fuerte» si es
+«débil»); lo juzga `crewai eval`. Reintentos y fallo ruidoso como en el triaje.
+
+**Piezas comunes de los agentes** (`agentes.py`, 2026-12-05): modelo, `MAX_REINTENTOS`,
+`Intento`, `TextosAgente`, lectura del YAML y comprobación de sus huecos, y
+`pedir_con_reintentos` (el bucle de llamadas con los errores). El triaje y la crítica las
+usan; las usarán también las observaciones (5b).
+
 ## Varios sujetos (nivel imprescindible)
 
 El VLM clasifica la **organización** de la escena y el código mide según ella:
