@@ -16,30 +16,31 @@ las mismas reglas.
 
 El agente solo toma decisiones discretas: elige la organización y números de caja, nunca
 escribe coordenadas. El código comprueba que la respuesta es coherente y, si no lo es, repite
-la llamada con los errores (hasta MAX_REINTENTOS veces); después, fallo ruidoso.
+la llamada con los errores (ver `agentes.py`); después, fallo ruidoso.
 """
 
-import string
-import time
 from functools import cache
 from pathlib import Path
-from typing import Any, Literal, get_args
+from typing import Literal, get_args
 
-import yaml
-from crewai import LLM, Agent
+from crewai import Agent
 from crewai_files import ImageFile
 from pydantic import BaseModel, ConfigDict, Field
 
+from tfg_multiagente_composicion_fotografica.agentes import (
+    HUECOS_CORRECCION,
+    Intento,
+    TextosAgente,
+    comprobar_huecos,
+    crear_agente,
+    leer_yaml,
+    pedir_con_reintentos,
+)
 from tfg_multiagente_composicion_fotografica.metricas import MAX_SUJETOS
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja, Deteccion
 from tfg_multiagente_composicion_fotografica.tools.sujetos import CajaFraccion, SujetoAMedir
 
-MODELO_LLM = "gemini/gemini-3.5-flash-lite"
 PROMPTS_PATH = Path(__file__).resolve().parent / "prompts" / "agente_visual.yaml"
-
-# Llamadas extra cuando la respuesta no es coherente. Cada una cuesta dinero; si con dos no
-# basta, el problema está en el prompt y hay que verlo, no seguir reintentando.
-MAX_REINTENTOS = 2
 
 Organizacion = Literal["ninguno", "unico", "grupo", "varios", "patron"]
 ORGANIZACIONES: tuple[str, ...] = get_args(Organizacion)
@@ -61,9 +62,7 @@ SIN_SUJETO = "sin_sujeto"
 # Las descripciones de los campos forman parte del esquema que recibe el modelo.
 #
 # La coherencia entre campos (cuántos sujetos según la organización…) no va en un validador
-# de Pydantic: si la respuesta no lo pasara, CrewAI haría por su cuenta otra llamada al LLM
-# para «convertirla» y, si fallara, devolvería None sin decir por qué. La comprueba
-# `errores_triaje`, que da los errores para reintentar.
+# de Pydantic (ver `agentes.py`): la comprueba `errores_triaje`.
 
 
 class SujetoElegido(BaseModel):
@@ -86,18 +85,9 @@ class Triaje(BaseModel):
     hay_perspectiva: bool
 
 
-class IntentoTriaje(BaseModel):
-    """Una llamada al agente: lo que respondió y lo que costó. Va al registro de la ejecución."""
-
-    respuesta: str  # texto tal cual lo devolvió el modelo
-    errores: list[str]  # vacía si la respuesta es coherente
-    uso: dict[str, Any] | None  # tokens, según CrewAI
-    segundos: float
-
-
 class ResultadoTriaje(BaseModel):
     triaje: Triaje  # la respuesta coherente
-    intentos: list[IntentoTriaje]  # todos, también los rechazados
+    intentos: list[Intento]  # todos, también los rechazados
     version_prompt: str  # `version` de prompts/agente_visual.yaml
 
 
@@ -106,15 +96,6 @@ def hay_sujeto(triaje: Triaje) -> bool:
 
 
 # --- Textos del agente (prompts/agente_visual.yaml) ---
-
-
-class TextosAgente(BaseModel):
-    """Los campos de crewai.Agent que definen al agente."""
-
-    model_config = ConfigDict(extra="forbid")
-    role: str
-    goal: str
-    backstory: str
 
 
 class TextosCajas(BaseModel):
@@ -146,34 +127,13 @@ HUECOS = {
     "triaje.cajas.una": set(),
     "triaje.cajas.varias": {"n"},
     "triaje.plantilla": {"cajas"},
-    "triaje.correccion": {"prompt", "respuesta", "errores"},
+    "triaje.correccion": HUECOS_CORRECCION,
 }
 
 
-def huecos(texto: str) -> set[str]:
-    """Los nombres entre llaves de un texto: «tiene {n} cajas» → {"n"}."""
-    return {campo for _, campo, _, _ in string.Formatter().parse(texto) if campo is not None}
-
-
-def comprobar_prompts(prompts: PromptsAgenteVisual) -> None:
-    """Fallo ruidoso si algún texto no tiene exactamente sus huecos: un hueco mal escrito
-    («{caja}») dejaría el prompt sin rellenar, y uno que falta, sin el dato."""
-    for ruta, esperados in HUECOS.items():
-        texto = prompts
-        for parte in ruta.split("."):
-            texto = getattr(texto, parte)
-        encontrados = huecos(texto)
-        if encontrados != esperados:
-            raise ValueError(
-                f"{PROMPTS_PATH.name}, {ruta}: los huecos son {sorted(encontrados)} y deben ser "
-                f"{sorted(esperados)}"
-            )
-
-
 def cargar_prompts(ruta: Path = PROMPTS_PATH) -> PromptsAgenteVisual:
-    with open(ruta, encoding="utf-8") as fichero:
-        prompts = PromptsAgenteVisual.model_validate(yaml.safe_load(fichero))
-    comprobar_prompts(prompts)
+    prompts = leer_yaml(ruta, PromptsAgenteVisual)
+    comprobar_huecos(prompts, HUECOS, PROMPTS_PATH.name)
     return prompts
 
 
@@ -250,65 +210,37 @@ def prompt_triaje(n_cajas: int) -> str:
     return prompts_vigentes().triaje.plantilla.format(cajas=texto_cajas(n_cajas))
 
 
-def prompt_correccion(prompt: str, respuesta: str, errores: list[str]) -> str:
-    """El prompt original, la respuesta rechazada y sus errores, para un nuevo intento."""
-    lista = "\n".join(f"- {error}" for error in errores)
-    return prompts_vigentes().triaje.correccion.format(
-        prompt=prompt, respuesta=respuesta, errores=lista
-    )
-
-
 # --- Agente ---
 
 
 def crear_agente_visual() -> Agent:
     """El agente visual: ve la foto, nunca las cifras (ver memory-bank/patronesSistema.md)."""
-    textos = prompts_vigentes().agente
-    return Agent(
-        role=textos.role, goal=textos.goal, backstory=textos.backstory, llm=LLM(model=MODELO_LLM)
-    )
+    return crear_agente(prompts_vigentes().agente)
 
 
 def decidir_triaje(deteccion: Deteccion, agente) -> ResultadoTriaje:
     """Pide el triaje al agente hasta que da una respuesta coherente.
 
     `agente` es el agente visual; los tests pasan uno falso con el mismo `kickoff`.
-    Lanza RuntimeError si tras MAX_REINTENTOS la respuesta sigue sin ser coherente.
+    Lanza RuntimeError si tras los reintentos la respuesta sigue sin ser coherente.
     """
     n_cajas = len(deteccion.cajas)
-    prompt = prompt_triaje(n_cajas)
     # El orden importa: Gemini recibe las imágenes en este orden y sin su nombre.
     imagenes = {
         "foto_limpia": ImageFile(source=deteccion.limpia_path),
         "foto_cajas": ImageFile(source=deteccion.cajas_path),
     }
-
-    mensaje = prompt
-    intentos = []
-    for _ in range(1 + MAX_REINTENTOS):
-        inicio = time.perf_counter()
-        salida = agente.kickoff(mensaje, response_format=Triaje, input_files=imagenes)
-        segundos = time.perf_counter() - inicio
-
-        triaje = salida.pydantic
-        if isinstance(triaje, Triaje):
-            errores = errores_triaje(triaje, n_cajas)
-        else:
-            errores = ["La respuesta no sigue el esquema pedido."]
-        intentos.append(
-            IntentoTriaje(
-                respuesta=salida.raw, errores=errores, uso=salida.usage_metrics, segundos=segundos
-            )
-        )
-        if not errores:
-            return ResultadoTriaje(
-                triaje=triaje, intentos=intentos, version_prompt=prompts_vigentes().version
-            )
-        mensaje = prompt_correccion(prompt, salida.raw, errores)
-
-    raise RuntimeError(
-        f"El triaje no dio una respuesta coherente en {len(intentos)} intentos. "
-        f"Últimos errores: {'; '.join(intentos[-1].errores)}"
+    triaje, intentos = pedir_con_reintentos(
+        agente,
+        prompt_triaje(n_cajas),
+        Triaje,
+        lambda respuesta: errores_triaje(respuesta, n_cajas),
+        prompts_vigentes().triaje.correccion,
+        "el triaje",
+        input_files=imagenes,
+    )
+    return ResultadoTriaje(
+        triaje=triaje, intentos=intentos, version_prompt=prompts_vigentes().version
     )
 
 
