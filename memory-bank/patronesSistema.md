@@ -14,16 +14,17 @@ juicio: el triaje decide qué sujeto segmenta SAM y qué métricas llegan a la c
 foto
  │
  ▼
-[1 preparar]        CÓDIGO, en paralelo
+[1 preparar]        CÓDIGO, en paralelo (pasos `detectar` y `medir_globales` del Flow)
                     CNN → contexto → pesos W
                     YOLO → todas las cajas, numeradas y dibujadas sobre la foto
                     saliencia · luz y tono · líneas (Hough, punto de fuga)
  │
  ▼
 [2 triaje]          AGENTE VISUAL (VLM)
-                    ve: foto con cajas numeradas + contexto de la CNN
+                    ve: foto limpia + la misma con cajas numeradas (sin el contexto de la CNN)
                     decide: aplicabilidad semántica + organización y sujetos
                     NO ve ninguna métrica → triaje ciego por construcción (R3)
+                    router: sin sujeto (ninguno, patrón) → no se llama a SAM
  │
  ▼
 [3 medir_sujeto]    CÓDIGO: SAM con las cajas elegidas · tercios · espacio negativo · Laplaciano
@@ -67,8 +68,15 @@ contradecirlas). La garantía de "no solapar" la da la construcción, no el prom
 | Cita y comprobación | Código: escribe cada cita y el verificador la compara carácter a carácter | En la v1 el LLM redondeaba al citar; no se pide a un LLM que se autocorrija |
 | Texto de "no se pudo medir" | Código, con el `motivo` de cada métrica | El LLM no explica por qué algo no se midió |
 
-El contexto de la CNN llega al VLM como dato: puede discrepar justificándolo, y la discrepancia se
-registra (es un resultado experimental), pero W lo fija siempre la CNN.
+**El contexto de la CNN no llega al triaje** (2026-12-04; sustituye a la decisión del
+2026-11-26, por la que el VLM lo recibía y podía discrepar). Motivos: no ayuda a responder
+ninguna de las dos preguntas del triaje (sujetos y perspectiva) y puede anclar la respuesta
+(«paisaje» → «ninguno»); además, la anotación de calibración se hizo sin él, y la fase 3
+compara el triaje con esa anotación en igualdad de condiciones. La CNN decide donde no
+compite con el VLM: **el orden de la crítica** (W, en consolidar), el contexto que encabeza el
+informe y el que recibe el agente técnico para encuadrar la crítica, y su análisis de
+sensibilidad en la fase 3. Es una pieza necesaria (sin ella la crítica no tiene orden), pero
+no el núcleo del TFG.
 
 ## Aplicable frente a medible
 
@@ -112,7 +120,7 @@ que escribe el código. Nunca se mide otro objeto en su lugar, ni se responde «
 significa que la escena no tiene protagonista. En la calibración de la v1 pasaba en 7 de las 66
 fotos con sujeto (ver `contextoProducto.md`).
 
-Esquema de salida del triaje (se concreta en la fase 2):
+Esquema de salida del triaje (`triaje.py`, 2026-12-04):
 
 ```python
 class SujetoElegido(BaseModel):
@@ -121,15 +129,20 @@ class SujetoElegido(BaseModel):
     papel: Literal["principal", "secundario"]
 
 class Sujetos(BaseModel):
+    motivo: str                      # antes de la decisión (ver abajo)
     organizacion: Literal["ninguno", "unico", "grupo", "varios", "patron"]
     sujetos: list[SujetoElegido]     # vacío en "ninguno" y "patron"; máximo 3
-    motivo: str
 
 class Triaje(BaseModel):
     sujetos: Sujetos
-    hay_perspectiva: bool            # decide si aplica fuerza_convergencia (ver metricas.md)
     motivo_perspectiva: str
+    hay_perspectiva: bool            # decide si aplica fuerza_convergencia (ver metricas.md)
 ```
+
+**El motivo va antes de la decisión** (2026-12-04): Gemini rellena los campos en el orden del
+esquema, así que primero describe lo que ve y después decide a partir de esa descripción
+(razonar antes de responder). Con la decisión primero, el motivo sería una justificación
+escrita después. Un test protege el orden.
 
 La coherencia la comprueba el código, no el LLM:
 
@@ -140,9 +153,15 @@ La coherencia la comprueba el código, no el LLM:
 | grupo | 1 (principal) | 0, o 2 o más |
 | varios | 2–3 (al menos un principal) | 0 o 1 |
 
-Además, ninguna caja se repite. En «grupo» no vale una sola caja: sería medir a un miembro como si
-fuera el grupo. Estas reglas van en un validador de Pydantic; que cada número exista depende de las
-cajas de esa foto, así que lo comprueba el Flow.
+Además, ninguna caja se repite y cada número existe en la foto. En «grupo» no vale una sola
+caja: sería medir a un miembro como si fuera el grupo.
+
+**Las reglas van en una función (`errores_triaje`), no en un validador de Pydantic**
+(2026-12-04): si la respuesta no pasa la validación del esquema, CrewAI 1.15 hace por su
+cuenta otra llamada al LLM para «convertirla» y, si falla, devuelve `pydantic=None` sin decir
+por qué. La función devuelve los errores en lenguaje llano; el triaje repite la llamada con
+ellos (hasta 2 reintentos) y después lanza un error (fallo ruidoso). Cada intento, también
+los rechazados, queda guardado con su respuesta, tokens y latencia.
 
 ## Patrones de diseño
 
@@ -155,6 +174,9 @@ cajas de esa foto, así que lo comprueba el Flow.
   entre ejecuciones y, con ellas, las máscaras y las cifras. Con la elección discreta, la misma
   elección da exactamente las mismas cifras (R4).
 - **Salidas estructuradas** en cada llamada al LLM; el Flow ramifica sobre campos, no sobre texto.
+- **Prompts fuera del código** (2026-12-04): un YAML por agente en `prompts/`, con su
+  `version`, que se guarda con cada respuesta para saber con qué prompt se produjo. Cambiar
+  un prompt no toca el código. Ver `contextoTecnico.md`.
 - **Regla de la ficha:** ninguna métrica se publica ni se cita sin ficha (qué mide, cuándo aplica,
   cuándo es válida y cómo se lee). Hay un único registro de fichas en el código, del que salen
   los prompts, los hechos y el verificador. Contrato y catálogo en `metricas.md`.

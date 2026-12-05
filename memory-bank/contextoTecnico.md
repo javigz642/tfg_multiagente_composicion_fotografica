@@ -65,6 +65,9 @@ src/tfg_multiagente_composicion_fotografica/
   main.py          # Flow (AnalisisComposicionFlow), validación de la entrada (formato y
                    # límite de 80 MP) y scripts kickoff / plot
   metricas.py      # contrato: fichas, métricas, informes y escalas de lectura
+  triaje.py        # agente visual: esquema, coherencia, reintentos y cajas → SujetoAMedir
+  prompts/         # textos de los agentes, un YAML por agente con su `version`
+                   # (agente_visual.yaml); los carga el módulo del agente, con su guarda
   parametros/      # escalas_lectura.json, modelo_nulo_fuga.json, pesos_contextuales.json (W)
   tools/           # herramientas de visión (fase 1)
     imagen.py        # carga y reescalado al lado de trabajo (1024 px)
@@ -98,6 +101,17 @@ data/  outputs/    # fotos y salidas regenerables (no versionados)
 - **`gemini-3.5-flash-lite` ignora la temperatura** (y top-p y top-k), según la documentación de
   Google; la semilla solo es de mejor esfuerzo. La reproducibilidad del LLM no se consigue
   fijando parámetros, sino guardando sus respuestas.
+- **Cómo se llama a un agente en CrewAI 1.15.45** (comprobado en el código instalado,
+  2026-12-04): `Agent.kickoff(mensaje, response_format=Modelo, input_files={...})`, sin crew.
+  Devuelve `.pydantic`, `.raw` y `.usage_metrics` (tokens de entrada y salida). Si la respuesta
+  no pasa la validación del modelo, CrewAI hace **otra llamada al LLM** para convertirla y, si
+  falla, devuelve `pydantic=None` sin avisar: por eso las reglas entre campos no van en
+  validadores del esquema (ver `patronesSistema.md`).
+- **Imágenes a Gemini:** llegan después del texto, en el orden del diccionario `input_files` y
+  **sin su nombre**; el prompt se refiere a ellas por su orden (lo comprueba un test). CrewAI
+  no las reescala.
+- **Pasos del Flow en paralelo:** los métodos síncronos se ejecutan en hilos y los que escuchan
+  al mismo paso se lanzan a la vez (así van `detectar` y `medir_globales`).
 
 ## Problemas conocidos
 
@@ -111,6 +125,9 @@ data/  outputs/    # fotos y salidas regenerables (no versionados)
   lo usa: solo añade la lectura de HEIC a PIL, y las herramientas leen con OpenCV
   (`cargar_imagen`). No se desactiva (decisión del usuario, 2026-12-04). Si algún día molestara,
   la variable de entorno `YOLO_AUTOINSTALL=false` lo evita.
+- **Ruido de CrewAI en la consola** al llamar a un agente: paneles «LiteAgent Started /
+  Completed» (aunque `verbose=False`) y avisos `DeprecationWarning` de su propio código
+  (`function_calling_llm`, `allow_code_execution`, `reasoning`), no del nuestro. No afectan.
 
 ## Herramientas de desarrollo
 
@@ -129,6 +146,9 @@ Grupo `dev` del `pyproject.toml` (se instala con `uv sync`, no forma parte del s
   `pythonpath` para poder importar módulos de ayuda de los tests.
 - **openpyxl** (3.1.5): crea y lee las hojas de anotación de calibración. Viene con CrewAI y no
   se declara en el `pyproject.toml` (decisión del usuario, 2026-12-04).
+- **PyYAML** (6.0): lee `prompts/*.yaml`. Como openpyxl, viene con CrewAI y no se declara.
+- **Tests con Gemini** (`-m api`): guardan cada resultado en `outputs/triaje_api/<foto>.json`,
+  para no tener que repetir una llamada si se pierde la salida de la consola.
 - **ruff:** `uv run ruff check` (y `--fix` para lo seguro). Líneas de 100 caracteres; reglas
   E, W, F, I, B y UP. No se usa `ruff format`.
 - Se ejecutan los dos después de cada cambio de código.

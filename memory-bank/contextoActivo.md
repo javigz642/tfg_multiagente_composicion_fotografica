@@ -2,20 +2,67 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-04 (recalibración: la fase 1 está terminada)
+**Última actualización:** 2026-12-05 (fase 2, cierre de la tarea 1: triaje)
 
 ## Foco actual
 
-**Fase 1 terminada.** La tarea 9, la recalibración, está hecha en la rama
-`feat/recalibracion`, pendiente de commit y PR (la tarea 8 se fusionó con el PR #10). Lo
-siguiente es la **fase 2, Flow y agentes**, en una rama nueva. Al empezarla hay que recordar
-al usuario las decisiones aplazadas de esa fase (`progreso.md`): los prompts del triaje (con
-la guía de anotación de `conjuntoDatos.md`) y el registro de cada ejecución.
+**Fase 2, tarea 1 (triaje) cerrada**: rama `feat/triaje`, con commit y PR a cargo del
+usuario. La fase 1 está cerrada y fusionada (PR #11; el script de la recalibración, PR #12).
+Plan de la fase 2 en `progreso.md` («Qué falta»). Lo siguiente es la tarea 2, **consolidar**
+(solo código, sin coste), en la rama `feat/consolidar`.
+
+El usuario revisó el prompt (`prompts/agente_visual.yaml`) y lo aprueba como primera versión
+(2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
+
+Decisión aplazada que sigue abierta en la fase 2: el **registro de cada ejecución** (tarea 5).
+El triaje ya guarda lo que necesita: cada intento con su respuesta, tokens y latencia, y la
+versión del prompt (`ResultadoTriaje`).
 
 **Anotación del test (fase 3):** se decide en ese momento (decisión del usuario, 2026-12-04).
 El usuario pedirá hojas de cálculo para la anotación de referencia, como las de calibración.
 Recomendación pendiente para entonces: sin preanotación del LLM, porque esa anotación es la
 referencia con la que se mide la elección de sujetos del VLM.
+
+## Cambios recientes (2026-12-04, triaje)
+
+- **Decisiones** (aprobadas por el usuario; detalle en `patronesSistema.md` y `progreso.md`):
+  - Fase 2 en 6 tareas con su rama: triaje, consolidar, crítica, observaciones, informe y
+    registro, y `crewai run` y `crewai eval`.
+  - **El contexto de la CNN no llega al triaje.** El usuario quería que la CNN tuviera un papel
+    que justificara su existencia sin ser el núcleo; se le explicó que decide el orden de la
+    crítica (W), el contexto del informe y el encuadre del agente técnico, y lo aceptó.
+  - Coherencia en `errores_triaje` (no en un validador), 2 reintentos y fallo ruidoso; el
+    motivo antes de la decisión en el esquema.
+  - Prompts en YAML (`prompts/agente_visual.yaml`) con versión; el usuario pidió separarlos
+    del código para poder iterarlos y versionarlos.
+- `tools/deteccion.py`: guarda también `<foto>_limpia.png` (`Deteccion.limpia_path`).
+- `triaje.py` (nuevo): esquema, carga y guarda de los prompts (huecos exactos de cada texto),
+  `errores_triaje`, `decidir_triaje` con un agente que se puede sustituir en los tests,
+  `sujetos_a_medir`.
+- `main.py`: el Flow va hasta las medidas de los sujetos: `detectar` y `medir_globales` en
+  paralelo, `triaje` como router y `medir_sujetos` si hay sujeto. El estado guarda todo lo
+  que necesitarán consolidar y el registro.
+- Tests: `test_triaje.py` (60), dos de recorrido del Flow con piezas falsas en `test_main.py`
+  y `test_triaje_api.py` (3, `-m api`). En total, 472 rápidos en verde; detección con las 100
+  fotos de calibración en verde; ruff sin avisos.
+- **Primera prueba con Gemini** (3 fotos de calibración, a petición del usuario). Todas
+  coherentes. f123 (el faro sin caja, el caso trampa): igual que la anotación (único, sin
+  caja, sin perspectiva). f017: perspectiva igual, pero responde «ninguno» (interior de una
+  tienda) donde la anotación dice «varios» (dos personas): un caso límite de la guía («una
+  persona pequeña que no es el tema no cuenta»). **No se toca el prompt por una foto**: la
+  concordancia se mide en la fase 3. Unos 3.100 tokens por llamada.
+- **Segunda prueba** (con permiso del usuario): f175 repetida (su salida se perdió la primera
+  vez) y dos fotos más, f188 y f068, añadidas al test. Resultados en `outputs/triaje_api/`:
+  - f175 (19 cajas): igual que la anotación, la misma caja (8), único y con perspectiva.
+  - f188 (rebaño, 20 cajas): «patron» frente a «grupo» sin caja. Su motivo dice que las
+    ovejas «se leen como una sola unidad compacta» (la definición de grupo) y aun así decide
+    patrón: la frontera grupo/patrón del prompt es ambigua para un rebaño.
+  - f068 (bodegón de peras): «patron» frente a «varios».
+  - En las 6 fotos: perspectiva igual en las 6; organización igual en 3. Las 3 diferencias
+    van hacia «sin sujeto» (ninguno o patrón). Es una muestra de 6 fotos, no una evaluación.
+- **Tokens** (medidos con `count_tokens`, que no genera respuesta): cada imagen ≈ 1.100,
+  el prompt 716, lo que añade CrewAI ≈ 80; respuesta 120–200. Latencia ≈ 2 s por llamada.
+  Las imágenes son el 72 % de la entrada y las dos están justificadas: no se optimiza.
 
 ## Cambios recientes (2026-12-04, recalibración)
 
@@ -253,9 +300,16 @@ queda cerrado hasta la fase 3.
    8. ~~Conjuntos de calibración y test y anotación de calibración.~~ Hecha y fusionada
       (2026-12-04, PR #10).
    9. ~~Recalibración con el conjunto de calibración, escalas de lectura incluidas.~~ Hecha
-      (2026-12-04), pendiente de PR.
-2. **Fase 2 — Flow y agentes**: triaje con cajas numeradas, agentes técnico y visual,
-   consolidar, verificador de citas y registro de cada ejecución.
+      y fusionada (2026-12-04, PR #11 y #12).
+2. **Fase 2 — Flow y agentes**, en este orden (una rama por tarea):
+   1. ~~Triaje (`feat/triaje`): preparar en paralelo, triaje con dos imágenes, router y SAM.~~
+      Hecho (2026-12-04); prompt aprobado por el usuario (2026-12-05).
+   2. Consolidar: aplicable × medible, hechos ordenados por W, «no se pudo medir» y
+      discrepancias. Solo código.
+   3. Crítica medida (agente técnico) y verificador de citas, con reintento.
+   4. Observaciones visuales no medidas (5b, agente visual).
+   5. Ensamblar el informe y registro de cada ejecución.
+   6. `crewai run` y `crewai eval` (cuestan dinero: con permiso del usuario).
 
 ## Decisiones activas y consideraciones
 
