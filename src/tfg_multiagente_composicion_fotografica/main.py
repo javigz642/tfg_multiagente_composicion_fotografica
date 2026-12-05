@@ -1,13 +1,15 @@
 #!/usr/bin/env python
 """Punto de entrada del Flow de análisis compositivo (ver memory-bank/patronesSistema.md).
 
-    validar_entrada ─┬─ detectar ── triaje ──┬─ con_sujeto → medir_sujetos ─┐
+    validar_entrada ─┬─ detectar ─┬─ observaciones
+                     │            └─ triaje ─┬─ con_sujeto → medir_sujetos ─┐
                      │                       └─ sin_sujeto ─────────────────┤
                      └─ medir_globales ─────────────────────────────────────┴─ consolidar ─ critica
 
-`detectar` y `medir_globales` escuchan al mismo paso, así que el Flow los ejecuta a la vez.
-`consolidar` espera a las dos ramas: a las medidas globales y a SAM (o al triaje, si no hay
-sujeto). Los pasos que faltan (observaciones y ensamblar) se añaden en la fase 2.
+`detectar` y `medir_globales` escuchan al mismo paso, así que el Flow los ejecuta a la vez; lo
+mismo `observaciones` y `triaje`, que solo necesitan las imágenes de la detección. `consolidar`
+espera a las dos ramas: a las medidas globales y a SAM (o al triaje, si no hay sujeto). El paso
+que falta (ensamblar el informe) se añade en la fase 2.
 
 Formas de lanzarlo:
     uv run kickoff /ruta/a/la/foto.jpg
@@ -21,6 +23,7 @@ from crewai.flow import Flow, and_, listen, or_, router, start
 from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
+from tfg_multiagente_composicion_fotografica.agente_visual import crear_agente_visual
 from tfg_multiagente_composicion_fotografica.consolidar import Consolidacion, consolidar_medidas
 from tfg_multiagente_composicion_fotografica.critica import (
     ResultadoCritica,
@@ -28,6 +31,10 @@ from tfg_multiagente_composicion_fotografica.critica import (
     redactar_critica,
 )
 from tfg_multiagente_composicion_fotografica.metricas import InformeHerramienta
+from tfg_multiagente_composicion_fotografica.observaciones import (
+    ResultadoObservaciones,
+    observar,
+)
 from tfg_multiagente_composicion_fotografica.tools.contexto import Contexto, clasificar_contexto
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Deteccion, detectar_cajas
 from tfg_multiagente_composicion_fotografica.tools.lineas import analizar_lineas
@@ -38,7 +45,6 @@ from tfg_multiagente_composicion_fotografica.triaje import (
     CON_SUJETO,
     SIN_SUJETO,
     ResultadoTriaje,
-    crear_agente_visual,
     decidir_triaje,
     hay_sujeto,
     sujetos_a_medir,
@@ -107,6 +113,7 @@ class EstadoAnalisis(BaseModel):
     informe_sujetos: InformeHerramienta | None = None  # None si la escena no tiene sujeto
     consolidacion: Consolidacion | None = None
     critica: ResultadoCritica | None = None
+    observaciones: ResultadoObservaciones | None = None
 
 
 class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
@@ -139,6 +146,12 @@ class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
         """El agente visual decide la organización, los sujetos y la perspectiva."""
         self.state.triaje = decidir_triaje(self.state.deteccion, crear_agente_visual())
         return CON_SUJETO if hay_sujeto(self.state.triaje.triaje) else SIN_SUJETO
+
+    @listen(detectar)
+    def observaciones(self) -> None:
+        """El agente visual comenta, sin cifras, lo que no miden las herramientas. Solo
+        necesita la foto limpia, así que se ejecuta a la vez que el triaje."""
+        self.state.observaciones = observar(self.state.deteccion, crear_agente_visual())
 
     @listen(CON_SUJETO)
     def medir_sujetos(self) -> None:
