@@ -232,9 +232,9 @@ Es un dato descriptivo: el umbral se fijó por definición y no se cambia.
 |---|---|
 | Triaje (2) | Las reglas que decide el VLM, generadas del registro: hay sujeto (organización) y hay perspectiva |
 | Consolidar (4) | Cruza `aplica_si` con `valida` (ver `patronesSistema.md`); `dimension` da el orden por W y `regla` agrupa lo no medido |
-| Agente técnico (5a) | Solo hechos: qué mide, etiqueta, detalle y cita. Las métricas por sujeto llevan la `descripcion` del triaje ("el perro"), así que puede nombrar al sujeto sin ver la imagen |
+| Agente técnico (5a) | Solo hechos: regla, qué mide, etiqueta, detalle y cita, agrupados por dimensión en el orden de W (sin los pesos). Las métricas por sujeto llevan la `descripcion` del triaje ("el perro"), así que puede nombrar al sujeto sin ver la imagen |
 | Agente visual (5b) | Solo los nombres de las reglas ya medidas, para no repetirlas |
-| Verificador (6) | Cada cita del texto debe ser, carácter a carácter, una de las citas de los hechos |
+| Verificador (5a) | Cada cita del texto debe ser, carácter a carácter, una de las citas de los hechos, en el párrafo de su dimensión; todos los hechos citados; ninguna cifra fuera de las citas (ver `patronesSistema.md`) |
 | Informe | El texto de "no se pudo medir" (sale de `motivo`), la evidencia y la imagen de verificación |
 
 El agente técnico no redondea, no compara con umbrales, no deduce direcciones ni explica por qué
@@ -280,6 +280,11 @@ informe.
   `esquema_cromatico`, que aclara que cuenta las zonas con color, sin blancos, grises ni negros
   (en la v1, «monocromático» se confundía con blanco y negro), y su `detalle`. Las otras cuatro
   quedan como estaban.
+- **`que_mide` de `esquema_cromatico` ampliado** (2026-12-05): explica cada esquema
+  (monocromático si son un mismo color o casi, análogo si son vecinos, complementario si al
+  menos dos son casi opuestos, otro si no hay ninguna de esas relaciones). Motivo: el agente
+  técnico escribía «otro esquema cromático» sin poder explicarlo. El `que_mide` llega al
+  agente, así que su cambio sube la versión de `prompts/agente_tecnico.yaml`.
 - **Ficha de `d_equilibrio` revisada al portar** (2026-12-02): sin cambios. «Válida siempre»
   se mantiene: una imagen uniforme no es una foto, así que la herramienta lanza un error en vez
   de publicar una métrica no medida.

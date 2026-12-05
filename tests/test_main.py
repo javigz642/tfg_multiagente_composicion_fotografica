@@ -7,6 +7,7 @@ from PIL import Image
 from pydantic import BaseModel
 
 from tfg_multiagente_composicion_fotografica import main
+from tfg_multiagente_composicion_fotografica.critica import Critica, Parrafo
 from tfg_multiagente_composicion_fotografica.main import validar_ruta_imagen
 from tfg_multiagente_composicion_fotografica.metricas import (
     DIMENSIONES,
@@ -103,9 +104,24 @@ def informe_luz_tono() -> InformeHerramienta:
     )
 
 
+def agente_falso(respuesta: BaseModel) -> SimpleNamespace:
+    """Un agente que siempre da la misma respuesta estructurada."""
+    return SimpleNamespace(
+        kickoff=lambda *a, **k: SimpleNamespace(
+            pydantic=respuesta, raw=respuesta.model_dump_json(), usage_metrics=None
+        )
+    )
+
+
+# La crítica que pasa el verificador con el único hecho de las herramientas falsas
+CRITICA = Critica(
+    parrafos=[Parrafo(dimension="luz_tono", texto="Clave media [luminosidad_media = 50,0].")]
+)
+
+
 @pytest.fixture
 def flow_falso(tmp_path, monkeypatch):
-    """Sustituye las herramientas y el agente del Flow; devuelve una función que lo lanza con
+    """Sustituye las herramientas y los agentes del Flow; devuelve una función que lo lanza con
     la respuesta de triaje indicada y apunta qué sujetos recibe SAM."""
     monkeypatch.setenv("CREWAI_TRACING_ENABLED", "false")
     foto = guardar_imagen(tmp_path / "foto.jpg")
@@ -130,14 +146,10 @@ def flow_falso(tmp_path, monkeypatch):
     for herramienta in ("analizar_lineas", "analizar_saliencia"):
         monkeypatch.setattr(main, herramienta, lambda ruta: informe_vacio())
     monkeypatch.setattr(main, "analizar_sujetos", medir)
+    monkeypatch.setattr(main, "crear_agente_tecnico", lambda: agente_falso(CRITICA))
 
     def lanzar(triaje: Triaje):
-        agente = SimpleNamespace(
-            kickoff=lambda *a, **k: SimpleNamespace(
-                pydantic=triaje, raw=triaje.model_dump_json(), usage_metrics=None
-            )
-        )
-        monkeypatch.setattr(main, "crear_agente_visual", lambda: agente)
+        monkeypatch.setattr(main, "crear_agente_visual", lambda: agente_falso(triaje))
         flow = main.AnalisisComposicionFlow()
         flow.kickoff(inputs={"ruta_imagen": str(foto)})
         return flow.state, medidos
@@ -162,6 +174,7 @@ def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
     assert estado.informe_sujetos is not None
     # consolidar espera a SAM: si se ejecutara antes, fallaría por falta del informe de sujetos
     assert [hecho.id for hecho in estado.consolidacion.hechos] == ["luminosidad_media"]
+    assert estado.critica.critica == CRITICA
 
 
 def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
@@ -176,3 +189,4 @@ def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
     assert len(estado.informes_globales) == 3
     assert [hecho.id for hecho in estado.consolidacion.hechos] == ["luminosidad_media"]
     assert estado.consolidacion.contexto == "animal"
+    assert estado.critica.critica == CRITICA

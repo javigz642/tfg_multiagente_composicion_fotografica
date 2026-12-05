@@ -2,18 +2,69 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-05 (fase 2, tarea 2: consolidar)
+**Última actualización:** 2026-12-05 (fase 2, cierre de la tarea 3: crítica medida)
 
 ## Foco actual
 
-**Fase 2, tarea 2 (consolidar)** hecha en la rama `feat/consolidar`, pendiente de commit y
-PR. La tarea 1 (triaje) está fusionada (PR #13). Plan de la fase 2 en `progreso.md` («Qué
-falta»). Lo siguiente es la tarea 3, **crítica medida** (agente técnico y verificador de
-citas): es la primera que vuelve a llamar a Gemini, así que sus pruebas con la API se lanzan
-con permiso del usuario.
+**Fase 2, tarea 3 (crítica medida)** escrita en la rama `feat/critica`. Las tareas 1
+(triaje, PR #13) y 2 (consolidar, PR #14) están fusionadas. Plan de la fase 2 en
+`progreso.md` («Qué falta»).
+
+Tarea 3 cerrada (2026-12-05), pendiente de commit y PR. El usuario revisó el prompt
+(`prompts/agente_tecnico.yaml`) y autorizó las pruebas con Gemini; tras ellas aprobó dos
+cambios y se cerró con el resultado de la tercera versión, sin más vueltas (ver «Cambios
+recientes»). Lo siguiente es la tarea 4, **observaciones visuales no medidas** (5b, agente
+visual), en una rama nueva.
 
 El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera versión
 (2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
+
+## Cambios recientes (2026-12-05, crítica medida)
+
+- Enfoque aprobado por el usuario, que pidió que lo escribiera entero. Detalle en
+  `patronesSistema.md` («Crítica medida (5a) y verificador de citas»).
+- `agentes.py` (nuevo): piezas comunes de los agentes (modelo, `MAX_REINTENTOS`, `Intento`,
+  `TextosAgente`, `leer_yaml`, `comprobar_huecos`, `crear_agente`, `rellenar_correccion` y
+  `pedir_con_reintentos`). `triaje.py` las usa: `IntentoTriaje` pasa a `Intento` y el mensaje
+  del fallo pasa a decir «respuesta válida». Los 59 tests del triaje siguen en verde.
+- `critica.py` (nuevo): esquema (`Parrafo`, `Critica`, `ResultadoCritica`), carga del YAML con
+  la guarda de huecos y de una frase por contexto, prompt (`texto_hechos`, `prompt_critica`),
+  verificador (`errores_critica`, `cifras_sin_cita`) y `redactar_critica`.
+  `prompts/agente_tecnico.yaml` (nuevo, versión 2026-12-05).
+- `metricas.py`: `NOMBRES_DIMENSIONES`, para el prompt y, en la tarea 5, el informe.
+- `main.py`: paso `critica`, que escucha a `consolidar`; `state.critica`.
+- Tests: `test_agentes.py` (10), `test_critica.py` (39), recorrido del Flow hasta la crítica
+  en `test_main.py` y `test_critica_api.py` (2, `-m api`). 7 implementaciones equivocadas
+  del verificador las detecta algún test. En total, 554 rápidos en verde; ruff sin avisos.
+- **Prueba con Gemini** (con permiso del usuario; resultados en `outputs/critica_api/`):
+  f175 (11 hechos, las 4 dimensiones) y f123 (6 hechos; el faro, sin hechos del sujeto).
+  Las dos pasan el verificador **al primer intento**. Tokens: 1.285 + 578 = 1.863 (f175) y
+  914 + 349 = 1.263 (f123); unos 2 s por llamada. Respetan la lectura en todos los hechos.
+  Observaciones al leerlas (2 fotos, no es una evaluación):
+  - «otro» de `esquema_cromatico` sale como «responde a otro esquema cromático»: el agente
+    no sabe qué significa cada esquema, porque la ficha no lo dice.
+  - El vocabulario del prompt se cuela a veces («la lectura es de parecido», «con un detalle
+    hacia la izquierda»).
+  - Añade efectos no medidos al interpretar («guía la mirada hacia el punto de fuga»,
+    «enriquecen la paleta»): es lo que pide el prompt («explica qué efecto tiene»), pero
+    el verificador no los puede comprobar.
+- **Dos cambios aprobados por el usuario** después de leerlas, con el acuerdo de cerrar la
+  tarea con el resultado que saliera (las fotos de calibración son el conjunto de ajuste,
+  pero no se itera por casos sueltos):
+  1. `que_mide` de `esquema_cromatico` explica cada esquema (monocromático, análogo,
+     complementario y otro, con los cortes de `clasificar_esquema`). Prompt versión
+     2026-12-05.2. f123 repetida: **no bastó** («responde a la lectura de otro», y llama
+     «contraste cromático» al par cian-naranja).
+  2. Regla nueva en el prompt: no usar «lectura» ni «detalle» y explicar las categorías según
+     «qué mide». Versión **2026-12-05.3** (la vigente). f175 y f123 repetidas: pasan al
+     primer intento (1.375 + 609 y 1.004 + 352 tokens); «otro» se explica bien («no sigue
+     esquemas monocromáticos, análogos ni complementarios») y no se cuela el vocabulario.
+- **Queda para los criterios de la fase 3 y `crewai eval`** (el verificador no lo puede
+  comprobar): copia a veces «qué mide» casi literal («el porcentaje del encuadre que no
+  ocupan los sujetos es mucho»); intensifica y malinterpreta alguna lectura («perfectamente
+  centrado respecto a la diagonal de la imagen» para `d_centro` «centrado»); añade efectos
+  no medidos. Las respuestas de las versiones 1 y 2 se conservan fuera del repositorio (el
+  test sobrescribe `outputs/critica_api/`).
 
 ## Cambios recientes (2026-12-05, consolidar)
 
@@ -326,8 +377,9 @@ queda cerrado hasta la fase 3.
    1. ~~Triaje (`feat/triaje`): preparar en paralelo, triaje con dos imágenes, router y SAM.~~
       Hecho y fusionado (2026-12-05, PR #13).
    2. ~~Consolidar: aplicable × medible, hechos ordenados por W, «no se pudo medir» y
-      discrepancias. Solo código.~~ Hecho (2026-12-05), pendiente de commit y PR.
-   3. Crítica medida (agente técnico) y verificador de citas, con reintento.
+      discrepancias. Solo código.~~ Hecho y fusionado (2026-12-05, PR #14).
+   3. ~~Crítica medida (agente técnico) y verificador de citas, con reintento.~~ Hecha
+      (2026-12-05), pendiente de commit y PR.
    4. Observaciones visuales no medidas (5b, agente visual).
    5. Ensamblar el informe y registro de cada ejecución.
    6. `crewai run` y `crewai eval` (cuestan dinero: con permiso del usuario).

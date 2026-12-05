@@ -13,11 +13,15 @@ import yaml
 from crewai_files import format_multimodal_content
 from pydantic import ValidationError
 
+from tfg_multiagente_composicion_fotografica.agentes import (
+    MAX_REINTENTOS,
+    SIN_ESQUEMA,
+    rellenar_correccion,
+)
 from tfg_multiagente_composicion_fotografica.metricas import FICHAS, MAX_SUJETOS
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja, Deteccion
 from tfg_multiagente_composicion_fotografica.triaje import (
     CONDICIONES_DEL_TRIAJE,
-    MAX_REINTENTOS,
     ORGANIZACIONES,
     PROMPTS_PATH,
     SujetoElegido,
@@ -27,8 +31,6 @@ from tfg_multiagente_composicion_fotografica.triaje import (
     decidir_triaje,
     errores_triaje,
     hay_sujeto,
-    huecos,
-    prompt_correccion,
     prompt_triaje,
     prompts_vigentes,
     sujetos_a_medir,
@@ -203,12 +205,6 @@ def test_el_fichero_de_prompts_del_sistema_carga():
     assert prompts.agente.role and prompts.agente.goal and prompts.agente.backstory
 
 
-def test_huecos_de_un_texto():
-    assert huecos("tiene {n} cajas, del 1 al {n}") == {"n"}
-    assert huecos("sin huecos") == set()
-    assert huecos("{prompt}\n{respuesta} y {errores}") == {"prompt", "respuesta", "errores"}
-
-
 @pytest.mark.parametrize(
     ("cambiar", "mensaje"),
     [
@@ -263,7 +259,8 @@ def test_el_prompt_lleva_las_definiciones_de_la_guia():
 
 
 def test_el_prompt_de_correccion_lleva_la_respuesta_y_los_errores():
-    mensaje = prompt_correccion("PROMPT", '{"a": 1}', ["error uno", "error dos"])
+    plantilla = prompts_vigentes().triaje.correccion
+    mensaje = rellenar_correccion(plantilla, "PROMPT", '{"a": 1}', ["error uno", "error dos"])
     assert mensaje.startswith("PROMPT")
     assert '{"a": 1}' in mensaje
     assert "- error uno\n- error dos" in mensaje
@@ -329,7 +326,7 @@ def test_una_respuesta_sin_esquema_tambien_se_reintenta(deteccion):
     agente = AgenteFalso(None, respuesta("patron"))
     resultado = decidir_triaje(deteccion, agente)
 
-    assert resultado.intentos[0].errores == ["La respuesta no sigue el esquema pedido."]
+    assert resultado.intentos[0].errores == [SIN_ESQUEMA]
     assert resultado.triaje.sujetos.organizacion == "patron"
 
 

@@ -3,11 +3,11 @@
 
     validar_entrada ─┬─ detectar ── triaje ──┬─ con_sujeto → medir_sujetos ─┐
                      │                       └─ sin_sujeto ─────────────────┤
-                     └─ medir_globales ─────────────────────────────────────┴─ consolidar
+                     └─ medir_globales ─────────────────────────────────────┴─ consolidar ─ critica
 
 `detectar` y `medir_globales` escuchan al mismo paso, así que el Flow los ejecuta a la vez.
 `consolidar` espera a las dos ramas: a las medidas globales y a SAM (o al triaje, si no hay
-sujeto). Los pasos que faltan (crítica, observaciones y ensamblar) se añaden en la fase 2.
+sujeto). Los pasos que faltan (observaciones y ensamblar) se añaden en la fase 2.
 
 Formas de lanzarlo:
     uv run kickoff /ruta/a/la/foto.jpg
@@ -22,6 +22,11 @@ from PIL import Image, UnidentifiedImageError
 from pydantic import BaseModel
 
 from tfg_multiagente_composicion_fotografica.consolidar import Consolidacion, consolidar_medidas
+from tfg_multiagente_composicion_fotografica.critica import (
+    ResultadoCritica,
+    crear_agente_tecnico,
+    redactar_critica,
+)
 from tfg_multiagente_composicion_fotografica.metricas import InformeHerramienta
 from tfg_multiagente_composicion_fotografica.tools.contexto import Contexto, clasificar_contexto
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Deteccion, detectar_cajas
@@ -101,6 +106,7 @@ class EstadoAnalisis(BaseModel):
     triaje: ResultadoTriaje | None = None
     informe_sujetos: InformeHerramienta | None = None  # None si la escena no tiene sujeto
     consolidacion: Consolidacion | None = None
+    critica: ResultadoCritica | None = None
 
 
 class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
@@ -149,6 +155,11 @@ class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
             self.state.informes_globales,
             self.state.informe_sujetos,
         )
+
+    @listen(consolidar)
+    def critica(self) -> None:
+        """El agente técnico redacta la crítica medida con los hechos, sin ver la foto."""
+        self.state.critica = redactar_critica(self.state.consolidacion, crear_agente_tecnico())
 
 
 def kickoff():

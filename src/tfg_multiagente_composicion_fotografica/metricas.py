@@ -36,6 +36,14 @@ Dimension = Literal[
 ]  # = columnas de los pesos W
 DIMENSIONES: tuple[str, ...] = get_args(Dimension)
 
+# Cómo se nombra cada dimensión en el prompt del agente técnico y en el informe
+NOMBRES_DIMENSIONES: dict[str, str] = {
+    "composicion_espacial": "Composición espacial",
+    "lineas_direccion": "Líneas y dirección",
+    "espacio_aislamiento": "Espacio y aislamiento",
+    "luz_tono": "Luz y tono",
+}
+
 AplicaSi = Literal["siempre", "hay_sujeto", "hay_perspectiva", "color_suficiente"]
 
 MAX_SUJETOS = 3
@@ -262,7 +270,9 @@ FICHAS: dict[str, Ficha] = _registrar(
         tipo="categorica",
         que_mide=(
             "Relación entre los colores dominantes de las zonas con color de la foto (sin "
-            "contar blancos, grises ni negros) en la rueda de color."
+            "contar blancos, grises ni negros) en la rueda de color: monocromático si son un "
+            "mismo color o casi, análogo si son colores vecinos, complementario si al menos "
+            "dos son casi opuestos, y otro si están repartidos sin ninguna de esas relaciones."
         ),
         unidad="",
         decimales=0,
