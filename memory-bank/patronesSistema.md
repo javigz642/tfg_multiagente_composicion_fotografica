@@ -93,6 +93,23 @@ Son dos preguntas distintas y nunca se mezclan:
 | No | — | No aparece. Si la métrica salió válida y con la etiqueta más alta de su escala, se registra como discrepancia |
 | Fuera del catálogo | — | Observaciones visuales no medidas (5b) |
 
+**Consolidar** (`consolidar.py`, 2026-12-05) aplica esta tabla y devuelve `Consolidacion`:
+- **Aplicabilidad:** `aplica_si` de la ficha → «siempre», el triaje (`hay_sujeto`,
+  `hay_perspectiva`) o `color_suficiente` de la evidencia de luz y tono.
+- **Orden:** dimensiones de más a menos peso W; si empatan, en el orden de `Dimension` (la
+  fila «otro» es uniforme). Dentro de una dimensión, orden del registro de fichas y después
+  sujeto. Lo no medido va en el mismo orden.
+- **Hecho:** id, dimensión, peso, regla, qué mide, descripción del sujeto (del triaje),
+  etiqueta, detalle y cita: lo que recibirá el agente técnico.
+- **No medido, agrupado** por (regla, sujeto, motivo): `d_tercios` y `d_centro` de un sujeto
+  sin caja dan una sola línea con los dos ids.
+- **Discrepancia:** solo en las reglas que decide el triaje. En la práctica, solo
+  `fuerza_convergencia` «fuerte» sin perspectiva, porque sin sujeto no se llama a SAM. En las
+  100 fotos de calibración, con la anotación como triaje, no sale ninguna.
+- **Guardas (fallo ruidoso):** informe de sujetos sin sujeto en el triaje o al revés; métrica
+  de un sujeto que el triaje no eligió; `esquema_cromatico` sin color suficiente; un id en dos
+  informes.
+
 ## Varios sujetos (nivel imprescindible)
 
 El VLM clasifica la **organización** de la escena y el código mide según ella:

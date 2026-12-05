@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
-| 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **En curso**: tarea 1 (triaje) hecha |
+| 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **En curso**: tareas 1 (triaje) y 2 (consolidar) hechas |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
 
@@ -14,9 +14,13 @@
 
 - `uv sync` crea el entorno; todas las dependencias importan (OpenCV contrib con saliencia, MPS
   disponible).
-- `uv run kickoff <foto>` ejecuta el Flow hasta las medidas de los sujetos (validar la entrada;
-  detección y medidas globales en paralelo; triaje; SAM si hay sujeto) y deja traza en CrewAI
+- `uv run kickoff <foto>` ejecuta el Flow hasta consolidar (validar la entrada; detección y
+  medidas globales en paralelo; triaje; SAM si hay sujeto; consolidar) y deja traza en CrewAI
   AMP. Todavía no produce informe.
+- **Consolidar** (fase 2, tarea 2): `consolidar.py` reparte cada métrica en hecho citable
+  (ordenado por W), «no se pudo medir» (agrupado por regla, sujeto y motivo), discrepancia o
+  nada, con guardas de coherencia. Probado con las herramientas reales y la anotación como
+  triaje en 5 fotos de calibración; sin discrepancias en las 100.
 - **Triaje** (fase 2, tarea 1): `triaje.py` con el esquema, la coherencia (`errores_triaje`),
   hasta 2 reintentos con los errores y la conversión de cajas a `SujetoAMedir`; prompts en
   `prompts/agente_visual.yaml` con su versión y su guarda de huecos. Probado con Gemini en 3
@@ -59,10 +63,10 @@
   máscaras, la textura mínima y las escalas de lectura con el método aprobado antes de mirar
   los datos (`metricas.md`). Escribe `parametros/escalas_lectura.json` (ya no provisional) y
   `data/recalibracion.json` (medidas y decisiones).
-- `uv run pytest`: 472 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
+- `uv run pytest`: 506 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
   del conjunto de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37
-  de contexto, 10 de detección, 72 de sujetos, 60 de la anotación, 27 de la recalibración y
-  60 del triaje). `uv run pytest -m api`: 3 del triaje con Gemini (cuestan dinero).
+  de contexto, 10 de detección, 72 de sujetos, 60 de la anotación, 27 de la recalibración,
+  60 del triaje y 34 de consolidar). `uv run pytest -m api`: 3 del triaje con Gemini (cuestan dinero).
   `uv run pytest -m integracion`: 640 en verde y 60 saltados (el de grupo en las fotos con
   menos de 2 cajas), en luz y tono, líneas, saliencia, contexto, detección y sujetos sobre las
   fotos de calibración, con las escalas y los umbrales recalibrados. `uv run ruff check`: sin
@@ -70,7 +74,7 @@
 
 ## Qué falta
 
-Fase 2, en tareas con su rama: ~~1 triaje~~ (hecha) · 2 consolidar · 3 crítica (agente técnico
+Fase 2, en tareas con su rama: ~~1 triaje~~ (hecha) · ~~2 consolidar~~ (hecha) · 3 crítica (agente técnico
 y verificador de citas) · 4 observaciones (5b) · 5 informe y registro de cada ejecución ·
 6 `crewai run` y `crewai eval` (con permiso del usuario). Después, las fases 3 y 4.
 
@@ -155,4 +159,5 @@ OpenCV).
 | 2026-12-04 | Triaje: la coherencia va en una función (`errores_triaje`), no en un validador de Pydantic (CrewAI haría otra llamada oculta para «convertir» la respuesta); hasta 2 reintentos con los errores y después fallo ruidoso; el motivo va antes de la decisión en el esquema (razonar antes de responder) |
 | 2026-12-04 | Prompts fuera del código, en YAML (`prompts/agente_visual.yaml`; uno por agente) con `version`, que se guarda con cada resultado. PyYAML viene con CrewAI y no se declara. El texto se movió sin cambiar ni un carácter (comprobado) |
 | 2026-12-05 | El usuario revisa el prompt del triaje y lo aprueba como primera versión; se cierra la tarea 1 de la fase 2. Siguiente: consolidar (`feat/consolidar`) |
+| 2026-12-05 | Consolidar (aprobado por el usuario, sin esqueleto con TODO): módulo propio; aplicabilidad por `aplica_si` (color desde la evidencia de luz y tono); orden por W con desempate por `Dimension`; lo no medido agrupado por regla, sujeto y motivo; discrepancias solo en las reglas del triaje; guardas de coherencia; en el Flow, `and_(medir_globales, or_(medir_sujetos, SIN_SUJETO))` |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

@@ -2,17 +2,38 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-05 (fase 2, cierre de la tarea 1: triaje)
+**Última actualización:** 2026-12-05 (fase 2, tarea 2: consolidar)
 
 ## Foco actual
 
-**Fase 2, tarea 1 (triaje) cerrada**: rama `feat/triaje`, con commit y PR a cargo del
-usuario. La fase 1 está cerrada y fusionada (PR #11; el script de la recalibración, PR #12).
-Plan de la fase 2 en `progreso.md` («Qué falta»). Lo siguiente es la tarea 2, **consolidar**
-(solo código, sin coste), en la rama `feat/consolidar`.
+**Fase 2, tarea 2 (consolidar)** hecha en la rama `feat/consolidar`, pendiente de commit y
+PR. La tarea 1 (triaje) está fusionada (PR #13). Plan de la fase 2 en `progreso.md` («Qué
+falta»). Lo siguiente es la tarea 3, **crítica medida** (agente técnico y verificador de
+citas): es la primera que vuelve a llamar a Gemini, así que sus pruebas con la API se lanzan
+con permiso del usuario.
 
-El usuario revisó el prompt (`prompts/agente_visual.yaml`) y lo aprueba como primera versión
+El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera versión
 (2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
+
+## Cambios recientes (2026-12-05, consolidar)
+
+- Enfoque aprobado por el usuario, que pidió que lo escribiera entero (sin esqueleto con
+  TODO). Detalle en `patronesSistema.md` («Consolidar»).
+- `consolidar.py` (nuevo): `Hecho`, `NoMedida`, `Discrepancia`, `Consolidacion`;
+  `color_suficiente`, `condiciones`, `orden_dimensiones`, `es_discrepancia`,
+  `comprobar_entrada` (guardas), `clave_orden` y `consolidar_medidas`.
+- `main.py`: paso `consolidar`, que espera a las dos ramas con
+  `and_(medir_globales, or_(medir_sujetos, SIN_SUJETO))` (comprobado antes con un Flow de
+  juguete); `state.consolidacion`.
+- Tests: `test_consolidar.py` (34 rápidos) y los dos recorridos del Flow de `test_main.py`
+  llegan a consolidar. 9 implementaciones equivocadas probadas con un plugin fuera del
+  repositorio: 8 las detecta algún test; la novena (quitar `valida` en `es_discrepancia`) es
+  equivalente, porque una métrica no válida no tiene etiqueta. En total, 506 rápidos en verde;
+  ruff sin avisos.
+- Prueba con las herramientas reales y la anotación como triaje (sin Gemini) en f123 (faro
+  sin caja), f175, f188 (rebaño sin caja), f037 (varios, con la lancha no fiable) y f003
+  (arquitectura: la perspectiva encabeza). Ninguna discrepancia de perspectiva en las 100
+  fotos de calibración.
 
 Decisión aplazada que sigue abierta en la fase 2: el **registro de cada ejecución** (tarea 5).
 El triaje ya guarda lo que necesita: cada intento con su respuesta, tokens y latencia, y la
@@ -303,9 +324,9 @@ queda cerrado hasta la fase 3.
       y fusionada (2026-12-04, PR #11 y #12).
 2. **Fase 2 — Flow y agentes**, en este orden (una rama por tarea):
    1. ~~Triaje (`feat/triaje`): preparar en paralelo, triaje con dos imágenes, router y SAM.~~
-      Hecho (2026-12-04); prompt aprobado por el usuario (2026-12-05).
-   2. Consolidar: aplicable × medible, hechos ordenados por W, «no se pudo medir» y
-      discrepancias. Solo código.
+      Hecho y fusionado (2026-12-05, PR #13).
+   2. ~~Consolidar: aplicable × medible, hechos ordenados por W, «no se pudo medir» y
+      discrepancias. Solo código.~~ Hecho (2026-12-05), pendiente de commit y PR.
    3. Crítica medida (agente técnico) y verificador de citas, con reintento.
    4. Observaciones visuales no medidas (5b, agente visual).
    5. Ensamblar el informe y registro de cada ejecución.
