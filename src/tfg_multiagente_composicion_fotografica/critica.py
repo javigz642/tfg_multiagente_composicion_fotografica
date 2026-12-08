@@ -40,7 +40,7 @@ from tfg_multiagente_composicion_fotografica.tools.contexto import ETIQUETA_OTRO
 
 PROMPTS_PATH = Path(__file__).resolve().parent / "prompts" / "agente_tecnico.yaml"
 
-# Todo lo que va entre corchetes, sin corchetes dentro: «[d_tercios_s1 = 0,138]»
+# Lo que va entre corchetes, sin corchetes dentro: «[d_tercios_s1 = 0,138]»
 PATRON_CORCHETES = re.compile(r"\[[^\[\]]*\]")
 
 
