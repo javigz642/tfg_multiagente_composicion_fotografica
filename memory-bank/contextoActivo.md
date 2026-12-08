@@ -2,24 +2,51 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-08 (fase 2, tarea 5: informe y registro de cada ejecución)
+**Última actualización:** 2026-12-08 (interfaz web: visor de los informes)
 
 ## Foco actual
 
-**Fase 2, tarea 5 (informe y registro de cada ejecución)** cerrada (2026-12-08) en la rama
-`feat/informe`, pendiente de commit y PR. El usuario confirmó la tarifa y autorizó una
-ejecución real, que funcionó de principio a fin (ver «Cambios recientes»). Las tareas 1 a 4
-están fusionadas (PR #13 a #16). Lo siguiente es la tarea 6, **`crewai run` y `crewai
-eval`**, en una rama nueva: cuestan dinero y se lanzan con permiso del usuario, y `crewai
-eval` forma parte del criterio de cierre de la fase 2.
-
-**Interfaz web** (2026-12-05): el usuario tiene una maqueta en `../WEB-TFG` con datos
-simulados. No se conecta todavía. El informe de la tarea 5 se diseña para la terminal y como
-un JSON por ejecución, sin pensar en la web: es ella la que se adaptará. Plan y desajustes de
-la maqueta en la fila «Interfaz gráfica» de las decisiones aplazadas de `progreso.md`.
+**Interfaz web (visor de los informes)** hecha (2026-12-08) en la rama `feat/interfaz-web`,
+pendiente de que el usuario la revise en el navegador, y de commit y PR. La pidió el usuario
+antes de la tarea 6. Las tareas 1 a 5 de la fase 2 están fusionadas (PR #13 a #17). Lo
+siguiente es la tarea 6, **`crewai run` y `crewai eval`**, en una rama nueva: cuestan dinero
+y se lanzan con permiso del usuario, y `crewai eval` forma parte del criterio de cierre de la
+fase 2.
 
 El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera versión
 (2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
+
+## Cambios recientes (2026-12-08, interfaz web)
+
+- **Decisión del usuario:** la maqueta de `../WEB-TFG` pasa al proyecto solo para visualizar
+  las ejecuciones ya hechas, en lugar de leer el Markdown o el JSON; se descarta la API para
+  analizar fotos. Propuse un servidor propio (`uv run visor`); el usuario preguntó si bastaba
+  Live Server y sí: basta con que el sistema escriba un índice. Detalle en
+  `patronesSistema.md` («Interfaz web»).
+- `indice.py` (nuevo): `catalogo`, `nombres`, `leer_autores` (MD5 → autor en el
+  manifiesto), `resumen` y `escribir_indice`; se lanza también con `python -m`. `main.py`:
+  `ensamblar` rehace el índice. `informe.py`: copia la foto limpia como `foto.png`.
+- `web/`: portada de la maqueta. Fuera: `api.js`, `mock-data.js`, `assets/`, la carga de fotos
+  y la simulación del Flow (`analizar.js`), las filas de error y su CSS, y (tras la primera
+  revisión del usuario) las casillas de tercios y cajas de YOLO del visor, porque ya se ven en
+  las imágenes de sujetos y de detección; la fecha y la hora de la lista y de la cabecera del
+  informe (quedan en la tarjeta de la ejecución); y el modo claro con su botón (solo oscuro).
+  También se corrigió el recorte de los nombres en la barra de pesos W. Dentro, además de lo
+  que tenía: observaciones reales, botón de cada medida a la imagen de su herramienta, tarjetas
+  de observaciones y de ejecución (pasos, tokens y coste), contexto «otro» con su umbral, aviso
+  si la ejecución usó otras escalas y el autor de Unsplash solo si la foto es del conjunto. Los
+  nombres largos vienen del índice (los de `informe.md`).
+- Las dos ejecuciones que ya había (f123 y f066) se completaron a mano con su `foto.png`
+  (la limpia de `outputs/verificacion/deteccion/`, que no depende del triaje) y el índice.
+- Comprobación: `tests/test_indice.py` (11) y uno más en `test_informe.py`; 625 rápidos en
+  verde y ruff sin avisos. La web: `node --check` y una prueba de humo con Node fuera del
+  repositorio sobre las ejecuciones reales y otras sintéticas (sin sujeto y «otro»; «varios»
+  con un sujeto sin caja), que encontró un `NaN` (los tokens del pie de cada agente salían de
+  `total_tokens`, que `informe.py` no exige; ahora de `prompt_tokens` + `completion_tokens`).
+  El navegador sin ventana no arranca en el entorno aislado: **falta la revisión visual del
+  usuario**.
+- Visto: `critica.py` tiene un cambio del usuario en un comentario, ajeno a esta tarea, y Live
+  Server creó `.vscode/settings.json` (puerto 5501), sin decidir si se versiona.
 
 ## Cambios recientes (2026-12-08, informe y registro)
 
@@ -465,8 +492,10 @@ queda cerrado hasta la fase 3.
       fusionada (2026-12-05, PR #15).
    4. ~~Observaciones visuales no medidas (5b, agente visual).~~ Hecha y fusionada
       (2026-12-05, PR #16).
-   5. ~~Ensamblar el informe y registro de cada ejecución.~~ Hecha (2026-12-08),
-      pendiente de commit y PR.
+   5. ~~Ensamblar el informe y registro de cada ejecución.~~ Hecha y fusionada (2026-12-08,
+      PR #17).
+   - ~~Interfaz web: visor de los informes (`feat/interfaz-web`), pedida antes de la 6.~~
+     Hecha (2026-12-08), pendiente de la revisión del usuario en el navegador, commit y PR.
    6. `crewai run` y `crewai eval` (cuestan dinero: con permiso del usuario).
 
 ## Decisiones activas y consideraciones

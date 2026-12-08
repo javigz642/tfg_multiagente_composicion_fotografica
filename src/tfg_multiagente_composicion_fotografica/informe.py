@@ -13,6 +13,9 @@ Cada ejecución deja una carpeta en `outputs/ejecuciones/<AAAAMMDD-HHMMSS>_<foto
 - `verificacion/`: copia de las imágenes de verificación de esta ejecución. Las herramientas
   las guardan en `outputs/verificacion/`, donde la siguiente ejecución de la misma foto las
   sobrescribe (y la de sujetos depende de lo que elija el triaje).
+- `foto.png`: la imagen de trabajo sin marcas (la primera que ve el triaje). La interfaz web
+  la muestra y resalta encima las cajas de cada sujeto, que van como fracción del ancho y del
+  alto.
 
 Las discrepancias no van al informe: son un dato experimental y quedan en el registro.
 Solo código: no llama al LLM.
@@ -49,6 +52,7 @@ TARIFA_PATH = Path(__file__).resolve().parent / "parametros" / "tarifa_llm.json"
 
 INFORME = "informe.md"
 REGISTRO = "registro.json"
+FOTO = "foto.png"
 CARPETA_VERIFICACION = "verificacion"
 
 # Campos de `Intento.uso` con los que se calcula el coste (los da CrewAI 1.15.45). Con Gemini,
@@ -431,6 +435,7 @@ def guardar_ejecucion(estado: EstadoAnalisis) -> Path:
 
     carpeta = DIR_EJECUCIONES / f"{estado.inicio:%Y%m%d-%H%M%S}_{foto.stem}"
     carpeta.mkdir(parents=True)
+    shutil.copyfile(estado.deteccion.limpia_path, carpeta / FOTO)
     copias = copiar_verificaciones(estado, carpeta)
     (carpeta / REGISTRO).write_text(registro.model_dump_json(indent=2), encoding="utf-8")
     (carpeta / INFORME).write_text(texto_informe(estado, registro, copias), encoding="utf-8")

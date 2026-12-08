@@ -53,6 +53,8 @@ El catálogo completo (11 métricas) y su contrato están en `metricas.md`.
   y un ancla por sujeto (máximo 3).
 - Flow de CrewAI con dos agentes (visual y técnico) y tres llamadas al LLM.
 - Evaluación propia del sistema v2 con un conjunto de fotos de Unsplash.
+- Visor web de solo lectura de las ejecuciones ya hechas (`web/`, 2026-12-08): muestra el mismo
+  informe que `informe.md`, sin analizar fotos ni llamar a Gemini.
 
 **Fuera (trabajo futuro, salvo que corrija un defecto):**
 - Medir el horizonte: fue el componente que más fallaba en la v1 (decisión del 2026-11-26).
@@ -66,7 +68,8 @@ El catálogo completo (11 métricas) y su contrato están en `metricas.md`.
 - Comparación de modelos LLM.
 - Anclar los tercios a los ojos o la cara (pose).
 - Reentrenar la CNN de contexto.
-- Interfaz gráfica: solo si sobra tiempo al final.
+- Analizar fotos desde la web (una API que reciba la foto y lance el Flow): descartado por el
+  usuario (2026-12-08). El sistema se lanza desde la terminal (R7) y la web solo visualiza.
 
 ## Restricciones
 

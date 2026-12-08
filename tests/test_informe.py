@@ -214,7 +214,8 @@ def crear_estado(
         inicio=datetime(2026, 12, 8, 10, 15, 30),
         segundos={"detectar": 1.2, "triaje": 2.0},
         deteccion=Deteccion(
-            cajas=[], confianza_min=0.2, ancho=20, alto=10, limpia_path=foto, cajas_path=foto,
+            cajas=[], confianza_min=0.2, ancho=20, alto=10,
+            limpia_path=guardar_imagen(tmp_path / "f123_limpia.png"), cajas_path=foto,
             verificacion_path=guardar_imagen(tmp_path / "verificacion/deteccion/foto.png"),
         ),
         contexto=Contexto(
@@ -375,11 +376,17 @@ def test_la_carpeta_lleva_informe_registro_e_imagenes(tmp_path, ejecuciones):
     carpeta = guardar_ejecucion(estado)
 
     assert carpeta == ejecuciones / "20261208-101530_f123"
-    assert sorted(p.name for p in carpeta.iterdir()) == ["informe.md", "registro.json",
-                                                          "verificacion"]
+    assert sorted(p.name for p in carpeta.iterdir()) == ["foto.png", "informe.md",
+                                                          "registro.json", "verificacion"]
     assert sorted(p.name for p in (carpeta / "verificacion").iterdir()) == [
         "deteccion.png", "lineas.png", "luz_tono.png", "saliencia.png",
     ]
+
+
+def test_la_foto_es_la_imagen_limpia_de_la_deteccion(tmp_path, ejecuciones):
+    estado = crear_estado(tmp_path)
+    carpeta = guardar_ejecucion(estado)
+    assert (carpeta / informe.FOTO).read_bytes() == Path(estado.deteccion.limpia_path).read_bytes()
 
 
 def test_el_registro_guarda_el_estado_y_lo_que_costo(tmp_path, ejecuciones):

@@ -10,8 +10,9 @@ deciden qué reglas tienen sentido en cada foto y redactan la crítica citando c
 `afirmación [métrica = valor]`. Lo que no se puede medir se informa aparte, marcado como tal.
 
 > **Estado:** en desarrollo. Fases 0 (preparación) y 1 (herramientas de visión, conjunto de
-> calibración y test, y recalibración) completadas; los agentes y el Flow completo llegan en la
-> fase 2. El avance está en [`memory-bank/progreso.md`](memory-bank/progreso.md).
+> calibración y test, y recalibración) completadas. Fase 2: el Flow analiza una foto de
+> principio a fin y deja su informe; falta pasar `crewai eval`. El avance está en
+> [`memory-bank/progreso.md`](memory-bank/progreso.md).
 
 ## Qué mide
 
@@ -80,6 +81,24 @@ uv run plot              # dibuja el grafo del Flow en un HTML
 
 Formatos admitidos: `.jpg`, `.jpeg`, `.png`, `.webp`.
 
+Cada ejecución deja su carpeta en `outputs/ejecuciones/<AAAAMMDD-HHMMSS>_<foto>/`:
+`informe.md` (también se imprime en la terminal), `registro.json` (todo lo necesario para la
+evaluación: respuestas de los agentes, tiempos, tokens y coste), `foto.png` y las imágenes de
+verificación de cada herramienta.
+
+## Ver los informes en la web
+
+`web/` es un visor de solo lectura de las ejecuciones ya hechas (no analiza fotos ni llama a
+Gemini). Lee `outputs/ejecuciones/indice.json`, que el sistema rehace al final de cada
+ejecución. Hay que servirlo desde la **raíz del proyecto**, porque abierto con doble clic el
+navegador no deja leer los ficheros:
+
+- con la extensión Live Server de VS Code: abrir `web/index.html` con «Open with Live Server»;
+- o bien `python3 -m http.server --bind 127.0.0.1` y abrir `http://127.0.0.1:8000/web/`.
+
+Si se borra una carpeta a mano, el índice se rehace con
+`uv run python -m tfg_multiagente_composicion_fotografica.indice`.
+
 ## Tests y estilo
 
 ```bash
@@ -95,6 +114,7 @@ uv run ruff check               # revisión de estilo y errores
 src/tfg_multiagente_composicion_fotografica/
   main.py          # Flow (AnalisisComposicionFlow) y scripts kickoff / plot
   tools/           # herramientas de visión
+web/               # visor de los informes (HTML, CSS y JavaScript, sin dependencias)
 tests/             # tests de pytest
 models/            # pesos de la CNN, YOLO y SAM
 memory-bank/       # documentación del proyecto: alcance, arquitectura, estado

@@ -11,8 +11,8 @@
 `detectar` y `medir_globales` escuchan al mismo paso, así que el Flow los ejecuta a la vez; lo
 mismo `observaciones` y `triaje`, que solo necesitan las imágenes de la detección. `consolidar`
 espera a las dos ramas: a las medidas globales y a SAM (o al triaje, si no hay sujeto).
-`ensamblar` espera a la crítica y a las observaciones, y deja el informe y el registro de la
-ejecución (ver `informe.py`).
+`ensamblar` espera a la crítica y a las observaciones, deja el informe y el registro de la
+ejecución (ver `informe.py`) y rehace el índice de la interfaz web (ver `indice.py`).
 
 Formas de lanzarlo:
     uv run kickoff /ruta/a/la/foto.jpg
@@ -34,6 +34,7 @@ from tfg_multiagente_composicion_fotografica.critica import (
     crear_agente_tecnico,
     redactar_critica,
 )
+from tfg_multiagente_composicion_fotografica.indice import escribir_indice
 from tfg_multiagente_composicion_fotografica.informe import (
     INFORME,
     cronometrar,
@@ -202,6 +203,7 @@ class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
     def ensamblar(self) -> None:
         """Deja el informe y el registro de la ejecución en su carpeta e imprime el informe."""
         carpeta = guardar_ejecucion(self.state)
+        escribir_indice(carpeta.parent)  # para la interfaz web
         print((carpeta / INFORME).read_text(encoding="utf-8"))
         print(f"Informe, registro e imágenes de verificación en {carpeta}")
 
