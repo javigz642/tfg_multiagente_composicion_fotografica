@@ -44,7 +44,7 @@ texto, SIN imagen               │
 solo hechos, citados            │
  └──────────────┬───────────────┘
                 ▼
-[6 ensamblar]       CÓDIGO: verificador de citas (reintenta 5a si falla) → informe final
+[6 ensamblar]       CÓDIGO: informe (terminal y Markdown) y registro de la ejecución
 ```
 
 ## Los agentes
@@ -162,6 +162,47 @@ líneas guía, encuadre natural, simetría, ritmo, planos, dirección, distracci
 triaje, la crítica y las observaciones. **El agente visual** (`agente_visual.py`): carga
 `prompts/agente_visual.yaml` (sus dos tareas) con sus guardas, `ASPECTOS` y
 `crear_agente_visual`.
+
+## Informe y registro de cada ejecución (6)
+
+`informe.py` (2026-12-08). El paso `ensamblar` del Flow espera a la crítica y a las
+observaciones (`and_(critica, observaciones)`), deja una carpeta por ejecución en
+`outputs/ejecuciones/<AAAAMMDD-HHMMSS>_<foto>/` e imprime el informe. Nunca sobrescribe otra
+ejecución (si la carpeta existe, falla).
+
+- **`informe.md`**, en este orden: tipo de foto (la CNN; con «otro», la clase más probable y
+  el umbral), escena (organización y sujetos con su identificador `s1`…, para entender las
+  citas; el papel solo en «varios») y perspectiva; crítica medida, un apartado por dimensión
+  en el orden de W y el texto del agente tal cual; «Aplicable, pero no se pudo medir» (regla,
+  sujeto y motivo de cada `NoMedida`); observaciones visuales no medidas, avisando de que no
+  tienen medida detrás (R2); **medidas citadas** (cada cita con su lectura, su detalle y el
+  enlace a la imagen de verificación de la herramienta que la produjo: así cualquier cifra se
+  rastrea hasta su herramienta); imágenes de verificación; y la ejecución (fecha, duración,
+  llamadas y reintentos, tokens, coste estimado con la fecha de la tarifa, modelo y versión
+  de cada prompt). Las **discrepancias no van** al informe (dato experimental).
+- **`registro.json`** (`Registro`): fecha, ruta y MD5 de la foto, modelo, tarifa, versión de
+  las escalas, duración total, uso del LLM por tarea (triaje, observaciones, crítica) y total
+  (`UsoLLM`: llamadas, tokens de entrada, de caché y de salida, segundos y coste), y el
+  **estado completo del Flow** (con la evidencia de cada herramienta, las discrepancias y
+  todos los intentos de cada agente con su respuesta). Las respuestas guardadas son la única
+  forma de reproducir un informe.
+- **`verificacion/`**: copia de las imágenes de verificación (`<herramienta>.png`), porque la
+  siguiente ejecución de la misma foto sobrescribe las de `outputs/verificacion/` (la de
+  sujetos depende del triaje). El nombre de la herramienta sale de la carpeta en la que guarda
+  su imagen. Unos 5 MB por ejecución.
+- **Tiempos:** `cronometrar(segundos, paso)` (un gestor de contexto) apunta en
+  `estado.segundos` la duración de cada paso, y de cada herramienta de `medir_globales` (CNN,
+  luz y tono, líneas, saliencia). La primera ejecución de cada modelo incluye cargar sus pesos.
+- **Coste:** tarifa en `parametros/tarifa_llm.json` (modelo, precios por millón de tokens de
+  entrada, de caché y de salida, fecha y fuente), con su guarda: falla si el modelo no es
+  `MODELO_LLM`. Con Gemini, CrewAI 1.15.45 cuenta los tokens de caché dentro de
+  `prompt_tokens` y los de razonamiento dentro de `completion_tokens` (comprobado en su
+  código), y Google cobra la salida con los de razonamiento: coste = (entrada − caché) ×
+  precio de entrada + caché × precio de caché + salida × precio de salida. Si a un intento le
+  faltan los tokens, falla (contarlos como cero daría un coste menor sin avisar).
+- **Límite declarado:** si un agente falla tras los reintentos, el Flow se detiene (fallo
+  ruidoso) y esa ejecución no deja registro. Contar esos fallos en la fase 3 es tarea del
+  script de evaluación.
 
 ## Varios sujetos (nivel imprescindible)
 

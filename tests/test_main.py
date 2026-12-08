@@ -1,12 +1,14 @@
 """Tests del Flow: validación de la imagen de entrada y recorrido de los pasos."""
 
+import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 from PIL import Image
 from pydantic import BaseModel
 
-from tfg_multiagente_composicion_fotografica import main
+from tfg_multiagente_composicion_fotografica import informe, main
 from tfg_multiagente_composicion_fotografica.critica import Critica, Parrafo
 from tfg_multiagente_composicion_fotografica.main import validar_ruta_imagen
 from tfg_multiagente_composicion_fotografica.metricas import (
@@ -90,19 +92,33 @@ class EvidenciaVacia(BaseModel):
     pass
 
 
-def informe_vacio() -> InformeHerramienta:
-    return InformeHerramienta(metricas=[], evidencia=EvidenciaVacia(), verificacion_path="")
+def imagen_verificacion(carpeta, herramienta: str) -> str:
+    """Una imagen en `<carpeta>/<herramienta>/`, como la guardan las herramientas: el informe
+    toma el nombre de la herramienta de esa carpeta."""
+    (carpeta / herramienta).mkdir(parents=True, exist_ok=True)
+    return str(guardar_imagen(carpeta / herramienta / f"foto_{herramienta}.png"))
 
 
-def informe_luz_tono() -> InformeHerramienta:
+def informe_vacio(verificacion_path: str) -> InformeHerramienta:
+    return InformeHerramienta(
+        metricas=[], evidencia=EvidenciaVacia(), verificacion_path=verificacion_path
+    )
+
+
+def informe_luz_tono(verificacion_path: str) -> InformeHerramienta:
     """Una métrica y la evidencia de color, que consolidar necesita para el esquema cromático."""
     evidencia = EvidenciaLuzTono(
         ancho=20, alto=10, ratio_cromatico=0.0, color_suficiente=False, matices=[], pesos=[],
         spread=0.0,
     )
     return InformeHerramienta(
-        metricas=[medida("luminosidad_media", 50.0)], evidencia=evidencia, verificacion_path=""
+        metricas=[medida("luminosidad_media", 50.0)], evidencia=evidencia,
+        verificacion_path=verificacion_path,
     )
+
+
+# Los tokens de cada llamada, como los da CrewAI con Gemini
+USO = {"prompt_tokens": 1000, "cached_prompt_tokens": 0, "completion_tokens": 100}
 
 
 def agente_falso(*respuestas: BaseModel) -> SimpleNamespace:
@@ -113,7 +129,7 @@ def agente_falso(*respuestas: BaseModel) -> SimpleNamespace:
     def kickoff(mensaje, response_format=None, input_files=None):
         respuesta = por_esquema[response_format]
         return SimpleNamespace(
-            pydantic=respuesta, raw=respuesta.model_dump_json(), usage_metrics=None
+            pydantic=respuesta, raw=respuesta.model_dump_json(), usage_metrics=dict(USO)
         )
 
     return SimpleNamespace(kickoff=kickoff)
@@ -131,13 +147,16 @@ OBSERVACIONES = Observaciones(
 @pytest.fixture
 def flow_falso(tmp_path, monkeypatch):
     """Sustituye las herramientas y los agentes del Flow; devuelve una función que lo lanza con
-    la respuesta de triaje indicada y apunta qué sujetos recibe SAM."""
+    la respuesta de triaje indicada y apunta qué sujetos recibe SAM. La carpeta de la ejecución
+    se escribe en `tmp_path / "ejecuciones"`."""
     monkeypatch.setenv("CREWAI_TRACING_ENABLED", "false")
+    monkeypatch.setattr(informe, "DIR_EJECUCIONES", tmp_path / "ejecuciones")
     foto = guardar_imagen(tmp_path / "foto.jpg")
+    verificacion = tmp_path / "verificacion"
     caja = Caja(numero=1, x1=0.1, y1=0.2, x2=0.5, y2=0.9, clase="dog", confianza=0.9)
     deteccion = Deteccion(
         cajas=[caja], confianza_min=0.2, ancho=20, alto=10, limpia_path=str(foto),
-        cajas_path=str(foto), verificacion_path=str(foto),
+        cajas_path=str(foto), verificacion_path=imagen_verificacion(verificacion, "deteccion"),
     )
     contexto = Contexto(
         etiqueta="animal", confianza=0.9, pesos=dict.fromkeys(DIMENSIONES, 0.25),
@@ -147,13 +166,16 @@ def flow_falso(tmp_path, monkeypatch):
 
     def medir(ruta, sujetos):
         medidos.append(sujetos)
-        return informe_vacio()
+        return informe_vacio(imagen_verificacion(verificacion, "sujetos"))
 
     monkeypatch.setattr(main, "detectar_cajas", lambda ruta: deteccion)
     monkeypatch.setattr(main, "clasificar_contexto", lambda ruta: contexto)
-    monkeypatch.setattr(main, "analizar_luz_tono", lambda ruta: informe_luz_tono())
-    for herramienta in ("analizar_lineas", "analizar_saliencia"):
-        monkeypatch.setattr(main, herramienta, lambda ruta: informe_vacio())
+    luz_tono = informe_luz_tono(imagen_verificacion(verificacion, "luz_tono"))
+    monkeypatch.setattr(main, "analizar_luz_tono", lambda ruta: luz_tono)
+    lineas = informe_vacio(imagen_verificacion(verificacion, "lineas"))
+    monkeypatch.setattr(main, "analizar_lineas", lambda ruta: lineas)
+    saliencia = informe_vacio(imagen_verificacion(verificacion, "saliencia"))
+    monkeypatch.setattr(main, "analizar_saliencia", lambda ruta: saliencia)
     monkeypatch.setattr(main, "analizar_sujetos", medir)
     monkeypatch.setattr(main, "crear_agente_tecnico", lambda: agente_falso(CRITICA))
 
@@ -166,6 +188,14 @@ def flow_falso(tmp_path, monkeypatch):
         return flow.state, medidos
 
     return lanzar
+
+
+def unica_ejecucion(estado) -> Path:
+    """La carpeta que dejó `ensamblar`: una sola, aunque espere a dos pasos."""
+    carpetas = list(informe.DIR_EJECUCIONES.iterdir())
+    assert len(carpetas) == 1
+    assert carpetas[0].name == f"{estado.inicio:%Y%m%d-%H%M%S}_foto"
+    return carpetas[0]
 
 
 def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
@@ -188,6 +218,20 @@ def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
     assert estado.critica.critica == CRITICA
     assert estado.observaciones.observaciones == OBSERVACIONES
 
+    carpeta = unica_ejecucion(estado)
+    assert sorted(p.name for p in (carpeta / "verificacion").iterdir()) == [
+        "deteccion.png", "lineas.png", "luz_tono.png", "saliencia.png", "sujetos.png",
+    ]
+    assert "s1: el perro" in (carpeta / "informe.md").read_text(encoding="utf-8")
+    registro = json.loads((carpeta / "registro.json").read_text(encoding="utf-8"))
+    assert registro["uso_llm"]["total"]["llamadas"] == 3
+    assert registro["estado"]["triaje"]["triaje"] == triaje.model_dump()
+    # Cada paso apunta su duración; los que corren a la vez, en claves distintas
+    assert set(estado.segundos) == {
+        "detectar", "contexto", "luz_tono", "lineas", "saliencia", "triaje", "observaciones",
+        "medir_sujetos", "consolidar", "critica",
+    }
+
 
 def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
     triaje = Triaje(
@@ -203,3 +247,8 @@ def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
     assert estado.consolidacion.contexto == "animal"
     assert estado.critica.critica == CRITICA
     assert estado.observaciones.observaciones == OBSERVACIONES
+
+    carpeta = unica_ejecucion(estado)
+    assert not (carpeta / "verificacion" / "sujetos.png").exists()
+    assert "medir_sujetos" not in estado.segundos
+    assert "sin protagonista" in (carpeta / "informe.md").read_text(encoding="utf-8")

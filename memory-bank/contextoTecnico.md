@@ -71,10 +71,13 @@ src/tfg_multiagente_composicion_fotografica/
   consolidar.py    # aplicable × medible: hechos ordenados por W, no medido y discrepancias
   critica.py       # agente técnico: prompt con los hechos y verificador de citas
   observaciones.py # agente visual (5b): aspectos no medidos, sin cifras, y su verificador
+  informe.py       # informe y registro de cada ejecución: tiempos, tokens, coste y carpeta
+                   # en outputs/ejecuciones/<AAAAMMDD-HHMMSS>_<foto>/
   prompts/         # textos de los agentes, un YAML por agente con su `version`
                    # (agente_visual.yaml, agente_tecnico.yaml); los carga el módulo del
                    # agente (agente_visual.py, critica.py), con su guarda
-  parametros/      # escalas_lectura.json, modelo_nulo_fuga.json, pesos_contextuales.json (W)
+  parametros/      # escalas_lectura.json, modelo_nulo_fuga.json, pesos_contextuales.json (W),
+                   # tarifa_llm.json (precio del modelo con su fecha y su fuente)
   tools/           # herramientas de visión (fase 1)
     imagen.py        # carga y reescalado al lado de trabajo (1024 px)
     contexto.py      # CNN de contexto y pesos W
@@ -138,6 +141,12 @@ data/  outputs/    # fotos y salidas regenerables (no versionados)
 - **Ruido de CrewAI en la consola** al llamar a un agente: paneles «LiteAgent Started /
   Completed» (aunque `verbose=False`) y avisos `DeprecationWarning` de su propio código
   (`function_calling_llm`, `allow_code_execution`, `reasoning`), no del nuestro. No afectan.
+- **Aviso «Using an approximate input token count for model 'gemini-3.5-flash-lite'»** en
+  cada llamada (visto el 2026-12-08): sale de `BaseLLM.get_input_tokens_count`, una
+  estimación previa (un token por cada 4 caracteres) con la que CrewAI comprueba si el mensaje
+  cabe en la ventana de contexto. **No afecta al coste:** los tokens del registro los devuelve
+  Gemini en su respuesta (`usage_metadata`). Se ve en las cifras: el triaje registra unos
+  2.960 tokens de entrada, con las dos imágenes; contando caracteres saldrían unos 700.
 
 ## Herramientas de desarrollo
 

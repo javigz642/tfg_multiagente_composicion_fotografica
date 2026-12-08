@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
-| 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **En curso**: tareas 1 (triaje), 2 (consolidar), 3 (crítica) y 4 (observaciones) hechas |
+| 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **En curso**: tareas 1 (triaje), 2 (consolidar), 3 (crítica) y 4 (observaciones) hechas y 5 (informe y registro) hechas |
 | 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | Pendiente |
 | 4 | Memoria | — | Pendiente |
 
@@ -14,9 +14,16 @@
 
 - `uv sync` crea el entorno; todas las dependencias importan (OpenCV contrib con saliencia, MPS
   disponible).
-- `uv run kickoff <foto>` ejecuta el Flow hasta la crítica (validar la entrada; detección y
+- `uv run kickoff <foto>` ejecuta el Flow de principio a fin (validar la entrada; detección y
   medidas globales en paralelo; triaje y observaciones en paralelo; SAM si hay sujeto;
-  consolidar; crítica) y deja traza en CrewAI AMP. Todavía no produce informe.
+  consolidar; crítica; ensamblar), imprime el informe, deja la carpeta de la ejecución en
+  `outputs/ejecuciones/` y una traza en CrewAI AMP.
+- **Informe y registro** (fase 2, tarea 5): `informe.py` escribe `informe.md`,
+  `registro.json` y la copia de las imágenes de verificación de cada ejecución, con la
+  duración de cada paso, los tokens y el coste (tarifa en `parametros/tarifa_llm.json`).
+  Probado de principio a fin con las herramientas reales en f175 y los agentes repitiendo
+  respuestas de Gemini ya guardadas (sin coste), y con una ejecución real en f123
+  (2026-12-08): 3 llamadas al primer intento, 6,2 s y 0,0036 USD por foto.
 - **Observaciones visuales no medidas** (fase 2, tarea 4): `observaciones.py` con el agente
   visual (sección `observaciones` de `prompts/agente_visual.yaml`, versión 2026-12-05), una
   lista cerrada de 10 aspectos, de 0 a 3 observaciones y su verificador (sin cifras ni
@@ -75,11 +82,11 @@
   máscaras, la textura mínima y las escalas de lectura con el método aprobado antes de mirar
   los datos (`metricas.md`). Escribe `parametros/escalas_lectura.json` (ya no provisional) y
   `data/recalibracion.json` (medidas y decisiones).
-- `uv run pytest`: 583 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
+- `uv run pytest`: 613 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
   del conjunto de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37
   de contexto, 10 de detección, 72 de sujetos, 60 de la anotación, 27 de la recalibración,
   59 del triaje, 34 de consolidar, 10 de las piezas comunes de los agentes, 39 de la
-  crítica y 29 de las observaciones). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
+  crítica, 29 de las observaciones y 30 del informe). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
   y 3 de las observaciones con Gemini (cuestan dinero).
   `uv run pytest -m integracion`: 640 en verde y 60 saltados (el de grupo en las fotos con
   menos de 2 cajas), en luz y tono, líneas, saliencia, contexto, detección y sujetos sobre las
@@ -89,8 +96,9 @@
 ## Qué falta
 
 Fase 2, en tareas con su rama: ~~1 triaje~~ (hecha) · ~~2 consolidar~~ (hecha) · ~~3 crítica
-(agente técnico y verificador de citas)~~ (hecha) · ~~4 observaciones (5b)~~ (hecha) · 5 informe y registro de cada ejecución ·
-6 `crewai run` y `crewai eval` (con permiso del usuario). Después, las fases 3 y 4.
+(agente técnico y verificador de citas)~~ (hecha) · ~~4 observaciones (5b)~~ (hecha) · ~~5 informe
+y registro de cada ejecución~~ (hecha) · 6 `crewai run` y `crewai eval` (con permiso del
+usuario). Después, las fases 3 y 4.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -102,9 +110,9 @@ Se definen más adelante, pero **en el momento indicado**:
 | Prompts del triaje | **Hecho** (2026-12-04): `prompts/agente_visual.yaml`, con la guía de anotación, las dos imágenes y sin el contexto de la CNN (ver `patronesSistema.md`) | Notas que llevaron al prompt: definición concreta de perspectiva (qué cuenta como líneas que convergen). **Apunte (2026-11-27): pasar dos imágenes al VLM**, la original limpia y la misma con las cajas numeradas. Motivos: el κ 0,77 de perspectiva de la v1 se midió con la original sin cajas (`aplicabilidad_vlm.py`), y las cajas tapan contenido y añaden bordes rectos que meten ruido al juzgar la perspectiva. En el prompt, nombrar cada imagen («1: original; 2: con cajas, solo para elegir sujetos por su número»); mismo tamaño en las dos, para que cada caja señale el mismo contenido en la original; cajas de trazo fino. En 5b, solo la original. **Sujeto sin caja (2026-11-28):** una caja solo vale si contiene al sujeto entero; si el sujeto no tiene caja propia, su lista va vacía, y nunca se elige una caja solo porque exista. Es el caso trampa: en la calibración de la v1, YOLO daba caja de otro objeto en 1 foto con sujeto (el jarrón de una vela cuyo protagonista es el humo) y en 2 de arquitectura sin sujeto (un coche y una bicicleta delante del edificio). **Imágenes (2026-12-03):** la de cajas (`<foto>_cajas.png`) es la imagen de trabajo de 1024 px, así que la limpia debe ser también la de trabajo. Con el umbral de 0,20, 7 fotos de calibración tienen más de 10 cajas (máximo 20): conviene mirar en ellas si el VLM elige bien |
 | Recalibración de umbrales | **Hecha** (2026-12-04) | Método fijado antes de cruzar ningún dato y resultados en `metricas.md` (secciones «Recalibración»); script `experimentos/recalibrar.py`. Se hizo solo con el conjunto de calibración y los sujetos anotados por el usuario, para que las escalas que dependen del sujeto no arrastren los errores del VLM |
 | Conjunto de datos (Unsplash) | Descarga y separación: **hechas** (2026-12-01; diseño en `conjuntoDatos.md`). Anotación de calibración: fase 1, después de portar YOLO. Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta. **Anotación del test (2026-12-04):** en hojas de cálculo como las de calibración, que el asistente genera cuando el usuario las pida; si se preanota con un LLM se decide entonces (recomendación: no, porque es la referencia con la que se mide el VLM) |
-| Registro de cada ejecución | Se construye en la fase 2, con el Flow; se analiza en la fase 3 | Aprobado por el usuario (2026-12-04). Un fichero por ejecución con la salida estructurada de cada llamada al LLM, tokens de entrada y salida, latencia de cada paso (también de las herramientas de visión), modelo y fecha. El coste se calcula con los tokens y la tarifa del modelo, anotada con su fecha porque las tarifas cambian. Comprobar en la versión instalada de CrewAI cómo da los tokens. Las respuestas guardadas son la única forma de reproducir un informe (el modelo ignora la temperatura). En la fase 3: latencia, tokens y coste por foto, y estabilidad del triaje repitiéndolo sobre una muestra, con los criterios fijados antes de ver resultados |
+| Registro de cada ejecución | **Construido** (2026-12-08, `informe.py`; ver `patronesSistema.md`); se analiza en la fase 3 | Aprobado por el usuario (2026-12-04). Un fichero por ejecución con la salida estructurada de cada llamada al LLM, tokens de entrada y salida, latencia de cada paso (también de las herramientas de visión), modelo y fecha. El coste se calcula con los tokens y la tarifa del modelo, anotada con su fecha porque las tarifas cambian. Comprobar en la versión instalada de CrewAI cómo da los tokens. Las respuestas guardadas son la única forma de reproducir un informe (el modelo ignora la temperatura). En la fase 3: latencia, tokens y coste por foto, y estabilidad del triaje repitiéndolo sobre una muestra, con los criterios fijados antes de ver resultados |
 | Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
-| Interfaz gráfica | Al final, solo si sobra tiempo | Se puede adaptar la de Streamlit de la v1 |
+| Interfaz gráfica | Maqueta ya hecha; conexión por pasos (ver notas), sin adelantarse a la fase 2 | **Maqueta web en `../WEB-TFG`** (2026-12-05, fuera de este repositorio): HTML, CSS y JS sin dependencias; los datos solo se piden en `js/api.js`, hoy con datos simulados (`js/mock-data.js`). **Plan aprobado (2026-12-05):** (1) ahora no se toca: la tarea 5 diseña el informe para la terminal y como un JSON por ejecución, y es la web la que se adapta a ese contrato, no al revés; (2) al cerrar la fase 2, si se quiere para la defensa, la web lee los JSON de informes ya generados (servidor estático, sin FastAPI y sin coste de Gemini); (3) API de FastAPI con subida de fotos, solo al final y si sobra tiempo (cada foto son 3 llamadas a Gemini). **Desajustes de la maqueta que hay que corregir al conectarla:** falta el paso `observaciones` (5b) en `PASOS_FLOW` y en el informe (R2); contextos imposibles con el umbral de 0,85 (f175 0,81, f123 0,74 y f017 0,66 serían «otro»); el triaje de f017 dice «varios» y la ejecución real dio «ninguno»; críticas, probabilidades y tokens redactados a mano. **Los datos simulados nunca van a la memoria ni a la defensa como resultados del sistema** |
 
 ## Trabajo futuro (fuera de alcance)
 
@@ -178,4 +186,6 @@ OpenCV).
 | 2026-12-05 | Observaciones visuales no medidas (aprobado por el usuario, sin esqueleto con TODO): el agente visual solo ve la foto limpia (sin cifras, contexto ni sujetos), recibe las 9 reglas medidas generadas del registro y elige de 0 a 3 aspectos de una lista cerrada de 10; verificador sin cifras ni corchetes; en el Flow, en paralelo con el triaje (cuelga de `detectar`). Los textos del agente visual pasan a `agente_visual.py` y su `goal` se generaliza a las dos tareas (prompt 2026-12-05) |
 | 2026-12-05 | Tras la prueba de las observaciones con Gemini (3 fotos, todas al primer intento), el usuario decide cerrar la tarea sin tocar el prompt: no se ajusta por casos sueltos. El solape con reglas medidas (f175), el relleno hasta el máximo y el comodín «planos» se miden con los criterios de la fase 3 |
 | 2026-12-05 | Consolidar (aprobado por el usuario, sin esqueleto con TODO): módulo propio; aplicabilidad por `aplica_si` (color desde la evidencia de luz y tono); orden por W con desempate por `Dimension`; lo no medido agrupado por regla, sujeto y motivo; discrepancias solo en las reglas del triaje; guardas de coherencia; en el Flow, `and_(medir_globales, or_(medir_sujetos, SIN_SUJETO))` |
+| 2026-12-08 | Informe y registro (aprobado por el usuario, sin esqueleto con TODO): una carpeta por ejecución en `outputs/ejecuciones/` con `informe.md` (también en la terminal), `registro.json` (estado completo del Flow, segundos de cada paso, tokens y coste por tarea) y copia de las imágenes de verificación; tabla de medidas citadas con la imagen de su herramienta; las discrepancias solo en el registro; tarifa en `parametros/tarifa_llm.json` (0,30 USD por millón de tokens de entrada y 2,50 de salida, nivel estándar, consultada el 2026-12-08 y confirmada por el usuario), con guarda de modelo; una ejecución que falla no deja registro (límite declarado) |
+| 2026-12-05 | Interfaz web: el usuario ha hecho una maqueta en `../WEB-TFG` y quería conectarla con una API de FastAPI. Se aplaza: la interfaz sigue fuera del alcance hasta el final. Plan en tres pasos (decisiones aplazadas): el informe de la tarea 5 es el contrato y la web se adapta a él; al cerrar la fase 2, la web puede leer los JSON de informes ya generados (sin API ni coste); FastAPI con subida de fotos, solo si sobra tiempo. Los datos simulados de la maqueta no se usan como resultados |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

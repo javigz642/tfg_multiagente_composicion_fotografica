@@ -1,0 +1,9 @@
+{
+  "modelo": "gemini/gemini-3.5-flash-lite",
+  "moneda": "USD",
+  "entrada_por_millon": 0.30,
+  "entrada_cache_por_millon": 0.03,
+  "salida_por_millon": 2.50,
+  "fecha": "2026-12-08",
+  "fuente": "https://ai.google.dev/gemini-api/docs/pricing, nivel de pago estándar. La entrada cuesta lo mismo con texto e imagen; la salida incluye los tokens de razonamiento. Las tarifas cambian: el coste de cada ejecución se calcula con esta y el registro guarda los tokens para poder recalcularlo."
+}
