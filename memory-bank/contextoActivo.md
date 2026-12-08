@@ -2,22 +2,61 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-05 (fase 2, tarea 4: observaciones visuales no medidas)
+**Última actualización:** 2026-12-08 (fase 2, tarea 5: informe y registro de cada ejecución)
 
 ## Foco actual
 
-**Fase 2, tarea 4 (observaciones visuales no medidas, 5b)** cerrada (2026-12-05) en la rama
-`feat/observaciones`, pendiente de commit y PR. Las tareas 1 (triaje, PR #13), 2 (consolidar,
-PR #14) y 3 (crítica, PR #15) están fusionadas. Plan de la fase 2 en `progreso.md` («Qué
-falta»).
+**Fase 2, tarea 5 (informe y registro de cada ejecución)** cerrada (2026-12-08) en la rama
+`feat/informe`, pendiente de commit y PR. El usuario confirmó la tarifa y autorizó una
+ejecución real, que funcionó de principio a fin (ver «Cambios recientes»). Las tareas 1 a 4
+están fusionadas (PR #13 a #16). Lo siguiente es la tarea 6, **`crewai run` y `crewai
+eval`**, en una rama nueva: cuestan dinero y se lanzan con permiso del usuario, y `crewai
+eval` forma parte del criterio de cierre de la fase 2.
 
-El usuario autorizó la prueba con Gemini y, tras leerla, decidió cerrar sin tocar el prompt
-(ver «Cambios recientes»): lo que se vio va a los criterios de la fase 3. Lo siguiente es la
-tarea 5, **ensamblar el informe y registro de cada ejecución**, en una rama nueva; ahí toca
-la decisión aplazada del registro (ver `progreso.md`).
+**Interfaz web** (2026-12-05): el usuario tiene una maqueta en `../WEB-TFG` con datos
+simulados. No se conecta todavía. El informe de la tarea 5 se diseña para la terminal y como
+un JSON por ejecución, sin pensar en la web: es ella la que se adaptará. Plan y desajustes de
+la maqueta en la fila «Interfaz gráfica» de las decisiones aplazadas de `progreso.md`.
 
 El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera versión
 (2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
+
+## Cambios recientes (2026-12-08, informe y registro)
+
+- Enfoque aprobado por el usuario, que pidió que lo escribiera entero; la tarifa la busca el
+  asistente y la confirma el usuario. Detalle en `patronesSistema.md` («Informe y registro de
+  cada ejecución (6)»).
+- `informe.py` (nuevo): `Tarifa` y `cargar_tarifa` (guarda de modelo), `cronometrar`,
+  `UsoLLM`, `coste`, `uso_de_intentos` (falla si faltan los tokens), `usos_llm`, `Registro`,
+  la copia de las imágenes de verificación, las secciones del informe y `guardar_ejecucion`.
+- `parametros/tarifa_llm.json` (nuevo): 0,30 USD por millón de tokens de entrada, 0,03 de
+  caché y 2,50 de salida (con los de razonamiento), nivel estándar de pago, consultada el
+  2026-12-08 en https://ai.google.dev/gemini-api/docs/pricing. **Confirmada por el usuario**
+  con una captura de la misma página.
+- Comprobado en el código de CrewAI 1.15.45 (proveedor de Gemini): `completion_tokens` ya
+  suma los de razonamiento y `prompt_tokens` incluye los de caché.
+- `main.py`: `inicio` y `segundos` en el estado; cada paso cronometrado (y cada herramienta de
+  `medir_globales`); paso `ensamblar` con `and_(critica, observaciones)`; diagrama del
+  docstring redibujado en vertical para que quepa en 100 columnas.
+- Tests: `test_informe.py` (30 rápidos) y los dos recorridos del Flow de `test_main.py`
+  llegan a la carpeta de la ejecución (una sola, aunque `ensamblar` espere a dos pasos). 10
+  implementaciones equivocadas de `informe.py` las detecta algún test (plugin fuera del
+  repositorio). En total, 613 rápidos en verde; ruff sin avisos.
+- **Prueba sin coste:** Flow completo en f175 con las herramientas reales y los agentes
+  repitiendo las respuestas de Gemini guardadas en `outputs/*_api/`. El informe sale entero,
+  con las 11 citas enlazadas a su herramienta; la carpeta ocupa unos 5 MB (casi todo, las
+  imágenes de verificación); 6.181 tokens de entrada y 948 de salida = 0,0042 USD. Herramientas
+  (con carga de modelos): CNN 0,66 s, YOLO 0,72 s, SAM 1,66 s, el resto menos de 0,3 s.
+- **Primera ejecución real** (con permiso del usuario): `uv run kickoff
+  data/calibracion/f123.jpg` → `outputs/ejecuciones/20261208-102903_f123/`. Las 3 llamadas
+  al primer intento; 6,2 s en total (triaje 2,6 s y observaciones 1,8 s en paralelo; crítica
+  1,5 s; herramientas menos de 0,6 s cada una); 5.817 tokens de entrada y 734 de salida =
+  **0,0036 USD**. Contexto «paisaje» (0,87), único sin caja («el faro»): el informe lleva sus
+  tres reglas en «no se pudo medir» y la crítica solo luz y tono y equilibrio. Observaciones:
+  horizonte, planos y luz (otra vez 3 y otra vez «planos»). La crítica cita
+  `[d_equilibrio = 0,076]` dos veces seguidas (el verificador lo admite; para `crewai eval`).
+- Sale en cada llamada el aviso de CrewAI «approximate input token count»: es una estimación
+  previa de la ventana de contexto y no afecta al coste (ver `contextoTecnico.md`).
 
 ## Cambios recientes (2026-12-05, observaciones)
 
@@ -424,9 +463,10 @@ queda cerrado hasta la fase 3.
       discrepancias. Solo código.~~ Hecho y fusionado (2026-12-05, PR #14).
    3. ~~Crítica medida (agente técnico) y verificador de citas, con reintento.~~ Hecha y
       fusionada (2026-12-05, PR #15).
-   4. ~~Observaciones visuales no medidas (5b, agente visual).~~ Hecha (2026-12-05),
+   4. ~~Observaciones visuales no medidas (5b, agente visual).~~ Hecha y fusionada
+      (2026-12-05, PR #16).
+   5. ~~Ensamblar el informe y registro de cada ejecución.~~ Hecha (2026-12-08),
       pendiente de commit y PR.
-   5. Ensamblar el informe y registro de cada ejecución.
    6. `crewai run` y `crewai eval` (cuestan dinero: con permiso del usuario).
 
 ## Decisiones activas y consideraciones
@@ -443,8 +483,9 @@ queda cerrado hasta la fase 3.
   varios): sirven para ver cómo es la salida, no para juzgar qué se mide. Se conservan
   (decisión del usuario).
 - **Registro de cada ejecución** (aprobado por el usuario, 2026-12-04): guardar las respuestas
-  del LLM, la latencia, los tokens y el coste de cada ejecución. Se construye en la fase 2, con
-  el Flow, y se analiza en la fase 3 (ver decisiones aplazadas en `progreso.md`).
+  del LLM, la latencia, los tokens y el coste de cada ejecución. Construido el 2026-12-08
+  (`informe.py`, `registro.json` en cada carpeta de `outputs/ejecuciones/`); se analiza en la
+  fase 3 (ver decisiones aplazadas en `progreso.md`).
 
 ## Aprendizajes de la v1 que conviene tener presentes
 
