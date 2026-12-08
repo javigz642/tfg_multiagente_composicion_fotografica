@@ -1,15 +1,18 @@
 #!/usr/bin/env python
 """Punto de entrada del Flow de análisis compositivo (ver memory-bank/patronesSistema.md).
 
-    validar_entrada ─┬─ detectar ─┬─ observaciones
-                     │            └─ triaje ─┬─ con_sujeto → medir_sujetos ─┐
-                     │                       └─ sin_sujeto ─────────────────┤
-                     └─ medir_globales ─────────────────────────────────────┴─ consolidar ─ critica
+    validar_entrada
+     ├─ medir_globales ───────────────────────────────────┐
+     └─ detectar                                          │
+         ├─ triaje ─┬─ con_sujeto → medir_sujetos ────────┤
+         │          └─ sin_sujeto ────────────────────────┴─ consolidar ─ critica ─┐
+         └─ observaciones ─────────────────────────────────────────────────────────┴─ ensamblar
 
 `detectar` y `medir_globales` escuchan al mismo paso, así que el Flow los ejecuta a la vez; lo
 mismo `observaciones` y `triaje`, que solo necesitan las imágenes de la detección. `consolidar`
-espera a las dos ramas: a las medidas globales y a SAM (o al triaje, si no hay sujeto). El paso
-que falta (ensamblar el informe) se añade en la fase 2.
+espera a las dos ramas: a las medidas globales y a SAM (o al triaje, si no hay sujeto).
+`ensamblar` espera a la crítica y a las observaciones, y deja el informe y el registro de la
+ejecución (ver `informe.py`).
 
 Formas de lanzarlo:
     uv run kickoff /ruta/a/la/foto.jpg
@@ -17,6 +20,7 @@ Formas de lanzarlo:
 """
 
 import sys
+from datetime import datetime
 from pathlib import Path
 
 from crewai.flow import Flow, and_, listen, or_, router, start
@@ -29,6 +33,11 @@ from tfg_multiagente_composicion_fotografica.critica import (
     ResultadoCritica,
     crear_agente_tecnico,
     redactar_critica,
+)
+from tfg_multiagente_composicion_fotografica.informe import (
+    INFORME,
+    cronometrar,
+    guardar_ejecucion,
 )
 from tfg_multiagente_composicion_fotografica.metricas import InformeHerramienta
 from tfg_multiagente_composicion_fotografica.observaciones import (
@@ -106,6 +115,10 @@ class EstadoAnalisis(BaseModel):
 
     ruta_imagen: str = ""
     ruta_validada: str = ""  # absoluta; la usan los pasos que no la reciben como argumento
+    inicio: datetime | None = None  # cuándo empezó la ejecución
+    # Duración de cada paso y de cada herramienta de `medir_globales`, en segundos. La primera
+    # ejecución de cada modelo (CNN, YOLO, SAM) incluye cargar sus pesos.
+    segundos: dict[str, float] = {}
     deteccion: Deteccion | None = None
     contexto: Contexto | None = None
     informes_globales: list[InformeHerramienta] = []  # luz y tono, líneas y saliencia
@@ -122,57 +135,75 @@ class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
     @start()
     def validar_entrada(self) -> str:
         """Primer paso del Flow: valida la imagen de entrada y devuelve su ruta absoluta."""
+        self.state.inicio = datetime.now()
         self.state.ruta_validada = str(validar_ruta_imagen(self.state.ruta_imagen))
         return self.state.ruta_validada
 
     @listen(validar_entrada)
     def detectar(self, ruta: str) -> None:
         """Cajas de YOLO numeradas, y las dos imágenes que verá el triaje."""
-        self.state.deteccion = detectar_cajas(ruta)
+        with cronometrar(self.state.segundos, "detectar"):
+            self.state.deteccion = detectar_cajas(ruta)
 
     @listen(validar_entrada)
     def medir_globales(self, ruta: str) -> None:
         """Lo que se mide sin saber cuál es el sujeto: contexto y W, luz y tono, líneas y
         saliencia. Si alguna regla no aplica (perspectiva), lo decide después consolidar."""
-        self.state.contexto = clasificar_contexto(ruta)
-        self.state.informes_globales = [
-            analizar_luz_tono(ruta),
-            analizar_lineas(ruta),
-            analizar_saliencia(ruta),
-        ]
+        segundos = self.state.segundos
+        with cronometrar(segundos, "contexto"):
+            self.state.contexto = clasificar_contexto(ruta)
+        with cronometrar(segundos, "luz_tono"):
+            luz_tono = analizar_luz_tono(ruta)
+        with cronometrar(segundos, "lineas"):
+            lineas = analizar_lineas(ruta)
+        with cronometrar(segundos, "saliencia"):
+            saliencia = analizar_saliencia(ruta)
+        self.state.informes_globales = [luz_tono, lineas, saliencia]
 
     @router(detectar)
     def triaje(self) -> str:
         """El agente visual decide la organización, los sujetos y la perspectiva."""
-        self.state.triaje = decidir_triaje(self.state.deteccion, crear_agente_visual())
+        with cronometrar(self.state.segundos, "triaje"):
+            self.state.triaje = decidir_triaje(self.state.deteccion, crear_agente_visual())
         return CON_SUJETO if hay_sujeto(self.state.triaje.triaje) else SIN_SUJETO
 
     @listen(detectar)
     def observaciones(self) -> None:
         """El agente visual comenta, sin cifras, lo que no miden las herramientas. Solo
         necesita la foto limpia, así que se ejecuta a la vez que el triaje."""
-        self.state.observaciones = observar(self.state.deteccion, crear_agente_visual())
+        with cronometrar(self.state.segundos, "observaciones"):
+            self.state.observaciones = observar(self.state.deteccion, crear_agente_visual())
 
     @listen(CON_SUJETO)
     def medir_sujetos(self) -> None:
         """SAM con las cajas elegidas: colocación, espacio negativo y separación."""
         sujetos = sujetos_a_medir(self.state.triaje.triaje, self.state.deteccion.cajas)
-        self.state.informe_sujetos = analizar_sujetos(self.state.ruta_validada, sujetos)
+        with cronometrar(self.state.segundos, "medir_sujetos"):
+            self.state.informe_sujetos = analizar_sujetos(self.state.ruta_validada, sujetos)
 
     @listen(and_(medir_globales, or_(medir_sujetos, SIN_SUJETO)))
     def consolidar(self) -> None:
         """Aplicable × medible: hechos ordenados por W, lo no medido y las discrepancias."""
-        self.state.consolidacion = consolidar_medidas(
-            self.state.triaje.triaje,
-            self.state.contexto,
-            self.state.informes_globales,
-            self.state.informe_sujetos,
-        )
+        with cronometrar(self.state.segundos, "consolidar"):
+            self.state.consolidacion = consolidar_medidas(
+                self.state.triaje.triaje,
+                self.state.contexto,
+                self.state.informes_globales,
+                self.state.informe_sujetos,
+            )
 
     @listen(consolidar)
     def critica(self) -> None:
         """El agente técnico redacta la crítica medida con los hechos, sin ver la foto."""
-        self.state.critica = redactar_critica(self.state.consolidacion, crear_agente_tecnico())
+        with cronometrar(self.state.segundos, "critica"):
+            self.state.critica = redactar_critica(self.state.consolidacion, crear_agente_tecnico())
+
+    @listen(and_(critica, observaciones))
+    def ensamblar(self) -> None:
+        """Deja el informe y el registro de la ejecución en su carpeta e imprime el informe."""
+        carpeta = guardar_ejecucion(self.state)
+        print((carpeta / INFORME).read_text(encoding="utf-8"))
+        print(f"Informe, registro e imágenes de verificación en {carpeta}")
 
 
 def kickoff():
