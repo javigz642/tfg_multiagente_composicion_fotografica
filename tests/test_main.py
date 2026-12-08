@@ -10,6 +10,7 @@ from pydantic import BaseModel
 
 from tfg_multiagente_composicion_fotografica import informe, main
 from tfg_multiagente_composicion_fotografica.critica import Critica, Parrafo
+from tfg_multiagente_composicion_fotografica.indice import INDICE
 from tfg_multiagente_composicion_fotografica.main import validar_ruta_imagen
 from tfg_multiagente_composicion_fotografica.metricas import (
     DIMENSIONES,
@@ -191,10 +192,13 @@ def flow_falso(tmp_path, monkeypatch):
 
 
 def unica_ejecucion(estado) -> Path:
-    """La carpeta que dejó `ensamblar`: una sola, aunque espere a dos pasos."""
-    carpetas = list(informe.DIR_EJECUCIONES.iterdir())
+    """La carpeta que dejó `ensamblar`: una sola, aunque espere a dos pasos, y el índice de
+    la interfaz web con ella."""
+    carpetas = [ruta for ruta in informe.DIR_EJECUCIONES.iterdir() if ruta.is_dir()]
     assert len(carpetas) == 1
     assert carpetas[0].name == f"{estado.inicio:%Y%m%d-%H%M%S}_foto"
+    indice = json.loads((informe.DIR_EJECUCIONES / INDICE).read_text(encoding="utf-8"))
+    assert [fila["carpeta"] for fila in indice["ejecuciones"]] == [carpetas[0].name]
     return carpetas[0]
 
 
