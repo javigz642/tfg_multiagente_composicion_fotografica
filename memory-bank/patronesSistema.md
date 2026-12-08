@@ -190,6 +190,8 @@ ejecución (si la carpeta existe, falla).
   siguiente ejecución de la misma foto sobrescribe las de `outputs/verificacion/` (la de
   sujetos depende del triaje). El nombre de la herramienta sale de la carpeta en la que guarda
   su imagen. Unos 5 MB por ejecución.
+- **`foto.png`** (2026-12-08): la imagen de trabajo sin marcas (`deteccion.limpia_path`, 1024
+  px). La usa la interfaz web, que resalta encima las cajas de cada sujeto (en fracciones).
 - **Tiempos:** `cronometrar(segundos, paso)` (un gestor de contexto) apunta en
   `estado.segundos` la duración de cada paso, y de cada herramienta de `medir_globales` (CNN,
   luz y tono, líneas, saliencia). La primera ejecución de cada modelo incluye cargar sus pesos.
@@ -203,6 +205,43 @@ ejecución (si la carpeta existe, falla).
 - **Límite declarado:** si un agente falla tras los reintentos, el Flow se detiene (fallo
   ruidoso) y esa ejecución no deja registro. Contar esos fallos en la fase 3 es tarea del
   script de evaluación.
+
+## Interfaz web: visor de los informes (2026-12-08)
+
+`web/` (HTML, CSS y JavaScript sin dependencias ni compilación) muestra las ejecuciones ya
+hechas: **no analiza fotos ni llama a Gemini**. El usuario descartó la API de FastAPI con
+subida de fotos: el sistema se lanza desde la terminal (R7).
+
+- **Datos:** solo lee ficheros. `indice.py` escribe `outputs/ejecuciones/indice.json` (una
+  fila por ejecución con su resumen y el autor de Unsplash, buscado por MD5 en
+  `data/manifiesto.csv`; el catálogo de fichas con sus escalas vigentes; y los nombres de
+  dimensiones, contextos, aspectos y herramientas de `informe.py`, para no copiarlos en la
+  web). `ensamblar` lo rehace después de cada ejecución; a mano, con
+  `uv run python -m tfg_multiagente_composicion_fotografica.indice`. De cada ejecución, la web
+  lee `registro.json` (el estado del Flow), `foto.png` y `verificacion/`. Una carpeta sin
+  `registro.json` no entra en el índice.
+- **Servirla:** un servidor estático desde la raíz del proyecto (Live Server en VS Code o
+  `python3 -m http.server --bind 127.0.0.1`) y abrir `web/index.html`. Con doble clic
+  (`file://`) el navegador no deja leer los JSON. No se escribió un servidor propio: un
+  servidor estático no sabe listar carpetas, y eso lo resuelve el índice.
+- **Qué muestra:** lo mismo que `informe.md`. Inicio: lista de ejecuciones, de la más
+  reciente a la más antigua (foto, contexto, organización, hechos, no medidos, perspectiva,
+  segundos y tokens; sin fecha ni hora, decisión del usuario). Informe: visor con la foto y
+  las imágenes de verificación (sin capas de tercios ni de cajas que encender: ya las dibujan
+  las imágenes de sujetos y de detección, decisión del usuario); al pasar por una cita, una
+  medida o un sujeto se resaltan sobre la foto las cajas de su sujeto; pestaña crítica (pesos
+  W, párrafos con las citas, «no se pudo medir» y observaciones no medidas, avisando de que no
+  tienen medida detrás); pestaña medidas (cada hecho con su escala, su lectura y un botón a la
+  imagen de su herramienta: la trazabilidad de la tabla «medidas citadas»); pestaña agentes
+  (CNN, triaje, observaciones, crítica y la ejecución: fecha, tiempo de cada paso, tokens y
+  coste). **Las discrepancias no se muestran**, como en `informe.md`.
+- **Estructura:** `js/datos.js` (lo único que sabe de dónde salen los datos), `js/ui.js`
+  (formato y componentes), `js/views/inicio.js`, `js/views/informe.js` y `js/app.js`
+  (enrutado por hash).
+- **Comprobación:** tests de `indice.py` con pytest; la web, con `node --check` y una prueba
+  de humo con Node fuera del repositorio (las vistas reales sobre un DOM simulado, con las
+  ejecuciones reales y otras sintéticas: sin sujeto, «otro», «varios»), y a ojo en el
+  navegador. La web no tiene tests propios en el repositorio.
 
 ## Varios sujetos (nivel imprescindible)
 

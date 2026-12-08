@@ -42,6 +42,11 @@ crewai run --inputs '{"ruta_imagen": "/ruta/a/la/foto.jpg"}'   # alternativa
 uv run plot                               # dibujar el grafo del Flow
 ```
 
+Para ver los informes en la web: servir la raíz del proyecto con Live Server (VS Code; el
+puerto está en `.vscode/settings.json`) o con `python3 -m http.server --bind 127.0.0.1`, y
+abrir `web/index.html`. Live Server solo escucha en `127.0.0.1` por defecto: no activar la
+opción de la IP local, porque sirve toda la carpeta, `.env` incluido.
+
 Variables de `.env` (plantilla en `.env.example`): `GEMINI_API_KEY`, `MODEL`,
 `CREWAI_TRACING_ENABLED=true`, `UNSPLASH_ACCESS_KEY`. El modelo del sistema se fija en el código;
 `MODEL` solo sirve para experimentar.
@@ -73,6 +78,8 @@ src/tfg_multiagente_composicion_fotografica/
   observaciones.py # agente visual (5b): aspectos no medidos, sin cifras, y su verificador
   informe.py       # informe y registro de cada ejecución: tiempos, tokens, coste y carpeta
                    # en outputs/ejecuciones/<AAAAMMDD-HHMMSS>_<foto>/
+  indice.py        # outputs/ejecuciones/indice.json para la web: ejecuciones, catálogo y
+                   # nombres del informe
   prompts/         # textos de los agentes, un YAML por agente con su `version`
                    # (agente_visual.yaml, agente_tecnico.yaml); los carga el módulo del
                    # agente (agente_visual.py, critica.py), con su guarda
@@ -88,6 +95,8 @@ src/tfg_multiagente_composicion_fotografica/
     deteccion.py     # YOLO: cajas numeradas para el triaje
     sujetos.py       # SAM: colocación, espacio negativo y separación de 1 a 3 sujetos
 tests/             # tests de pytest (ayudas.py y conftest.py: fotos de calibración y limpieza)
+web/               # visor de los informes: index.html, css/styles.css, js/ (datos.js, ui.js,
+                   # app.js, views/inicio.js y views/informe.js); ver patronesSistema.md
 experimentos/      # conjunto_datos.py (selección y reparto), umbral_yolo.py,
                    # anotar_calibracion.py (hoja de anotación, máscaras e importación) y
                    # recalibrar.py (fiabilidad de SAM, textura mínima y escalas de lectura)
