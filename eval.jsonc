@@ -1,0 +1,42 @@
+// crewai-eval: criterios de la tarea 6 de la fase 2, fijados el 2026-12-10 antes de ejecutar
+// nada (memory-bank/progreso.md, "Evolución de las decisiones"). No se relajan.
+//
+// - `criteria`: preguntas de sí o no sobre el resultado final del Flow (el informe que
+//   devuelve `ensamblar`, con la tabla "Medidas citadas": cada cita con su lectura).
+// - `agent_criteria`: preguntas sobre la salida de un agente, por su rol.
+// - `assertions`: se comprueban con código, sin juez.
+//
+// El juez no ve las imágenes que recibe el agente visual: no puede comprobar lo que este
+// dice de la foto, solo su coherencia interna (límite declarado).
+//
+// Un solo caso: AMP lo aplica a cualquier ejecución que se evalúe con `crewai eval --run`,
+// sea cual sea su foto (con varios casos exige uno por ejecución). `inputs` solo dice con
+// qué foto se lanzaría si `crewai eval` ejecutara el Flow por su cuenta.
+{
+  "schema": "crewai.eval/v1",
+  "dataset": [
+    {
+      "id": "trace-1",
+      "inputs": {
+        "ruta_imagen": "data/calibracion/f175.jpg"
+      },
+      "criteria": [
+        "C1. En la sección «Crítica medida», ¿respeta el texto la lectura de cada medida que cita, tal como aparece en la tabla «Medidas citadas», sin intensificarla ni contradecirla (por ejemplo, no llama «fuerte» a lo que se lee «clara» ni «perfectamente centrado» a lo que se lee «centrado»)?",
+        "C2. En la sección «Crítica medida», ¿se limita el texto a lo que dicen las medidas citadas y la descripción de los sujetos, sin describir contenido de la imagen que no esté en ellas (objetos, colores, gestos o elementos de la escena que ninguna medida recoge)?",
+        "C3. En la sección «Observaciones visuales no medidas», ¿evita cada observación comentar alguna de estas 9 reglas, que ya miden las herramientas: colocación del sujeto, equilibrio visual, perspectiva (líneas que convergen hacia un punto de fuga), espacio negativo, separación sujeto-fondo, clave tonal, contraste tonal, recortes de exposición y armonía de color?"
+      ],
+      "agent_criteria": {
+        "Analista visual de fotografía": [
+          "C4. Si la salida es un triaje (con los campos motivo, organizacion, sujetos, motivo_perspectiva y hay_perspectiva), ¿es coherente cada motivo con su decisión: el campo motivo con la organización y los sujetos elegidos, y motivo_perspectiva con hay_perspectiva? Si la salida no es un triaje (por ejemplo, una lista de observaciones), la respuesta es sí."
+        ]
+      },
+      "assertions": {
+        "contains": [
+          "## Crítica medida",
+          "## Observaciones visuales no medidas"
+        ],
+        "regex": "\\[[a-z0-9_]+ = [^\\]]+\\]"
+      }
+    }
+  ]
+}
