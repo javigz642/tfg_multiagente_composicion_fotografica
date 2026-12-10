@@ -148,8 +148,8 @@ OBSERVACIONES = Observaciones(
 @pytest.fixture
 def flow_falso(tmp_path, monkeypatch):
     """Sustituye las herramientas y los agentes del Flow; devuelve una función que lo lanza con
-    la respuesta de triaje indicada y apunta qué sujetos recibe SAM. La carpeta de la ejecución
-    se escribe en `tmp_path / "ejecuciones"`."""
+    la respuesta de triaje indicada y apunta qué sujetos recibe SAM; devuelve también el
+    resultado del Flow. La carpeta de la ejecución se escribe en `tmp_path / "ejecuciones"`."""
     monkeypatch.setenv("CREWAI_TRACING_ENABLED", "false")
     monkeypatch.setattr(informe, "DIR_EJECUCIONES", tmp_path / "ejecuciones")
     foto = guardar_imagen(tmp_path / "foto.jpg")
@@ -185,8 +185,8 @@ def flow_falso(tmp_path, monkeypatch):
             main, "crear_agente_visual", lambda: agente_falso(triaje, OBSERVACIONES)
         )
         flow = main.AnalisisComposicionFlow()
-        flow.kickoff(inputs={"ruta_imagen": str(foto)})
-        return flow.state, medidos
+        resultado = flow.kickoff(inputs={"ruta_imagen": str(foto)})
+        return flow.state, medidos, resultado
 
     return lanzar
 
@@ -210,7 +210,7 @@ def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
         ),
         motivo_perspectiva="no hay líneas", hay_perspectiva=False,
     )
-    estado, medidos = flow_falso(triaje)
+    estado, medidos, resultado = flow_falso(triaje)
 
     assert estado.contexto.etiqueta == "animal" and len(estado.informes_globales) == 3
     assert estado.triaje.triaje == triaje
@@ -226,7 +226,10 @@ def test_flow_con_sujeto_mide_los_sujetos_elegidos(flow_falso):
     assert sorted(p.name for p in (carpeta / "verificacion").iterdir()) == [
         "deteccion.png", "lineas.png", "luz_tono.png", "saliencia.png", "sujetos.png",
     ]
-    assert "s1: el perro" in (carpeta / "informe.md").read_text(encoding="utf-8")
+    texto = (carpeta / "informe.md").read_text(encoding="utf-8")
+    assert "s1: el perro" in texto
+    # El resultado del Flow es el informe: es lo que juzga `crewai eval`
+    assert resultado == texto
     registro = json.loads((carpeta / "registro.json").read_text(encoding="utf-8"))
     assert registro["uso_llm"]["total"]["llamadas"] == 3
     assert registro["estado"]["triaje"]["triaje"] == triaje.model_dump()
@@ -242,7 +245,7 @@ def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
         sujetos=Sujetos(motivo="un paisaje", organizacion="ninguno", sujetos=[]),
         motivo_perspectiva="no hay líneas", hay_perspectiva=False,
     )
-    estado, medidos = flow_falso(triaje)
+    estado, medidos, resultado = flow_falso(triaje)
 
     assert medidos == []
     assert estado.informe_sujetos is None
@@ -255,4 +258,6 @@ def test_flow_sin_sujeto_no_llama_a_sam(flow_falso):
     carpeta = unica_ejecucion(estado)
     assert not (carpeta / "verificacion" / "sujetos.png").exists()
     assert "medir_sujetos" not in estado.segundos
-    assert "sin protagonista" in (carpeta / "informe.md").read_text(encoding="utf-8")
+    texto = (carpeta / "informe.md").read_text(encoding="utf-8")
+    assert "sin protagonista" in texto
+    assert resultado == texto
