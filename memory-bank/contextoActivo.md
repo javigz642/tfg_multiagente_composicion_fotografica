@@ -16,6 +16,14 @@ fase 2.
 El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera versión
 (2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
 
+## Cambios recientes (2026-12-08, límites de lectura)
+
+- Al revisar f071 (la pareja, «no centrado» aunque a la vista está centrada), el usuario
+  propone declarar los límites que dependen de la intención del fotógrafo. Anotados en
+  `metricas.md` («Límites de lectura: geometría frente a intención») y en «Trabajo futuro».
+  El código es correcto: el ancla está centrada en horizontal y el torso la baja un 19 % del
+  alto. No se cambia ningún cálculo.
+
 ## Cambios recientes (2026-12-08, interfaz web)
 
 - **Decisión del usuario:** la maqueta de `../WEB-TFG` pasa al proyecto solo para visualizar

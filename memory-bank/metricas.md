@@ -308,6 +308,53 @@ puede aparecer en 5b como observación no medida.
 La v1 llamaba `espacio_aislamiento_sujeto` a la tercera; se renombró al portar W (2026-12-03), y
 la guarda de `cargar_pesos` comprueba que coinciden, en el mismo orden.
 
+## Límites de lectura: geometría frente a intención (2026-12-08)
+
+Cada métrica mide una propiedad geométrica o fotométrica de la foto, no la intención del
+fotógrafo. Cuando la composición depende de la intención o de la lectura de la escena, la cifra
+es correcta pero puede no coincidir con lo que percibe quien mira. Son **límites declarados**
+para la memoria (señalados por el usuario). El TFG no juzga el gusto: el sistema describe lo
+medido, no decide si es un acierto. No se cambia ningún cálculo.
+
+| Métrica | Qué mide | Qué no capta |
+|---|---|---|
+| `d_centro`, `d_tercios` | Posición del centroide de la máscara (centro de masa de los píxeles del sujeto) | El **centro compositivo**: centrar las caras, equilibrar el aire de arriba con el cuerpo de abajo. En retratos de medio cuerpo cortados por el borde, el torso arrastra el ancla hacia abajo. Ejemplo: **f071** (la pareja), ancla en (0,477; 0,690): centrada en horizontal, 19 % del alto por debajo del centro → `[d_centro_s1 = 0,159]` «no centrado», aunque a la vista está centrada |
+| `d_tercios` | Distancia a los 4 **puntos** fuertes | Colocar el sujeto (ojos, cara, cuerpo) sobre una **línea** de tercios en vez de en un punto: un sujeto a lo largo de la vertical derecha puede salir «lejos» de todos los puntos |
+| `d_equilibrio` | Centro de masa de la saliencia (contraste local), sin semántica | El **equilibrio dinámico**: hacia dónde mira o se mueve el sujeto (un caballo a la derecha que mira a la izquierda equilibra con el espacio hacia el que mira). Solo ve dónde se concentra la saliencia, no hacia dónde apunta |
+| `espacio_negativo` | % del encuadre que no ocupan los sujetos | Si el vacío es buscado (minimalismo) o sobra |
+| `luminosidad_media`, recortes | Clave tonal y % de píxeles recortados | Si la clave o el recorte son intencionados (clave alta buscada, silueta a contraluz): un recorte «apreciable» no es un error en sí |
+| `separacion_detalle` | Diferencia de detalle entre sujeto y fondo | Si el fondo con detalle es buscado (retrato ambiental, en el que el entorno cuenta la historia) |
+
+- El equilibrio dinámico lo puede comentar 5b como observación no medida: el aspecto
+  **«dirección»** («hacia dónde mira o se mueve el sujeto, y si el encuadre le deja espacio en
+  esa dirección») lo cubre.
+- Las **líneas** de tercios no las cubre nada: 5b no comenta la colocación, porque es una regla
+  medida. Va a «Trabajo futuro», con el ancla en la cara u ojos.
+
+**Referencias** (datos bibliográficos comprobados en la web el 2026-12-08, salvo donde se dice):
+- **Peso visual y centro percibido:** R. Arnheim, *Art and Visual Perception*, University of
+  California Press, 1954; R. Arnheim, *The Power of the Center: A Study of Composition in the
+  Visual Arts*, University of California Press, 1982 (tensión entre tendencias céntricas y
+  excéntricas, vectores; reedición muy reescrita en 2009). El peso visual depende del contenido,
+  no solo del área.
+- **Las caras atraen la mirada:** M. Cerf, J. Harel, W. Einhäuser y C. Koch, «Predicting human
+  gaze using low-level saliency combined with face detection», *Advances in Neural Information
+  Processing Systems 20* (NIPS 2007), 2008. Más del 80 % de probabilidad de mirar una cara en
+  las dos primeras fijaciones; saliencia más detector de caras predice mejor que la saliencia
+  sola. Respalda el límite de `d_centro`/`d_tercios` y de `d_equilibrio`.
+- **Tercios en composición computacional:** L. Liu, R. Chen, L. Wolf y D. Cohen-Or,
+  «Optimizing Photo Composition», *Computer Graphics Forum* 29(2), 469–478, 2010,
+  doi:10.1111/j.1467-8659.2009.01616.x (regla de los tercios, dominancia diagonal y equilibrio
+  visual). **Sin comprobar:** que combine puntos fuertes para regiones y líneas de tercios para
+  las líneas dominantes; mirarlo en el texto completo antes de citarlo para eso.
+- **La regla de los tercios es una convención:** S. A. Amirshahi, G. U. Hayn-Leichsenring,
+  J. Denzler y C. Redies, «Evaluating the Rule of Thirds in Photographs and Paintings», *Art &
+  Perception* 2, 163–182, 2014, doi:10.1163/22134913-00002024. En grandes conjuntos de fotos y
+  pinturas de calidad la regla tiene un papel menor o nulo. Respalda que el sistema describa la
+  colocación sin juzgarla.
+- **Equilibrio dinámico y espacio hacia donde mira el sujeto:** M. Freeman, *The Photographer's
+  Eye*, 2007 (**sin comprobar** la editorial y la edición).
+
 ## Qué pasa con los campos de la v1
 
 - **Cambian de nombre:** `media_L` → `luminosidad_media`; `std_L` → `contraste`;
