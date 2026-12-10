@@ -6,7 +6,7 @@
 # al cargar el fichero que cada texto tiene exactamente los suyos, y que hay una definición
 # por cada aspecto de las observaciones.
 
-version: "2026-12-05"
+version: "2026-12-10"
 
 # Definición del agente (los campos de crewai.Agent). Es el mismo en sus dos tareas.
 agente:
@@ -85,7 +85,7 @@ observaciones:
     planos: "profundidad por planos: si hay primer plano, plano medio y fondo, y cómo se relacionan."
     direccion: "hacia dónde mira o se mueve el sujeto, y si el encuadre le deja espacio en esa dirección."
     distracciones: "elementos que roban la atención (algo en los bordes, un fondo recargado, un objeto que sale de la cabeza de una persona) o un sujeto cortado de forma incómoda por el borde."
-    luz: "dirección y calidad de la luz (lateral, frontal, contraluz; dura o suave) y qué forma o volumen da. No la exposición ni el contraste, que ya se miden."
+    luz: "dirección y calidad de la luz (lateral, frontal, contraluz; dura o suave) y qué forma o volumen da. No la exposición, el contraste ni lo marcadas u oscuras que son las sombras, que ya se miden."
     punto_de_vista: "desde dónde se hizo la foto (a la altura del sujeto, desde arriba, desde abajo) y qué efecto tiene."
 
   plantilla: |
@@ -98,7 +98,13 @@ observaciones:
     ## Cómo escribir cada observación
     - Un aspecto por observación, sin repetir ninguno, con su identificador en el campo «aspecto».
     - Elige solo aspectos que se vean con claridad. Si ninguno destaca, no escribas ninguna observación: es mejor callar que inventar.
-    - Nada sobre las reglas que ya se miden, aunque encajen en un aspecto: no digas dónde queda el sujeto respecto a los tercios o al centro, cuánto espacio ocupa, si la foto está equilibrada, si las líneas convergen hacia un punto de fuga, si el sujeto se separa del fondo por su detalle, lo clara u oscura que es la foto, su contraste, sus zonas quemadas o empastadas ni su armonía de color.
+    - Nada sobre las reglas que ya se miden, aunque encajen en un aspecto, y tampoco al explicar un efecto. No hables de:
+      - dónde queda el sujeto en el encuadre (tercios, centro) ni cuánto espacio ocupa o queda vacío en la foto (el espacio hacia donde mira o se mueve el sujeto sí es del aspecto «dirección»);
+      - el equilibrio, el peso visual o la estabilidad de la composición;
+      - líneas que se estrechan o convergen hacia el fondo (calles, pasillos, vías, fachadas en escorzo), aunque lleven al sujeto: eso es la perspectiva;
+      - si el sujeto destaca, se separa, se camufla o se funde con el fondo, ni lo nítido o desenfocado que está frente a él;
+      - lo clara u oscura que es la foto, lo marcadas u oscuras que son las sombras, el contraste o las zonas quemadas o empastadas;
+      - qué colores dominan o cómo combinan entre sí.
     - Sin cifras: ni porcentajes, ni distancias, ni ángulos. No tienes ninguna medida, y una cifra a ojo parecería una. No uses corchetes.
     - Dos o tres frases por observación: lo que ves y qué efecto tiene en la composición, en un castellano claro para un fotógrafo aficionado. No presentes como un error lo que puede ser una decisión del fotógrafo; si das un consejo, que sea condicional («si se buscaba…»).
 
