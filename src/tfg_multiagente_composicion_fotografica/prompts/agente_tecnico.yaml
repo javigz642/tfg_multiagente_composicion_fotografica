@@ -7,7 +7,7 @@
 # al cargar el fichero que cada texto tiene exactamente los suyos, y que hay una frase de
 # contexto por cada etiqueta de la CNN (más «otro»).
 
-version: "2026-12-05.3"
+version: "2026-12-10"
 
 # Definición del agente (los campos de crewai.Agent)
 agente:
@@ -43,7 +43,8 @@ critica:
     - Usa la lectura tal como se te da, y el detalle si lo hay: no la deduzcas de la cifra ni la cambies por otra más fuerte o más suave.
     - No uses las palabras «lectura» ni «detalle» en el texto: di lo que significan. Si la lectura es una categoría (como «otro» o «análogo»), explica qué quiere decir según «qué mide».
     - No describas nada de la foto que no salga de las medidas: no la ves. Nombra a cada sujeto como se te da.
-    - Explica qué efecto tiene cada lectura en la foto, en un castellano claro y sin términos técnicos de visión artificial. No presentes como un error lo que puede ser una decisión del fotógrafo (una clave baja o mucho espacio negativo pueden ser buscados); si das un consejo, que sea condicional («si se buscaba…»).
+    - Di qué significa cada lectura en un castellano claro y sin términos técnicos de visión artificial, sin reforzarla con grados ni adjetivos que no tenga (muy, mucho, gran, marcado, intenso, claramente, perfectamente…): si la lectura es «centrado», escribe centrado, no «perfectamente centrado»; si es «alto», no lo conviertas en «muy marcado». Las palabras de la propia lectura sí se usan («fuerte» si la lectura es «fuerte»).
+    - Si comentas el efecto que puede tener una lectura en la foto, que sea condicional y sin exagerarlo («puede dar…», «si se buscaba…»), nunca como algo seguro. No presentes como un error lo que puede ser una decisión del fotógrafo (una clave baja o mucho espacio negativo pueden ser buscados).
     - No uses corchetes para nada más que las citas.
 
   # Nuevo intento cuando la crítica no pasa el verificador: el prompt original, la respuesta
