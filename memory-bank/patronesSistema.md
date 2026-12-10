@@ -132,7 +132,12 @@ El verificador (`errores_critica`) comprueba con código:
 - un párrafo por dimensión con hechos, en el orden de W.
 
 **Límite declarado:** no comprueba que el texto respete la lectura (que no diga «fuerte» si es
-«débil»); lo juzga `crewai eval`. Reintentos y fallo ruidoso como en el triaje.
+«débil»); lo juzga `crewai eval` (C1). Reintentos y fallo ruidoso como en el triaje.
+
+**Sin reforzar la lectura** (prompt 2026-12-10): el agente dice qué significa cada lectura sin
+grados ni adjetivos que no tenga («perfectamente centrado», «muy marcado») y los efectos solo
+en condicional. Antes el prompt pedía «explica qué efecto tiene cada lectura», y eso invitaba
+a intensificar: C1 fallaba en 2 de 6 fotos con veredicto; después, en 0 de 9.
 
 ## Observaciones visuales no medidas (5b)
 
@@ -152,8 +157,17 @@ líneas guía, encuadre natural, simetría, ritmo, planos, dirección, distracci
 - **Verificador** (`errores_observaciones`): como mucho 3, sin repetir aspecto, sin textos
   vacíos, **ninguna cifra** (no tiene medidas: sería inventada) y **ningún corchete** (no
   puede parecer una cita). Reintentos y fallo ruidoso como en el triaje.
-- **Límite declarado:** no comprueba que el texto no hable de una regla medida; lo juzgan
-  `crewai eval` y los criterios de la fase 3.
+- **Lo que no se comenta** (prompt 2026-12-10): las reglas medidas traducidas a lo que no se
+  puede decir en ningún aspecto, tampoco al explicar un efecto: posición del sujeto y espacio
+  que ocupa (el espacio hacia donde mira es de «dirección»), equilibrio o estabilidad, líneas
+  que convergen aunque lleven al sujeto, destacar o fundirse con el fondo, claridad, sombras
+  marcadas, contraste y recortes, y colores dominantes.
+- **Límite declarado:** no comprueba que el texto no hable de una regla medida. Con
+  `crewai eval` (C3), falla en 5 de 9 fotos aun con ese prompt: flash-lite incumple a veces
+  una regla explícita, y sobre todo el juez lee como medidos aspectos que no lo son («planos»
+  como separación sujeto-fondo, el espacio hacia donde mira como espacio negativo, la luz dura
+  como contraste). No se rediseñan los aspectos para encajar con el juez (2026-12-10): en la
+  fase 3 el solape lo juzga el usuario.
 - El informe (tarea 5) las presenta aparte, marcadas como no medidas (R2).
 
 **Piezas comunes de los agentes** (`agentes.py`, 2026-12-05): modelo, `MAX_REINTENTOS`,
@@ -162,6 +176,21 @@ líneas guía, encuadre natural, simetría, ritmo, planos, dirección, distracci
 triaje, la crítica y las observaciones. **El agente visual** (`agente_visual.py`): carga
 `prompts/agente_visual.yaml` (sus dos tareas) con sus guardas, `ASPECTOS` y
 `crear_agente_visual`.
+
+## Evaluación con `crewai eval` (tarea 6, 2026-12-10)
+
+El resultado del Flow es el informe (`ensamblar` lo devuelve): es lo que juzga el evaluador de
+CrewAI AMP. Los criterios están en `eval.jsonc` (versionado), fijados antes de ejecutar:
+- **C1–C3** (`criteria`, sobre el informe): la crítica respeta la lectura de cada medida
+  (comparándola con la tabla «Medidas citadas»); la crítica no describe nada que no esté en las
+  medidas; las observaciones no comentan ninguna de las 9 reglas medidas.
+- **C4** (`agent_criteria` del agente visual): el motivo del triaje es coherente con su decisión.
+- **Comprobaciones** (`assertions`, con código): las secciones «Crítica medida» y
+  «Observaciones visuales no medidas» y al menos una cita.
+
+Es una **comprobación, no la evaluación principal**: el juez no ve las imágenes (todo lo que
+dice el agente visual le parece «sin respaldo», por eso la nota de los agentes es 3/5) y
+algunos juicios son discutibles. Resultados y decisiones en `progreso.md` (2026-12-10).
 
 ## Informe y registro de cada ejecución (6)
 

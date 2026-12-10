@@ -200,12 +200,15 @@ class AnalisisComposicionFlow(Flow[EstadoAnalisis]):
             self.state.critica = redactar_critica(self.state.consolidacion, crear_agente_tecnico())
 
     @listen(and_(critica, observaciones))
-    def ensamblar(self) -> None:
-        """Deja el informe y el registro de la ejecución en su carpeta e imprime el informe."""
+    def ensamblar(self) -> str:
+        """Deja el informe y el registro de la ejecución en su carpeta, imprime el informe y lo
+        devuelve: es el resultado del Flow, el que juzga `crewai eval`."""
         carpeta = guardar_ejecucion(self.state)
         escribir_indice(carpeta.parent)  # para la interfaz web
-        print((carpeta / INFORME).read_text(encoding="utf-8"))
+        texto = (carpeta / INFORME).read_text(encoding="utf-8")
+        print(texto)
         print(f"Informe, registro e imágenes de verificación en {carpeta}")
+        return texto
 
 
 def kickoff():
