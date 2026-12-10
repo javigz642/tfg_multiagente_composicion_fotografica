@@ -38,9 +38,31 @@ uv sync                                   # crea .venv e instala todo
 cp .env.example .env                      # y rellenar las claves
 crewai login                              # una vez, para las trazas en CrewAI AMP
 uv run kickoff /ruta/a/la/foto.jpg        # lanzar el Flow
-crewai run --inputs '{"ruta_imagen": "/ruta/a/la/foto.jpg"}'   # alternativa
+uv run crewai run --inputs '{"ruta_imagen": "/ruta/a/la/foto.jpg"}'   # alternativa, trazada
+uv run crewai eval --run <execution_id> --no-open   # evaluar esa ejecución (eval.jsonc)
 uv run plot                               # dibujar el grafo del Flow
 ```
+
+**`crewai eval` en la práctica** (CrewAI 1.15.45, comprobado el 2026-12-10):
+- Siempre con `--run <id>` (el id está en `.crewai/last_run.json` tras `crewai run`). Sin él,
+  si algún fichero del proyecto cambió desde la última traza, relanza el Flow **sin entradas**
+  y falla (nuestro Flow necesita `ruta_imagen`).
+- Usar `uv run crewai`: el `crewai` de la terminal es una instalación global (hoy la misma
+  versión, pero no tiene por qué).
+- AMP guarda **una evaluación por ejecución**: evaluarla otra vez devuelve la guardada, aunque
+  cambie `eval.jsonc` o haya salido sin veredicto. Para otros criterios, otra ejecución. Las
+  que fallan por un error de `eval.jsonc` no se guardan.
+- `eval.jsonc` con **un solo caso**, que se aplica a cualquier ejecución; con varios, AMP exige
+  uno por ejecución. Formato: `assertions` es un diccionario (`contains` admite una lista,
+  `regex` una cadena).
+- Alrededor del 40 % de las evaluaciones salen **INCONCLUSIVE**: AMP descarta el juicio si no
+  encuentra literal en el informe la frase que cita el juez. Y a veces el envío de la traza
+  falla por tiempo («Failed to export spans batch»): la ejecución termina, pero sin traza que
+  evaluar (3 de 24 el 2026-12-10).
+- AMP cuenta mal los tokens de entrada (0) y da otro coste: el que vale es el de
+  `registro.json`.
+- Cada evaluación se guarda en `.crewai/evaluations/<id>/` (no versionado): `report.md` y
+  `run/checks.md` con el juicio de cada criterio.
 
 Para ver los informes en la web: servir la raíz del proyecto con Live Server (VS Code; el
 puerto está en `.vscode/settings.json`) o con `python3 -m http.server --bind 127.0.0.1`, y

@@ -2,19 +2,49 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-08 (interfaz web: visor de los informes)
+**Última actualización:** 2026-12-10 (tarea 6: `crewai run` y `crewai eval`; cierre de la fase 2)
 
 ## Foco actual
 
-**Interfaz web (visor de los informes)** hecha (2026-12-08) en la rama `feat/interfaz-web`,
-pendiente de que el usuario la revise en el navegador, y de commit y PR. La pidió el usuario
-antes de la tarea 6. Las tareas 1 a 5 de la fase 2 están fusionadas (PR #13 a #17). Lo
-siguiente es la tarea 6, **`crewai run` y `crewai eval`**, en una rama nueva: cuestan dinero
-y se lanzan con permiso del usuario, y `crewai eval` forma parte del criterio de cierre de la
-fase 2.
+**Fase 2 cerrada** (2026-12-10, decisión del usuario). La tarea 6 (`crewai run` y
+`crewai eval`) está hecha en la rama `feat/crewai-eval`, pendiente de commit y PR. Las tareas 1
+a 5 y el visor web están fusionados (PR #13 a #18).
 
-El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera versión
-(2026-12-05). Se itera, si hace falta, con los criterios de la fase 3, no por fotos sueltas.
+Lo siguiente es la **fase 3 (evaluación)**, en una rama nueva. Empieza por la decisión aplazada
+de los **criterios de éxito**, que se fijan antes de ver ningún resultado (tabla de
+`progreso.md`), con lo anotado el 2026-12-10: el solape de 5b lo juzga el usuario, y hay una
+comparación pequeña con un modelo superior que no cambia el modelo del sistema.
+
+Los prompts vigentes son los del 2026-12-10 (agente visual y técnico). Se iteran, si hace falta,
+con los criterios de la fase 3, no por fotos sueltas.
+
+## Cambios recientes (2026-12-10, `crewai run` y `crewai eval`)
+
+- Enfoque aprobado por el usuario (detalle y resultados en `progreso.md`, filas del
+  2026-12-10; uso de la herramienta en `contextoTecnico.md`; criterios en `patronesSistema.md`):
+  - `ensamblar` devuelve el informe, que es el resultado del Flow que juzga `crewai eval`
+    (test en `test_main.py`).
+  - `eval.jsonc` (versionado) con los criterios fijados antes de ejecutar: C1 (la crítica
+    respeta la lectura), C2 (no describe nada fuera de las medidas), C3 (las observaciones no
+    comentan reglas medidas), C4 (motivo del triaje coherente) y tres comprobaciones.
+  - Se lanza `uv run crewai run --inputs …` y se evalúa con `uv run crewai eval --run <id>`.
+- **Lo que se aprendió de `crewai eval`:** el juez no ve las imágenes; AMP guarda una evaluación
+  por ejecución; un solo caso en `eval.jsonc`; ≈ 40 % sin veredicto; algunas trazas no llegan.
+- **f175** (la foto de cierre) falla C1 y C3. **Diagnóstico** con 10 fotos de calibración
+  sorteadas (semilla 2026), con el umbral fijado antes (patrón si fallan en 3 o más): C3 en
+  3, C1 en 2, con 4 sin veredicto. La causa común estaba en los prompts, que pedían explicar
+  el efecto.
+- **Ronda 1** (prompts 2026-12-10, aprobada por el usuario): C1 pasa a fallar en 0 de 9; C3
+  en 5 de 9, sobre todo porque el juez lee como medidos aspectos no medidos (planos, espacio
+  hacia donde mira, luz dura). Pasan la puerta 4 fotos (antes 2).
+- **Cierre** (decisión del usuario): sin ronda 2 (sería ajustar 5b al juez), C3 como límite
+  declarado y la fase 2 cerrada sin que f175 pase la puerta al pie de la letra. El usuario
+  decide que `gemini-3.5-flash-lite` sigue siendo el modelo y que en la fase 3 se compara con un
+  modelo superior; si da mejores resultados, va a trabajo futuro. `resumenProyecto.md`
+  actualizado.
+- Gasto: unas 26 ejecuciones, ≈ 0,11 USD. 625 tests rápidos en verde; ruff sin avisos.
+- Las ejecuciones quedan en `outputs/ejecuciones/` y las evaluaciones en
+  `.crewai/evaluations/` (ninguna de las dos se versiona).
 
 ## Cambios recientes (2026-12-08, límites de lectura)
 
@@ -204,9 +234,8 @@ El prompt del triaje (`prompts/agente_visual.yaml`) está aprobado como primera 
   (arquitectura: la perspectiva encabeza). Ninguna discrepancia de perspectiva en las 100
   fotos de calibración.
 
-Decisión aplazada que sigue abierta en la fase 2: el **registro de cada ejecución** (tarea 5).
-El triaje ya guarda lo que necesita: cada intento con su respuesta, tokens y latencia, y la
-versión del prompt (`ResultadoTriaje`).
+El **registro de cada ejecución** (decisión aplazada de la fase 2) está construido desde el
+2026-12-08 (`informe.py`).
 
 **Anotación del test (fase 3):** se decide en ese momento (decisión del usuario, 2026-12-04).
 El usuario pedirá hojas de cálculo para la anotación de referencia, como las de calibración.
@@ -503,8 +532,11 @@ queda cerrado hasta la fase 3.
    5. ~~Ensamblar el informe y registro de cada ejecución.~~ Hecha y fusionada (2026-12-08,
       PR #17).
    - ~~Interfaz web: visor de los informes (`feat/interfaz-web`), pedida antes de la 6.~~
-     Hecha (2026-12-08), pendiente de la revisión del usuario en el navegador, commit y PR.
-   6. `crewai run` y `crewai eval` (cuestan dinero: con permiso del usuario).
+     Hecha y fusionada (2026-12-08, PR #18).
+   6. ~~`crewai run` y `crewai eval`.~~ Hecha (2026-12-10); C3 queda como límite declarado.
+3. **Fase 3 — evaluación:** criterios fijados antes de ver resultados, anotación del conjunto
+   de test (hojas de cálculo; sin preanotación del LLM, recomendación pendiente), ejecuciones y
+   comparación pequeña con un modelo superior.
 
 ## Decisiones activas y consideraciones
 

@@ -65,7 +65,8 @@ El catálogo completo (11 métricas) y su contrato están en `metricas.md`.
   se usa, así que una clase equivocada (un burro como «horse») no es un fallo. El sistema lo
   informa como no medido y nunca mide otro objeto en su lugar.
 - Comparación formal con la v1.
-- Comparación de modelos LLM.
+- Cambiar el modelo LLM del sistema. En la fase 3 solo se hace una comparación pequeña con un
+  modelo superior (2026-12-10); si da mejores resultados, el cambio queda como trabajo futuro.
 - Anclar los tercios a los ojos o la cara (pose).
 - Reentrenar la CNN de contexto.
 - Analizar fotos desde la web (una API que reciba la foto y lance el Flow): descartado por el

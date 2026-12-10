@@ -10,8 +10,8 @@ deciden qué reglas tienen sentido en cada foto y redactan la crítica citando c
 `afirmación [métrica = valor]`. Lo que no se puede medir se informa aparte, marcado como tal.
 
 > **Estado:** en desarrollo. Fases 0 (preparación) y 1 (herramientas de visión, conjunto de
-> calibración y test, y recalibración) completadas. Fase 2: el Flow analiza una foto de
-> principio a fin y deja su informe; falta pasar `crewai eval`. El avance está en
+> calibración y test, y recalibración) y 2 (Flow y agentes, evaluado con `crewai eval`)
+> completadas. Siguiente: fase 3 (evaluación). El avance está en
 > [`memory-bank/progreso.md`](memory-bank/progreso.md).
 
 ## Qué mide
@@ -73,8 +73,9 @@ Comprobar los pesos con `md5 -r models/*/*.pt` (macOS) o `md5sum models/*/*.pt` 
 
 ```bash
 uv run kickoff /ruta/a/la/foto.jpg
-# o bien
-crewai run --inputs '{"ruta_imagen": "/ruta/a/la/foto.jpg"}'
+# o bien, trazado en CrewAI AMP, y evaluar esa ejecución con los criterios de eval.jsonc
+uv run crewai run --inputs '{"ruta_imagen": "/ruta/a/la/foto.jpg"}'
+uv run crewai eval --run <execution_id> --no-open
 
 uv run plot              # dibuja el grafo del Flow en un HTML
 ```
