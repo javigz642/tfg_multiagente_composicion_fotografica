@@ -11,7 +11,7 @@ deciden qué reglas tienen sentido en cada foto y redactan la crítica citando c
 
 > **Estado:** en desarrollo. Fases 0 (preparación) y 1 (herramientas de visión, conjunto de
 > calibración y test, y recalibración) y 2 (Flow y agentes, evaluado con `crewai eval`)
-> completadas. Siguiente: fase 3 (evaluación). El avance está en
+> completadas. En curso: fase 3 (evaluación). El avance está en
 > [`memory-bank/progreso.md`](memory-bank/progreso.md).
 
 ## Qué mide
