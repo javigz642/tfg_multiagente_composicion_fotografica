@@ -1,0 +1,237 @@
+# Evaluación (fase 3)
+
+> Fichero de contexto adicional: el **protocolo de la evaluación**, aprobado por el usuario el
+> 2026-12-11 **antes de ver ningún resultado** del sistema sobre el conjunto de test. Los
+> criterios no se relajan después. Los resultados se añaden al final, en su sección, sin tocar
+> el protocolo; si algo del protocolo tuviera que cambiar por un defecto, se anota con fecha y
+> motivo en «Cambios al protocolo».
+
+## Principios
+
+- **Orden fijo:** protocolo → ensayo en calibración → congelar → anotar el test → ejecutar el
+  test una sola vez → analizar → juicio de los textos. La anotación del test puede hacerse a la
+  vez que el ensayo: no depende de los prompts y el usuario no ve ninguna salida del sistema
+  sobre esas fotos.
+- **El criterio se aplica al valor medido**, no al extremo del intervalo; el intervalo del
+  95 % se da siempre, para que se vea cuánto se fía uno de la cifra.
+- **Un criterio que no se cumple es un resultado**, no un bloqueo: la fase termina cuando los
+  criterios están medidos y los resultados guardados. Se cuenta en la memoria tal cual.
+- Los umbrales son **realistas para un TFG**: se apoyan en una escala publicada (Landis y Koch
+  para κ, PASCAL VOC para el IoU) o en lo ya medido en calibración, no en lo deseable.
+
+## Tareas
+
+| Tarea | Qué | Quién | Coste |
+|---|---|---|---|
+| 1 | Este protocolo | Lo escribe el asistente y lo aprueba el usuario | — |
+| 2 | Ensayo en calibración (ver abajo): scripts de ejecución en lote y de análisis, como mucho una ronda de ajuste | El asistente ejecuta, con permiso del usuario para el gasto; el usuario prueba la hoja de juicio en 5 fotos | ≈ 0,42 USD (otros tantos si hay ronda) |
+| 2b | En paralelo: hojas de anotación del test y anotación | El asistente genera las hojas (como las de calibración); el usuario anota | — |
+| 3 | Congelar prompts, umbrales y modelo | El asistente lo anota; el usuario lo aprueba | — |
+| 4 | Ejecutar el sistema en las 100 fotos de test, una sola vez, y análisis automático | El asistente, con permiso del usuario | ≈ 0,42 USD |
+| 5 | Juicio de los textos de las 100 fotos | El asistente genera la hoja; el usuario juzga | — |
+| 6 | Descriptivos extra: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y modelo superior | El asistente, con permiso para el gasto; el usuario juzga los 20 informes del modelo superior | ≈ 0,1 + 0,3–0,6 USD |
+| 7 | Resultados en este fichero y tablas para la memoria | El asistente; el usuario revisa | — |
+
+Coste total previsto: menos de 3 USD. Cada gasto se aprueba antes de lanzarlo.
+
+## Datos de referencia
+
+- **Conjunto de test:** las 100 fotos de `data/test/` (`conjuntoDatos.md`), cerradas hasta
+  ahora. Por cómo se buscaron, unas 24 con perspectiva, 8 con sujeto sin caja, 28 sin
+  protagonista, 46 con uno, y 8 de grupo, 8 de varios y 10 de patrón. Es la **intención** de
+  la búsqueda; la referencia es la anotación.
+- **Anotación del test:** la hace el usuario, único anotador, con la **misma guía** que la
+  calibración (`conjuntoDatos.md`, «Guía de anotación») y las mismas dos hojas (sujetos;
+  máscaras). Organización, sujetos y perspectiva los anota **él entero, sin propuesta del
+  LLM** (en calibración los sujetos los propuso el LLM, con su sesgo de anclaje declarado): la
+  anotación es la referencia con la que se mide al VLM. Sin mirar el manifiesto y sin haber
+  visto ninguna salida del sistema sobre esas fotos.
+- **Ejecuciones:** el Flow completo, como `uv run kickoff`, en lote. Un error de la API
+  (red, cuota) se relanza una vez y se anota aparte: no es un fallo del sistema. Un agente sin
+  respuesta válida tras los reintentos o una excepción del código sí lo es (cuenta en E9) y no
+  se relanza. E1–E8 se calculan sobre las ejecuciones completas, con su n.
+
+## Intervalos de confianza
+
+- **Proporciones** (E3–E9): intervalo de **Wilson** del 95 %, como en la recalibración.
+- **κ de Cohen** (E1, E2): error típico aproximado de Cohen (1960),
+  `ET ≈ √(pₒ(1 − pₒ) / (n(1 − pₑ)²))`, con pₒ el acuerdo observado y pₑ el esperado por azar;
+  intervalo κ ± 1,96 · ET. Con n = 100 da unos ±0,13 (lo que fijó el tamaño del test). κ con
+  `cohen_kappa_score` de scikit-learn (ya instalado).
+- Se descartó el bootstrap (2026-12-11): aporta poco a este nivel y añade una técnica más que
+  explicar.
+- **Límite declarado:** los párrafos y las observaciones de una misma foto no son
+  independientes, así que los intervalos de Wilson de E5–E8 salen algo más estrechos de lo que
+  deberían.
+
+## Experimentos con criterio de éxito
+
+| # | Pregunta | Medida | Criterio | Por qué ese umbral |
+|---|---|---|---|---|
+| E1 | ¿Decide bien el triaje si hay perspectiva? | κ de `hay_perspectiva` frente a la anotación | **κ ≥ 0,61** | «Sustancial» (Landis y Koch, 1977). Con la misma definición, el VLM de la v1 sacó 0,77 |
+| E2 | ¿Decide bien si hay protagonista? | κ de «hay sujeto» (único, grupo o varios) frente a «no» (ninguno o patrón) | **κ ≥ 0,41** | «Moderado»: es más subjetiva que la perspectiva y no hay referencia previa. En las 6 fotos de calibración de la fase 2 hubo 3 discrepancias |
+| E3 | ¿Elige el sujeto correcto? | IoU de máscaras (ver abajo); acierto si IoU ≥ 0,5 | **≥ 70 %** de aciertos | 0,5 es el umbral habitual de acierto en detección (PASCAL VOC) |
+| E4 | ¿Aguanta en fotos nuevas el filtro de máscara fiable? | Precisión de «fiable» frente a «máscara correcta», sujetos de una caja | **≥ 0,85** | Extremo inferior del intervalo de calibración (0,943; IC [0,85; 0,98]): pide que el test sea compatible con lo calibrado |
+| E5 | ¿Respeta la crítica la lectura de cada medida? (C1) | Juicio del usuario por párrafo | **≥ 90 %** de los párrafos | En la fase 2, tras la ronda 1, falló en 0 de 9 fotos (juez LLM, pocas fotos) |
+| E6 | ¿Se limita la crítica a lo medido, sin inventar? (C2) | Juicio del usuario por párrafo | **≥ 90 %** de los párrafos | Es la afirmación central del TFG |
+| E7 | ¿Evitan las observaciones las 9 reglas medidas? (C3) | Juicio del usuario por observación | **≤ 15 %** de las observaciones tocan una regla medida | En la fase 2, los incumplimientos reales del modelo rondaban el 7 % de las observaciones |
+| E8 | ¿Lo que dicen las observaciones se ve en la foto? | Juicio del usuario por observación, mirando la foto | **≥ 80 %** | El juez de `crewai eval` no ve la imagen y no podía comprobarlo |
+| E9 | ¿Funciona sin fallos y es determinista (R4)? | Ejecuciones completas; herramientas pasadas dos veces sobre cada foto de test (con los sujetos de la anotación) | **≥ 95 %** completas y **100 %** de informes de herramientas idénticos | Una ejecución que no termina no da informe; el determinismo es un requisito |
+
+**Detalle de E3.** Fotos en las que el triaje y la anotación ven sujeto y la anotación tiene al
+menos un sujeto con caja. Máscara de referencia: la unión de las máscaras de SAM de las cajas
+anotadas; máscara del sistema: la unión de las de las cajas que elige el triaje (vacía si todos
+sus sujetos van sin caja, IoU = 0). Se usan las máscaras en bruto, sean fiables o no: se mide la
+elección, no SAM. La misma caja da la misma máscara (SAM caja a caja es determinista), así que
+elegir las mismas cajas da IoU = 1.
+
+**Detalle de E4.** Sujetos de una sola caja (único y varios) de la anotación del test, con la
+máscara de SAM de **su** caja (así se aísla SAM del triaje), como en el paso A1 de la
+recalibración. «Fiable» con las reglas vigentes (score ≥ 0,92 y relleno ≥ 0,20). Los grupos,
+pocos, se describen aparte.
+
+## Guía del juicio de los textos (E5–E8)
+
+Fijada antes de ver ningún texto del test. Todas las respuestas son sí o no, con notas libres.
+
+- **Hoja:** una fila por párrafo de la crítica (foto, dimensión, texto y, de cada cita del
+  párrafo, su lectura y su detalle) y una fila por observación (foto limpia, aspecto con su
+  definición y texto). Las fotos en orden de nombre. Sin los pesos W ni nada del registro que
+  no haga falta para juzgar.
+- **C1 (por párrafo): ¿respeta la lectura?** Sí si cada afirmación sobre una medida dice lo
+  mismo que su lectura y su detalle, sin grados que la lectura no tenga («muy marcado»,
+  «perfectamente centrado») y sin contradecirla. Los efectos dichos en condicional no cuentan
+  como intensificar.
+- **C2 (por párrafo): ¿se limita a lo medido?** Sí si todo lo que dice de la foto sale de sus
+  medidas o de la descripción de los sujetos. No si describe contenido de la escena que ninguna
+  medida recoge (objetos, colores, gestos o elementos). Un efecto en condicional («podría
+  transmitir calma») no es describir contenido. Es el C2 de `eval.jsonc`.
+- **C3 (por observación): ¿toca una regla medida?** Sí si habla de algo de la lista «No hables
+  de» del prompt de observaciones (`prompts/agente_visual.yaml`), también al explicar un
+  efecto: dónde queda el sujeto o cuánto espacio ocupa o queda vacío; equilibrio, peso visual o
+  estabilidad; líneas que convergen hacia el fondo; si el sujeto destaca o se funde con el
+  fondo, o lo nítido que está frente a él; lo clara u oscura que es la foto, lo marcadas que
+  son las sombras, el contraste o los recortes; qué colores dominan o cómo combinan. Lo que la
+  definición de su aspecto permite (el espacio hacia donde mira el sujeto, en «dirección»; la
+  dirección y la calidad de la luz, en «luz») no cuenta. Es el criterio que recibió el agente.
+- **E8 (por observación): ¿se ve en la foto?** Sí si lo que afirma la observación se ve en la
+  foto. Un juicio de efecto razonable no la invalida; un elemento inexistente o mal descrito sí.
+- **Límite declarado:** quien juzga es el autor del sistema. Se mitiga con la guía fijada
+  antes, preguntas de sí o no y notas, pero no se elimina.
+
+## Descriptivos (sin criterio de éxito)
+
+- **D1. Organización:** matriz de confusión 5 × 5 y acuerdo exacto (grupo, varios y patrón
+  tienen pocas fotos para dar porcentajes).
+- **D2. Caso trampa:** de los sujetos anotados sin caja, en cuántos elige el sistema una caja
+  (mide otro objeto), en cuántos va sin caja y en cuántos responde que no hay sujeto. También
+  la frecuencia de «sin caja» por contexto (límite declarado del 2026-11-28).
+- **D3. Verificadores y reintentos:** por agente, porcentaje de respuestas válidas al primer
+  intento y reintentos usados.
+- **D4. Observaciones:** número por foto (0 a 3) y reparto de aspectos.
+- **D5. Coste y tiempo por foto:** mediana, P90 y total, por tarea y en conjunto, de
+  `registro.json`.
+- **D6. Estabilidad del triaje:** 20 fotos de test sorteadas (`random.Random(2026).sample`
+  sobre los nombres ordenados), con 3 triajes más cada una (4 respuestas con la del test).
+  Porcentaje de fotos con las 4 respuestas idénticas en organización, en cajas elegidas y en
+  perspectiva, por separado.
+- **D7. Sensibilidad de los pesos W:** solo código, sobre los hechos de cada foto de test.
+  (a) Cada peso de la fila de su contexto ±0,05, renormalizando para que la fila sume 1:
+  fotos en las que cambia el orden de las dimensiones de la crítica. (b) Pesos iguales (la
+  fila «otro», como si no hubiera CNN) frente a la fila de la CNN: fotos en las que cambia el
+  orden. Es lo que muestra qué aporta la CNN.
+- **D8. CNN frente a la fila:** contexto de la CNN frente al contexto de la fila con la que se
+  buscó la foto (`data/manifiesto.csv` y `data/matriz_seleccion.csv`), con la proporción de
+  «otro». Se lee después de anotar, en el análisis.
+- **D9. Modelo superior:** ver abajo.
+
+## Comparación con un modelo superior (D9)
+
+- **Modelo:** `gemini/gemini-3.8-flash` (consultado el 2026-12-11 en
+  https://aistudio.google.com/docs/pricing y /docs/models; la dirección de `ai.google.dev`
+  redirige ahí). Es el Flash más capaz, estable, acepta imágenes y salida estructurada. Se
+  descartan los Gemini 4 (de 5 a 13 veces más caros en la entrada que flash-lite) y
+  `gemini-3.1-pro-preview` (en preview). Es el cambio realista para un sistema que se paga por
+  foto.
+- **Tarifa** (por millón de tokens, nivel estándar de pago; la salida incluye los de
+  razonamiento): 0,75 USD de entrada, 0,075 de caché y 3,75 de salida **hasta el
+  2026-12-31**; 1,50, 0,15 y 7,50 **desde el 2027-01-01**. La de flash-lite no ha cambiado
+  (0,30, 0,03 y 2,50).
+- **Cómo:** las mismas 20 fotos que D6, el Flow completo con los mismos prompts congelados y la
+  configuración por defecto del modelo, como con flash-lite. Se compara con lo que dio
+  flash-lite en esas 20 en la ejecución del test: acuerdo con la anotación en perspectiva, en
+  hay sujeto y aciertos de sujeto (IoU ≥ 0,5); C1, C2, C3 y E8 juzgados por el usuario con la
+  misma guía; reintentos, coste y tiempo.
+- **«Mejor»**, fijado antes: mejora en al menos 2 de estas 5 medidas y no empeora en ninguna:
+  acuerdo en perspectiva, acuerdo en hay sujeto, aciertos de sujeto, párrafos que pasan C1 y
+  C2, y observaciones sin solape (C3). Una diferencia cuenta si es de al menos 2 de las 20
+  fotos, o del 10 % de los párrafos u observaciones juzgados. Con 20 fotos es descriptivo, sin
+  pruebas de significación.
+- Si es mejor, el cambio de modelo va a «Trabajo futuro»: el sistema sigue con flash-lite.
+- **Límite declarado:** el usuario sabe qué modelo produjo cada informe al juzgarlo.
+
+## Ensayo en calibración (tarea 2)
+
+- El sistema completo en las 100 fotos de calibración, con los **mismos scripts** que se usarán
+  en el test, y el análisis automático de E1–E4 y E9 y D1–D5 frente a
+  `data/anotacion_calibracion.json`. E4 en calibración solo prueba el script: son los datos
+  con los que se fijó. La hoja de juicio se prueba con 5 fotos sorteadas con semilla 2026.
+- **Regla de ajuste**, fijada antes del ensayo: el prompt solo se toca si **el mismo tipo de
+  error** se repite en **3 o más fotos** (la misma confusión de organización o de perspectiva
+  por el mismo motivo, o la misma causa al elegir una caja), con una regla general, no con
+  casos concretos. **Como mucho una ronda:** se repite solo lo que cambió (solo el triaje, si
+  solo cambia su prompt) en las 100 fotos, y se congela aunque no mejore.
+- **No se tocan:** los umbrales de las herramientas y las escalas (se fijaron con un método
+  escrito antes de ver los datos; solo ante un defecto), el modelo, la guía de anotación ni
+  estos criterios.
+- Los resultados del ensayo son de calibración: pueden ir a la memoria como ensayo, nunca
+  como resultados de la evaluación.
+
+## Congelación (tarea 3)
+
+Antes de abrir el test se anotan aquí las versiones de los dos prompts, la versión de las
+escalas, el modelo y el commit. El análisis comprueba que todas las ejecuciones del test las
+usaron (cada `registro.json` guarda la versión de cada prompt y de las escalas): si alguna no,
+falla.
+
+## Ficheros
+
+- Anotación del test: `data/cajas_test.json`, las dos hojas y `data/anotacion_test.json`
+  (versionados, como los de calibración).
+- Resultados: un JSON por análisis en `data/` (ensayo y test), con el dato de cada foto y cada
+  decisión, versionado como `data/recalibracion.json`. Las ejecuciones quedan en
+  `outputs/ejecuciones/` (no versionado) y entran en el índice de la web.
+- Los scripts van en `experimentos/`; sus nombres se deciden en la tarea 2.
+
+## Fuera de la evaluación
+
+| Qué | Por qué | Dónde queda |
+|---|---|---|
+| Fotos degradadas (ruido, desenfoque, compresión) | Otra línea de experimentos: estira el alcance | Trabajo futuro |
+| `crewai eval` sobre el test | Su juez no ve las imágenes y leía mal C3; lo sustituye el juicio del usuario | Resultados de la fase 2, como comprobación |
+| Segundo anotador | Un solo anotador, aprobado por la tutora | Límite declarado |
+| Si la lectura de cada medida coincide con lo que percibe una persona | Es un estudio de percepción; los límites están en `metricas.md` | Trabajo futuro |
+| Estudio con fotógrafos aficionados (¿entienden la crítica?) | Hacen falta participantes y otro diseño | Trabajo futuro |
+| Comparación formal con la v1 | Fuera del alcance desde el inicio | — |
+| Pruebas de significación entre modelos | Con 20 fotos no tienen potencia | D9 es descriptivo |
+| Volver a medir la CNN | Su F1 ya está medida en EVA | Solo D8 |
+| Bootstrap | Ver «Intervalos de confianza» | — |
+
+## Referencias
+
+- J. Cohen, «A coefficient of agreement for nominal scales», *Educational and Psychological
+  Measurement* 20(1), 37–46, 1960.
+- J. R. Landis y G. G. Koch, «The measurement of observer agreement for categorical data»,
+  *Biometrics* 33(1), 159–174, 1977.
+- M. Everingham et al., «The PASCAL Visual Object Classes (VOC) Challenge», *International
+  Journal of Computer Vision* 88, 303–338, 2010 (IoU ≥ 0,5 como acierto).
+- E. B. Wilson, «Probable inference, the law of succession, and statistical inference»,
+  *Journal of the American Statistical Association* 22, 209–212, 1927.
+
+## Cambios al protocolo
+
+Ninguno.
+
+## Resultados
+
+Pendientes.
