@@ -2,13 +2,27 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-10 (tarea 6: `crewai run` y `crewai eval`; cierre de la fase 2)
+**Última actualización:** 2026-12-11 (web: una fila por foto, con su ejecución más reciente)
 
 ## Foco actual
 
-**Fase 2 cerrada** (2026-12-10, decisión del usuario). La tarea 6 (`crewai run` y
-`crewai eval`) está hecha en la rama `feat/crewai-eval`, pendiente de commit y PR. Las tareas 1
-a 5 y el visor web están fusionados (PR #13 a #18).
+**Fase 2 cerrada** (2026-12-10, decisión del usuario) y fusionada (tareas 1 a 6 y visor web,
+PR #13 a #19). En curso, una mejora pequeña del visor en `feat/web-ultima-ejecucion`.
+
+## Cambios recientes (2026-12-11, ejecuciones repetidas en la web)
+
+- El usuario vio que la web listaba todas las ejecuciones, también las repetidas de una foto,
+  y propuso que la nueva sustituyera a la antigua. Le recomendé no borrar (el registro es la
+  única forma de reproducir un informe y las repeticiones son datos de la memoria y de la
+  fase 3) y quitar los duplicados solo en la web; lo aceptó. Detalle en `patronesSistema.md`
+  («Interfaz web»).
+- `indice.py`: `md5` en cada fila. Web: `datos.ultimaDeCadaFoto` y `datos.ejecucionesDeLaFoto`
+  (`datos.js`), una fila por foto con chip «N ejecuciones» (`inicio.js`), enlaces a las
+  ejecuciones de la misma foto en la cabecera del informe (`otrasEjecuciones` en `informe.js`)
+  y su CSS.
+- Comprobación: un test nuevo en `test_indice.py` (12); 626 rápidos en verde; ruff sin avisos;
+  `node --check` y una prueba de humo en Node fuera del repositorio con el índice real (32
+  ejecuciones → 16 fotos; f175 con 3). Falta la revisión visual del usuario.
 
 Lo siguiente es la **fase 3 (evaluación)**, en una rama nueva. Empieza por la decisión aplazada
 de los **criterios de éxito**, que se fijan antes de ver ningún resultado (tabla de

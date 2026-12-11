@@ -253,7 +253,14 @@ subida de fotos: el sistema se lanza desde la terminal (R7).
   `python3 -m http.server --bind 127.0.0.1`) y abrir `web/index.html`. Con doble clic
   (`file://`) el navegador no deja leer los JSON. No se escribió un servidor propio: un
   servidor estático no sabe listar carpetas, y eso lo resuelve el índice.
-- **Qué muestra:** lo mismo que `informe.md`. Inicio: lista de ejecuciones, de la más
+- **Ejecuciones repetidas** (2026-12-11, decisión del usuario): en disco y en el índice se
+  conservan todas (el registro es la única forma de reproducir un informe, y las repeticiones
+  son datos: rondas de prompts, estabilidad del triaje). La web las agrupa por el **MD5** de
+  la foto (no por el nombre; `md5` en cada fila del índice): la lista muestra la más
+  reciente de cada foto con un chip «N ejecuciones», y el informe lleva enlaces a todas las de
+  esa foto, con la abierta marcada. El resumen de inicio cuenta fotos y ejecuciones; el coste
+  suma todas (lo gastado).
+- **Qué muestra:** lo mismo que `informe.md`. Inicio: lista de fotos, de la más
   reciente a la más antigua (foto, contexto, organización, hechos, no medidos, perspectiva,
   segundos y tokens; sin fecha ni hora, decisión del usuario). Informe: visor con la foto y
   las imágenes de verificación (sin capas de tercios ni de cajas que encender: ya las dibujan
