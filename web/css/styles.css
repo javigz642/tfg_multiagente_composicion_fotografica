@@ -3,7 +3,7 @@
  * cálido, sans geométrica de titular con mono técnica, rótulos en mayúsculas espaciadas, bordes
  * finos y grano.
  *
- * Índice:  1 tokens · 2 base · 3 estructura · 4 componentes · 5 vistas · 6 responsive
+ * Índice:  1 tokens, 2 base, 3 estructura, 4 componentes, 5 vistas, 6 responsive
  */
 
 /* ============ 1. Tokens ============ */
@@ -229,6 +229,12 @@ a.fila:hover { background: color-mix(in srgb, var(--fg) 5%, transparent); }
 .informe-cabecera { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 32px; padding: 18px 0 28px; }
 .informe-cabecera > .enlace { grid-column: 1 / -1; }
 .informe-titulo .rotulo { margin-bottom: 14px; }
+/* Ejecuciones de la misma foto: la abierta, resaltada; las demás, enlaces */
+.otras-ejecuciones { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.otras-ejecuciones .rotulo { margin-right: 6px; }
+.otras-ejecuciones a.chip { transition: color .15s, box-shadow .15s; }
+.otras-ejecuciones a.chip:hover { color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+.chip-actual { color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
 
 .informe { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(24px, 3.4vw, 52px); align-items: start; }
 
