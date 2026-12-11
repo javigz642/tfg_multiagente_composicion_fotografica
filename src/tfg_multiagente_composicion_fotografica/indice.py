@@ -87,6 +87,7 @@ def resumen(carpeta: Path, autores: dict[str, dict[str, str]]) -> dict:
         "carpeta": carpeta.name,
         "fecha": registro["fecha"],
         "foto": Path(registro["foto"]).name,
+        "md5": registro["md5_foto"],
         "unsplash": autores.get(registro["md5_foto"]),
         "contexto": estado["contexto"]["etiqueta"],
         "organizacion": triaje["sujetos"]["organizacion"],
@@ -103,7 +104,11 @@ def resumen(carpeta: Path, autores: dict[str, dict[str, str]]) -> dict:
 def escribir_indice(directorio: Path, manifiesto: Path = MANIFIESTO_PATH) -> Path:
     """Rehace `directorio/indice.json` con todas las ejecuciones, de la más reciente a la más
     antigua (el nombre de cada carpeta empieza por su fecha). Una carpeta sin registro no es
-    una ejecución terminada y no entra."""
+    una ejecución terminada y no entra.
+
+    Las ejecuciones repetidas de una foto se conservan todas (cada registro es la única forma
+    de reproducir su informe); la web las agrupa por el MD5 de la foto y muestra la más
+    reciente."""
     autores = leer_autores(manifiesto)
     carpetas = sorted(
         (carpeta for carpeta in directorio.iterdir() if (carpeta / REGISTRO).is_file()),

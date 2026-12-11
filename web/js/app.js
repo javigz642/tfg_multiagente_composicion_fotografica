@@ -1,7 +1,7 @@
 /*
  * Arranque de la aplicación: enrutado por hash.
  *
- * Rutas:  #/inicio · #/informes (misma vista, desplazada a la lista) · #/informe/<carpeta>
+ * Rutas:  #/inicio, #/informes (misma vista, desplazada a la lista), #/informe/<carpeta>
  */
 
 const RUTAS = {

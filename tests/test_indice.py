@@ -108,6 +108,7 @@ def test_una_fila_por_ejecucion_con_su_resumen(tmp_path, ejecuciones):
         "carpeta": "20261208-101530_f123",
         "fecha": "2026-12-08T10:15:30",
         "foto": "f123.jpg",
+        "md5": md5(tmp_path / "f123.jpg"),
         "unsplash": None,
         "contexto": "paisaje",
         "organizacion": "unico",
@@ -142,6 +143,19 @@ def test_de_la_mas_reciente_a_la_mas_antigua(tmp_path, ejecuciones):
     assert [fila["carpeta"] for fila in leer_indice(ejecuciones)["ejecuciones"]] == [
         "20261208-110000_f123", "20261208-100000_f123", "20261208-090000_f123",
     ]
+
+
+def test_las_ejecuciones_repetidas_de_una_foto_se_conservan_con_el_mismo_md5(
+    tmp_path, ejecuciones
+):
+    for hora in (9, 10):
+        estado = crear_estado(tmp_path)
+        estado.inicio = datetime(2026, 12, 8, hora, 0, 0)
+        guardar_ejecucion(estado)
+    escribir_indice(ejecuciones, escribir_manifiesto(tmp_path / "manifiesto.csv", []))
+    filas = leer_indice(ejecuciones)["ejecuciones"]
+    assert len(filas) == 2
+    assert {fila["md5"] for fila in filas} == {md5(tmp_path / "f123.jpg")}
 
 
 def test_una_carpeta_sin_registro_no_entra(tmp_path, ejecuciones):

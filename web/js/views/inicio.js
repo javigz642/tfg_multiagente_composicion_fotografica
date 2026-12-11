@@ -1,6 +1,7 @@
 /*
  * Vista de inicio: arriba, el título del sistema y cómo se lanza un análisis; debajo, el
- * índice de las ejecuciones, con una vista previa de la foto al pasar por encima.
+ * índice de las fotos analizadas (la ejecución más reciente de cada una), con una vista previa
+ * de la foto al pasar por encima.
  */
 
 Vistas.inicio = {
@@ -26,11 +27,12 @@ Vistas.inicio = {
 
 async function pintarIndice(seccion) {
   const indice = await datos.indice();
-  const ejecuciones = indice ? indice.ejecuciones : [];
+  const todas = indice ? indice.ejecuciones : [];
+  const ejecuciones = indice ? datos.ultimaDeCadaFoto(indice) : []; // una fila por foto
 
   const suma = (campo) => ejecuciones.reduce((s, e) => s + e[campo], 0);
-  const coste = suma("coste");
-  const moneda = ejecuciones[0]?.moneda || "";
+  const coste = todas.reduce((s, e) => s + e.coste, 0); // lo gastado, repeticiones incluidas
+  const moneda = todas[0]?.moneda || "";
 
   seccion.innerHTML = `
     <section class="cabecera-vista">
@@ -38,7 +40,8 @@ async function pintarIndice(seccion) {
         <h2 class="display medio">Informes analizados</h2>
       </div>
       <dl class="resumen">
-        <div><dt>ejecuciones</dt><dd>${ejecuciones.length}</dd></div>
+        <div><dt>fotos</dt><dd>${ejecuciones.length}</dd></div>
+        <div><dt>ejecuciones</dt><dd>${todas.length}</dd></div>
         <div><dt>hechos citados</dt><dd>${suma("hechos")}</dd></div>
         <div><dt>no medidos</dt><dd>${suma("no_medidas")}</dd></div>
         <div><dt>coste llm (${ui.esc(moneda.toLowerCase())})</dt><dd>${ui.decimal(coste, 3)}</dd></div>
@@ -75,6 +78,7 @@ function fila(e, i, nombres) {
         ${ui.chip(e.hechos + " hechos")}
         ${e.no_medidas ? ui.chip(e.no_medidas + " no medidos", "aviso") : ""}
         ${e.hay_perspectiva ? ui.chip("perspectiva") : ""}
+        ${e.repeticiones > 1 ? ui.chip(e.repeticiones + " ejecuciones") : ""}
       </span>
       <span class="fila-coste">
         <span><b>${ui.decimal(e.segundos, 1)}</b> segundos</span>

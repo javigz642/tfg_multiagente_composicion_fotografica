@@ -2,7 +2,7 @@
  * Vista «informe»: una ejecución, con lo mismo que su informe.md.
  *
  *   visor (izquierda)   la foto o la imagen de verificación de cada herramienta
- *   panel (derecha)     crítica · medidas · agentes
+ *   panel (derecha)     crítica, medidas, agentes
  *
  * Pasar por una cita, un sujeto o una medida resalta sobre la foto las cajas de su sujeto. Las
  * discrepancias no se muestran: como en informe.md, son un dato experimental del registro.
@@ -63,6 +63,7 @@ Vistas.informe = {
           <div><dt>sujetos</dt><dd>${triaje.sujetos.sujetos.length}</dd></div>
           <div><dt>duración</dt><dd>${ui.decimal(registro.segundos_total, 1)} s</dd></div>
         </dl>
+        ${otrasEjecuciones(indice, registro.md5_foto, carpeta)}
       </section>
 
       <section class="informe">
@@ -92,6 +93,26 @@ Vistas.informe = {
  * Reúne lo que necesitan las pestañas: el estado del Flow (`a`), el catálogo, cada métrica
  * con la herramienta que la produjo y las imágenes de verificación copiadas en la ejecución.
  */
+/**
+ * Enlaces a todas las ejecuciones de la misma foto, de la más reciente a la más antigua, con la
+ * abierta marcada. Nada si la foto solo tiene una.
+ */
+function otrasEjecuciones(indice, md5, carpeta) {
+  const mismas = datos.ejecucionesDeLaFoto(indice, md5);
+  if (mismas.length < 2) return "";
+  const enlaces = mismas.map((e, i) => {
+    const texto = ui.fecha(e.fecha) + (i === 0 ? " (la más reciente)" : "");
+    return e.carpeta === carpeta
+      ? `<span class="chip chip-actual" aria-current="page">${ui.esc(texto)}</span>`
+      : `<a class="chip" href="#/informe/${encodeURIComponent(e.carpeta)}">${ui.esc(texto)}</a>`;
+  });
+  return `
+    <nav class="otras-ejecuciones" aria-label="ejecuciones de esta foto">
+      ${ui.rotulo(mismas.length + " ejecuciones de esta foto")}
+      ${enlaces.join("")}
+    </nav>`;
+}
+
 function prepararEjecucion(carpeta, indice, registro) {
   const a = registro.estado;
   const informes = a.informe_sujetos ? [...a.informes_globales, a.informe_sujetos] : a.informes_globales;
