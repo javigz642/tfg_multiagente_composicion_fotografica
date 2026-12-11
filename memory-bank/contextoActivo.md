@@ -2,14 +2,35 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-11 (web: una fila por foto, con su ejecución más reciente)
+**Última actualización:** 2026-12-11 (protocolo de la fase 3)
 
 ## Foco actual
 
-**Fase 2 cerrada** (2026-12-10, decisión del usuario) y fusionada (tareas 1 a 6 y visor web,
-PR #13 a #19). En curso, una mejora pequeña del visor en `feat/web-ultima-ejecucion`.
+**Fase 3 (evaluación)**, rama `feat/evaluacion`. Tarea 1 hecha: protocolo aprobado por el
+usuario (`evaluacion.md`). Siguiente, la **tarea 2**: ensayo en calibración (scripts de
+ejecución en lote y de análisis; la ejecución de las 100 fotos cuesta ≈ 0,42 USD y necesita
+el permiso del usuario) y, en paralelo, la **2b**: adaptar `anotar_calibracion.py` al test y
+generar las hojas para que el usuario anote.
+
+## Cambios recientes (2026-12-11, protocolo de la fase 3)
+
+- Decisión aplazada de los criterios de éxito, resuelta antes de ver ningún resultado. El
+  usuario preguntó si aún podía ajustar con calibración: el sistema completo nunca se había
+  ejecutado en las 100 fotos de calibración (el triaje solo se había comparado con la
+  anotación en 6), así que se añadió un **ensayo en calibración** con una regla de ajuste
+  fijada antes (3 o más fotos con el mismo error, una ronda) y después se congela todo.
+- El usuario pidió umbrales realistas para un TFG y juzgar los textos en las 100 fotos; vio
+  excesivo el bootstrap y se sustituyó por Wilson y el error típico de Cohen. Se añadieron C2
+  (la crítica no inventa) y E8 (lo que dicen las observaciones se ve en la foto).
+- Modelo superior: `gemini-3.8-flash`, con precios consultados el 2026-12-11 (la página de
+  precios de `ai.google.dev` redirige a `aistudio.google.com/docs/pricing`). Su tarifa se
+  duplica el 2027-01-01. Flash-lite no ha cambiado de precio.
+- `evaluacion.md` nuevo, importado en `CLAUDE.md`; decisiones en `progreso.md`. Sin cambios de
+  código.
 
 ## Cambios recientes (2026-12-11, ejecuciones repetidas en la web)
+
+Fusionado en `main` (PR #20).
 
 - El usuario vio que la web listaba todas las ejecuciones, también las repetidas de una foto,
   y propuso que la nueva sustituyera a la antigua. Le recomendé no borrar (el registro es la
@@ -22,15 +43,10 @@ PR #13 a #19). En curso, una mejora pequeña del visor en `feat/web-ultima-ejecu
   y su CSS.
 - Comprobación: un test nuevo en `test_indice.py` (12); 626 rápidos en verde; ruff sin avisos;
   `node --check` y una prueba de humo en Node fuera del repositorio con el índice real (32
-  ejecuciones → 16 fotos; f175 con 3). Falta la revisión visual del usuario.
+  ejecuciones → 16 fotos; f175 con 3).
 
-Lo siguiente es la **fase 3 (evaluación)**, en una rama nueva. Empieza por la decisión aplazada
-de los **criterios de éxito**, que se fijan antes de ver ningún resultado (tabla de
-`progreso.md`), con lo anotado el 2026-12-10: el solape de 5b lo juzga el usuario, y hay una
-comparación pequeña con un modelo superior que no cambia el modelo del sistema.
-
-Los prompts vigentes son los del 2026-12-10 (agente visual y técnico). Se iteran, si hace falta,
-con los criterios de la fase 3, no por fotos sueltas.
+Los prompts vigentes son los del 2026-12-10 (agente visual y técnico). Solo se tocan en el
+ensayo en calibración, con su regla (`evaluacion.md`), y después se congelan.
 
 ## Cambios recientes (2026-12-10, `crewai run` y `crewai eval`)
 
@@ -548,9 +564,16 @@ queda cerrado hasta la fase 3.
    - ~~Interfaz web: visor de los informes (`feat/interfaz-web`), pedida antes de la 6.~~
      Hecha y fusionada (2026-12-08, PR #18).
    6. ~~`crewai run` y `crewai eval`.~~ Hecha (2026-12-10); C3 queda como límite declarado.
-3. **Fase 3 — evaluación:** criterios fijados antes de ver resultados, anotación del conjunto
-   de test (hojas de cálculo; sin preanotación del LLM, recomendación pendiente), ejecuciones y
-   comparación pequeña con un modelo superior.
+3. **Fase 3 — evaluación** (`feat/evaluacion`; tareas en `evaluacion.md`):
+   1. ~~Protocolo y criterios, antes de ver ningún resultado.~~ Hecho (2026-12-11).
+   2. Ensayo en calibración (como mucho una ronda de ajuste) y, en paralelo, anotación del
+      test (hojas de cálculo; el usuario anota todo, sin propuesta del LLM).
+   3. Congelar prompts, umbrales y modelo.
+   4. Test, una sola vez, y análisis automático.
+   5. Juicio de los textos de las 100 fotos (usuario).
+   6. Descriptivos: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y
+      `gemini-3.8-flash` en 20 fotos.
+   7. Resultados.
 
 ## Decisiones activas y consideraciones
 
