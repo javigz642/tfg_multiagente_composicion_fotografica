@@ -120,7 +120,8 @@ tests/             # tests de pytest (ayudas.py y conftest.py: fotos de calibrac
 web/               # visor de los informes: index.html, css/styles.css, js/ (datos.js, ui.js,
                    # app.js, views/inicio.js y views/informe.js); ver patronesSistema.md
 experimentos/      # conjunto_datos.py (selección y reparto), umbral_yolo.py,
-                   # anotar_calibracion.py (hoja de anotación, máscaras e importación) y
+                   # anotar.py (hojas de anotación de calibración y test, máscaras e importación),
+                   # ejecutar_lote.py, analizar_lote.py, determinismo.py y hoja_juicio.py (fase 3) y
                    # recalibrar.py (fiabilidad de SAM, textura mínima y escalas de lectura)
 models/            # pesos de YOLO, SAM y la CNN
 memory-bank/       # este memory bank

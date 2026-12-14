@@ -179,7 +179,7 @@ calibra con esta marca.
 **Sin «dudoso»:** todas las respuestas son sí o no, y cada foto tiene un campo de notas libres,
 solo descriptivo. Así nadie decide después qué fotos se excluyen.
 
-### Procedimiento (`experimentos/anotar_calibracion.py`)
+### Procedimiento (`experimentos/anotar.py`; antes `anotar_calibracion.py`)
 
 El usuario solo anota, en dos hojas de cálculo con las imágenes **dentro** de cada fila y
 listas desplegables; los scripts los ejecuta el asistente cuando el usuario avisa:
