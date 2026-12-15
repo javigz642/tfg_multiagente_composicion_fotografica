@@ -46,6 +46,17 @@ ACIERTOS_SUJETO_MIN = 0.70  # E3
 PRECISION_FIABLE_MIN = 0.85  # E4
 COMPLETAS_MIN = 0.95  # E9
 
+# Versiones congeladas antes de abrir el test (2026-12-15; código del sistema en el commit
+# e766974): el análisis del lote «test» falla si sus ejecuciones usaron otras.
+LOTE_CONGELADO = "test"
+VERSIONES_CONGELADAS = {
+    "modelo": "gemini/gemini-3.5-flash-lite",
+    "escalas": "2026-12-04-recalibracion",
+    "prompt_triaje": "2026-12-10",
+    "prompt_observaciones": "2026-12-10",
+    "prompt_critica": "2026-12-10",
+}
+
 Z_95 = 1.96
 ORGANIZACIONES = ("ninguno", "unico", "grupo", "varios", "patron")
 ORGANIZACIONES_CON_SUJETO = ("unico", "grupo", "varios")
@@ -89,12 +100,20 @@ def leer_ejecucion(foto: str, carpeta: Path) -> Ejecucion:
     )
 
 
-def comprobar_versiones(ejecuciones: list[Ejecucion]) -> dict[str, str]:
-    """Las versiones comunes a todas las ejecuciones. Fallo ruidoso si alguna usó otras."""
+def comprobar_versiones(
+    ejecuciones: list[Ejecucion], congeladas: dict[str, str] | None = None
+) -> dict[str, str]:
+    """Las versiones comunes a todas las ejecuciones. Fallo ruidoso si alguna usó otras o,
+    con `congeladas`, si las comunes no son esas."""
     distintas = {json.dumps(e.versiones, sort_keys=True) for e in ejecuciones}
     if len(distintas) != 1:
         raise ValueError(f"Las ejecuciones del lote no usan las mismas versiones: {distintas}")
-    return ejecuciones[0].versiones
+    versiones = ejecuciones[0].versiones
+    if congeladas is not None and versiones != congeladas:
+        raise ValueError(
+            f"Las ejecuciones usan {versiones}, no las versiones congeladas {congeladas}"
+        )
+    return versiones
 
 
 # --- Estadística ---
@@ -359,7 +378,8 @@ def analizar(lote: Lote, anotacion: Anotacion, dir_fotos: Path, contextos: dict)
     ejecuciones = {
         r.foto: leer_ejecucion(r.foto, RAIZ / r.carpeta) for r in lote.fotos if r.completa
     }
-    versiones = comprobar_versiones(list(ejecuciones.values()))
+    congeladas = VERSIONES_CONGELADAS if lote.nombre == LOTE_CONGELADO else None
+    versiones = comprobar_versiones(list(ejecuciones.values()), congeladas)
     completas = [a for a in anotacion.fotos if a.foto in ejecuciones]
 
     fotos, sujetos_e4 = [], []

@@ -7,6 +7,7 @@ import analizar_lote
 import numpy as np
 import pytest
 from analizar_lote import (
+    VERSIONES_CONGELADAS,
     MascaraCaja,
     comprobar_versiones,
     entra_en_e3,
@@ -22,6 +23,9 @@ from analizar_lote import (
 )
 from anotar import FotoAnotada, SujetoAnotado
 
+from tfg_multiagente_composicion_fotografica import agente_visual, critica
+from tfg_multiagente_composicion_fotografica.agentes import MODELO_LLM
+from tfg_multiagente_composicion_fotografica.metricas import escalas_vigentes
 from tfg_multiagente_composicion_fotografica.tools.deteccion import Caja
 from tfg_multiagente_composicion_fotografica.triaje import SujetoElegido, Sujetos, Triaje
 
@@ -243,3 +247,21 @@ def test_versiones_distintas_en_un_lote_fallan():
     assert comprobar_versiones([una, una]) == una.versiones
     with pytest.raises(ValueError, match="mismas versiones"):
         comprobar_versiones([una, otra])
+
+
+def test_versiones_distintas_de_las_congeladas_fallan():
+    una = SimpleNamespace(versiones={"prompt_triaje": "2026-12-10", "escalas": "x"})
+    assert comprobar_versiones([una], congeladas=dict(una.versiones)) == una.versiones
+    with pytest.raises(ValueError, match="congeladas"):
+        comprobar_versiones([una], congeladas={"prompt_triaje": "2026-12-05", "escalas": "x"})
+
+
+def test_las_versiones_congeladas_son_las_del_codigo():
+    """Si cambia el modelo, un prompt o las escalas, el código ya no es el congelado."""
+    assert VERSIONES_CONGELADAS == {
+        "modelo": MODELO_LLM,
+        "escalas": escalas_vigentes().version,
+        "prompt_triaje": agente_visual.prompts_vigentes().version,
+        "prompt_observaciones": agente_visual.prompts_vigentes().version,
+        "prompt_critica": critica.prompts_vigentes().version,
+    }
