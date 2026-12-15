@@ -2,12 +2,13 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-15 (tarea 3: congelación)
+**Última actualización:** 2026-12-15 (tarea 4: test ejecutado y analizado)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `docs/congelar-evaluacion` (tarea 3). Tareas 1, 2 y 2b hechas
-(`feat/ensayo-calibracion`, fusionada en `main` con el PR #22):
+**Fase 3 (evaluación)**, rama `feat/ejecutar-test` (tarea 4). Tareas 1, 2, 2b y 3 hechas
+(`feat/ensayo-calibracion` y `docs/congelar-evaluacion`, fusionadas en `main` con los PR #22 y
+#23):
 - **2b (hecha, 2026-12-14):** anotación del test en `data/anotacion_test.json`, con las dos
   hojas (`data/anotacion_test.xlsx`, `data/anotacion_mascaras_test.xlsx`) y la guía del
   2026-12-04, sin propuesta del LLM, como fija el protocolo. 100 fotos: 48 único, 26 ninguno,
@@ -21,9 +22,24 @@
   en `evaluacion.md`): la tarea 2 está hecha.
 - **3 (hecha, 2026-12-15):** congelados el modelo, los dos prompts (2026-12-10), las escalas
   (2026-12-04-recalibracion) y el código del sistema (commit `e766974`); tabla en
-  `evaluacion.md` («Congelación»). Siguen los commits del usuario, la fusión y la **tarea 4**
-  (el test, una sola vez, con permiso del usuario para el gasto: ≈ 0,42 USD). Antes de
-  lanzarla, `git diff e766974 -- src pyproject.toml uv.lock` debe salir vacío.
+  `evaluacion.md` («Congelación»).
+- **4 (hecha, 2026-12-15):** test ejecutado una sola vez, con el permiso del usuario, y
+  analizado. Se cumplen todos los criterios automáticos: E1 κ 0,90, E2 κ 0,96, E3 0,95,
+  E4 0,91, E9 99 de 100 completas y 100 de 100 deterministas. Coste: 0,37 USD. Detalle en
+  `evaluacion.md` («Resultados»). Siguen los commits del usuario y la **tarea 5**: la hoja de
+  juicio de los textos de las 99 fotos completas (`hoja_juicio.py crear test`), que juzga el
+  usuario.
+
+## Cambios recientes (2026-12-15, test)
+
+- Antes de lanzarlo: `git diff e766974 -- src pyproject.toml uv.lock` sale vacío; la rama está
+  en `main` con los PR #22 y #23.
+- `ejecutar_lote.py test test`: 100 fotos, 99 completas, sin relanzamientos por la API. Falla
+  f087, con el triaje en «grupo» y una sola caja en los 3 intentos, como f188 en el ensayo.
+- `determinismo.py test` (100 de 100 idénticas) y `analizar_lote.py test`, lanzados **después**
+  del lote: escriben en la misma `outputs/verificacion/` de la que el Flow copia las imágenes de
+  cada ejecución, y lanzados a la vez podrían cruzar una imagen.
+- Solo se han mirado las cifras del análisis, ni las fotos ni los textos del test.
 
 ## Cambios recientes (2026-12-15, congelación)
 
@@ -621,7 +637,7 @@ queda cerrado hasta la fase 3.
       test (hojas de cálculo; el usuario anota todo, sin propuesta del LLM).~~ Hechos
       (2026-12-13 a 2026-12-15, PR #22); sin ronda de ajuste.
    3. ~~Congelar prompts, umbrales y modelo.~~ Hecho (2026-12-15).
-   4. Test, una sola vez, y análisis automático.
+   4. ~~Test, una sola vez, y análisis automático.~~ Hecho (2026-12-15).
    5. Juicio de los textos de las 100 fotos (usuario).
    6. Descriptivos: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y
       `gemini-3.8-flash` en 20 fotos.
