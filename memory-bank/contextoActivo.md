@@ -2,19 +2,23 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-13 (hojas del test y scripts del ensayo)
+**Última actualización:** 2026-12-15 (hoja de juicio probada; tarea 2 hecha)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `feat/ensayo-calibracion`. Tareas 2 y 2b en curso:
-- **2b:** la hoja de sujetos del test está creada (`data/anotacion_test.xlsx`) y **el usuario
-  la está anotando**. Cuando avise: `uv run python experimentos/anotar.py segmentar test`
-  (valida y crea la hoja de máscaras), segunda pasada del usuario e `importar test`.
+**Fase 3 (evaluación)**, rama `feat/ensayo-calibracion`. Tarea 2b hecha; tarea 2 en curso:
+- **2b (hecha, 2026-12-14):** anotación del test en `data/anotacion_test.json`, con las dos
+  hojas (`data/anotacion_test.xlsx`, `data/anotacion_mascaras_test.xlsx`) y la guía del
+  2026-12-04, sin propuesta del LLM, como fija el protocolo. 100 fotos: 48 único, 26 ninguno,
+  10 varios, 9 grupo y 7 patrón; perspectiva sí en 24; 78 sujetos (10 sin caja); 61 de 68
+  máscaras correctas. La hoja de máscaras lleva una columna `notas` añadida a mano con el
+  motivo de cada «no» (contorno que incluye zona de la caja o reflejos, partes del sujeto
+  que faltan); `importar` no la lee: queda solo en la hoja (decisión del usuario).
 - **2:** ensayo ejecutado (con permiso del usuario) y analizado: todos los criterios
-  automáticos cumplen (resultado en `evaluacion.md`, «Resultado del ensayo»). Pendiente: el
-  usuario prueba la hoja de juicio (`data/juicio_ensayo.xlsx`, 5 fotos; después
-  `hoja_juicio.py leer ensayo`) y decide la ronda de ajuste (recomendación: no hacerla y
-  congelar los prompts del 2026-12-10). Después, la tarea 3 (congelar).
+  automáticos cumplen (resultado en `evaluacion.md`, «Resultado del ensayo»). **Sin ronda de
+  ajuste** (decisión del usuario, 2026-12-14). Hoja de juicio probada (2026-12-15; resultado
+  en `evaluacion.md`): la tarea 2 está hecha. Siguen los commits del usuario y la tarea 3 (congelar los prompts del 2026-12-10, las escalas, el modelo y el
+  commit).
 
 ## Cambios recientes (2026-12-13, hojas del test y scripts del ensayo)
 

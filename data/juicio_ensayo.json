@@ -1,0 +1,184 @@
+{
+  "E5_respeta_lectura": {
+    "n": 13,
+    "aciertos": 13,
+    "valor": 1.0,
+    "intervalo": [
+      0.7718981569447083,
+      1.0
+    ],
+    "cumple": true
+  },
+  "E6_solo_medido": {
+    "n": 13,
+    "aciertos": 13,
+    "valor": 1.0,
+    "intervalo": [
+      0.7718981569447083,
+      1.0
+    ],
+    "cumple": true
+  },
+  "E7_toca_regla_medida": {
+    "n": 10,
+    "aciertos": 2,
+    "valor": 0.2,
+    "intervalo": [
+      0.056680947980693314,
+      0.5098431532792765
+    ],
+    "cumple": false
+  },
+  "E8_se_ve": {
+    "n": 10,
+    "aciertos": 8,
+    "valor": 0.8,
+    "intervalo": [
+      0.49015684672072335,
+      0.9433190520193067
+    ],
+    "cumple": true
+  },
+  "parrafos": [
+    {
+      "foto": "f032",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f032",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f076",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f076",
+      "notas": "Redacción un poco torpe («es medio») y etiqueta de esquema_cromatico repetida, pero el contenido coincide con lecturas y detalle.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f076",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f125",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f125",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f125",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f129",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f129",
+      "notas": "Concordancias raras («es algo desplazado»)",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f167",
+      "notas": "«muestra un sin recorte» es agramatical, pero no altera la lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f167",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f167",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    }
+  ],
+  "observaciones": [
+    {
+      "foto": "f032",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f032",
+      "notas": "La dirección y suavidad de la luz están permitidas, pero «sin generar sombras demasiado agresivas» habla de lo marcadas que son las sombras (contraste).",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f076",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f076",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f125",
+      "notas": "No es cenital: es un picado oblicuo o picado; se ven el monitor y el lateral de los objetos. «Cenital» describe mal el punto de vista.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f125",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f129",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f129",
+      "notas": "El cielo no está «cubierto de nubes»: es azul con nubes pequeñas y dispersas. Además omite el árbol como plano intermedio.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f167",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f167",
+      "notas": "Luz suave y difusa con sombras proyectadas a ambos lados: se ve. Pero «sombras sutiles» y «sin brillos molestos» hablan de lo marcadas que son las sombras y de recortes de luces, que ya se miden.",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    }
+  ]
+}

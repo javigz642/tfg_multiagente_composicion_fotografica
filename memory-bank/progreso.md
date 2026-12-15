@@ -7,7 +7,7 @@
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **Hecha** (2026-12-10). `crewai run` analiza una foto de principio a fin; `crewai eval` se ejecutó con criterios fijados antes: pasan C1, C2, C4 y las comprobaciones, **C3 no** en f175 (límite declarado, decisión del usuario; ver «Evolución de las decisiones») |
-| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); hojas del test creadas y ensayo en calibración ejecutado (2026-12-13) |
+| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15) |
 | 4 | Memoria | — | Pendiente |
 
 ## Qué funciona
@@ -107,9 +107,10 @@
 ## Qué falta
 
 Fase 2 hecha (2026-12-10). Fase 3 en curso: protocolo aprobado el 2026-12-11
-(`evaluacion.md`). El 2026-12-13, hoja de sujetos del test creada (el usuario anota) y scripts
-del ensayo escritos y el ensayo ejecutado: los criterios automáticos cumplen (`evaluacion.md`);
-faltan la prueba de la hoja de juicio y la decisión sobre la ronda de ajuste.
+(`evaluacion.md`). El 2026-12-13, scripts del ensayo escritos y el ensayo ejecutado: los criterios automáticos
+cumplen (`evaluacion.md`). El 2026-12-14, anotación del test terminada
+(`data/anotacion_test.json`) y decidido no hacer la ronda de ajuste. El 2026-12-15, hoja de
+juicio probada en 5 fotos: la tarea 2 está hecha.
 Siguen la congelación, el test, el juicio de los textos y los descriptivos. Después, la fase 4
 (memoria).
 
@@ -223,4 +224,5 @@ OpenCV).
 | 2026-12-11 | Modelo superior para la comparación pequeña: `gemini-3.8-flash` (el Flash más capaz y estable; los Gemini 4 cuestan de 5 a 13 veces más en la entrada y el Pro está en preview). 20 fotos de test sorteadas, mismos prompts; «mejor» definido antes (mejora en 2 de 5 medidas sin empeorar ninguna). Si es mejor, va a trabajo futuro. Su tarifa sube el 2027-01-01 |
 | 2026-12-11 | Fuera de la evaluación: fotos degradadas, segundo anotador, estudio de percepción de las lecturas, estudio con fotógrafos aficionados y pruebas de significación entre modelos (trabajo futuro o límite declarado). La anotación del test la hace el usuario entera, sin propuesta del LLM |
 | 2026-12-13 | Anotación del test: `anotar_calibracion.py` pasa a `anotar.py` con el conjunto como argumento; a petición del usuario, las columnas de cajas llevan un desplegable con «sin caja» y las cajas de cada foto (otro valor solo avisa, por los grupos). Scripts de la tarea 2: `ejecutar_lote.py`, `analizar_lote.py`, `determinismo.py` y `hoja_juicio.py` (detalle en `evaluacion.md`, «Ficheros») |
+| 2026-12-14 | Ensayo en calibración: **sin ronda de ajuste** (decisión del usuario). Los errores que se repiten en 3 o más fotos (textura leída como patrón, el conjunto leído como grupo sin caja) caen en fronteras que deja abiertas la guía de anotación, y corregirlos en el prompt sería cambiarla. Se congelan los prompts del 2026-12-10. Anotación del test terminada; las notas de la hoja de máscaras (motivo de cada «no») quedan solo en la hoja, no pasan al JSON |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

@@ -220,9 +220,18 @@ Lote `ensayo` (`data/lote_ensayo.json`, `data/analisis_ensayo.json`,
     fachada; motivos distintos). Por debajo de 3: grupo ↔ varios (f033, f044) y sueltos.
   - Las fronteras textura/repetición y conjunto/varios las deja abiertas la propia guía:
     corregirlas en el prompt sería cambiar la guía, y el protocolo no lo permite.
-- **Ronda de ajuste:** pendiente de la decisión del usuario (recomendación: no hacerla).
+- **Ronda de ajuste: no se hace** (decisión del usuario, 2026-12-14). Ningún error que se
+  repita en 3 o más fotos se puede corregir con una regla general sin cambiar la guía de
+  anotación. Se congelan los prompts del 2026-12-10.
 - Hoja de juicio de prueba: `data/juicio_ensayo.xlsx` (f032, f076, f125, f129 y f167; 13
-  párrafos y 10 observaciones).
+  párrafos y 10 observaciones), juzgada por el usuario y leída el 2026-12-15
+  (`data/juicio_ensayo.json`). Solo prueba la hoja y el script; con n = 10 no dice nada del
+  test. E5 13 de 13, E6 13 de 13, E7 2 de 10 (0,20, por encima del 0,15: f032 y f167 hablan
+  de lo marcadas que son las sombras dentro del aspecto «luz») y E8 8 de 10 (f125, «cenital»
+  en un picado; f129, «cielo cubierto» con nubes dispersas). En las notas, la crítica mete
+  a veces la etiqueta tal cual en la frase y queda agramatical («muestra un sin recorte», «es
+  algo desplazado»), sin cambiar la lectura. No se toca nada: la ronda de ajuste ya se
+  descartó y no sale de las 5 fotos ninguna regla general.
 
 ## Congelación (tarea 3)
 
