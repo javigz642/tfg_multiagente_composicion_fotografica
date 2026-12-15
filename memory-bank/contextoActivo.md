@@ -2,11 +2,12 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-15 (hoja de juicio probada; tarea 2 hecha)
+**Última actualización:** 2026-12-15 (tarea 3: congelación)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `feat/ensayo-calibracion`. Tarea 2b hecha; tarea 2 en curso:
+**Fase 3 (evaluación)**, rama `docs/congelar-evaluacion` (tarea 3). Tareas 1, 2 y 2b hechas
+(`feat/ensayo-calibracion`, fusionada en `main` con el PR #22):
 - **2b (hecha, 2026-12-14):** anotación del test en `data/anotacion_test.json`, con las dos
   hojas (`data/anotacion_test.xlsx`, `data/anotacion_mascaras_test.xlsx`) y la guía del
   2026-12-04, sin propuesta del LLM, como fija el protocolo. 100 fotos: 48 único, 26 ninguno,
@@ -17,8 +18,26 @@
 - **2:** ensayo ejecutado (con permiso del usuario) y analizado: todos los criterios
   automáticos cumplen (resultado en `evaluacion.md`, «Resultado del ensayo»). **Sin ronda de
   ajuste** (decisión del usuario, 2026-12-14). Hoja de juicio probada (2026-12-15; resultado
-  en `evaluacion.md`): la tarea 2 está hecha. Siguen los commits del usuario y la tarea 3 (congelar los prompts del 2026-12-10, las escalas, el modelo y el
-  commit).
+  en `evaluacion.md`): la tarea 2 está hecha.
+- **3 (hecha, 2026-12-15):** congelados el modelo, los dos prompts (2026-12-10), las escalas
+  (2026-12-04-recalibracion) y el código del sistema (commit `e766974`); tabla en
+  `evaluacion.md` («Congelación»). Siguen los commits del usuario, la fusión y la **tarea 4**
+  (el test, una sola vez, con permiso del usuario para el gasto: ≈ 0,42 USD). Antes de
+  lanzarla, `git diff e766974 -- src pyproject.toml uv.lock` debe salir vacío.
+
+## Cambios recientes (2026-12-15, congelación)
+
+- El usuario preguntó para qué sirve congelar: se le explicó que es un compromiso escrito,
+  no un bloqueo (el sistema se sigue ejecutando y D9 prueba otro modelo); lo que no se hace
+  es cambiar algo y repetir el test.
+- `analizar_lote.py`: `VERSIONES_CONGELADAS` y `LOTE_CONGELADO`; `comprobar_versiones` acepta
+  las congeladas y, en el lote `test`, falla si las ejecuciones usaron otras. Corrige un
+  defecto: antes solo comprobaba que todas usaran las mismas. Dos tests nuevos (uno compara
+  la tabla con el modelo, los prompts y las escalas del código). 682 rápidos en verde; ruff
+  sin avisos.
+- Confirmado por el usuario: la hoja de juicio añade a cada cita su «qué mide». Anotado, con
+  el defecto anterior, en «Cambios al protocolo» de `evaluacion.md`.
+- MD5 de los pesos de YOLO, SAM y la CNN comprobados: iguales a los de `contextoTecnico.md`.
 
 ## Cambios recientes (2026-12-13, hojas del test y scripts del ensayo)
 
@@ -43,8 +62,6 @@
 - Ensayo de E9 (determinismo), sin coste: `determinismo.py calibracion` da **100 de 100 fotos
   con informes idénticos** en las seis herramientas, con los sujetos de la anotación
   (`data/determinismo_calibracion.json`).
-- Pendiente de confirmar con el usuario: la hoja de juicio añade a cada cita su «qué mide»
-  (el protocolo pedía lectura y detalle); no cambia ningún criterio.
 
 ## Cambios recientes (2026-12-11, protocolo de la fase 3)
 
@@ -600,9 +617,10 @@ queda cerrado hasta la fase 3.
    6. ~~`crewai run` y `crewai eval`.~~ Hecha (2026-12-10); C3 queda como límite declarado.
 3. **Fase 3 — evaluación** (`feat/evaluacion`; tareas en `evaluacion.md`):
    1. ~~Protocolo y criterios, antes de ver ningún resultado.~~ Hecho (2026-12-11).
-   2. Ensayo en calibración (como mucho una ronda de ajuste) y, en paralelo, anotación del
-      test (hojas de cálculo; el usuario anota todo, sin propuesta del LLM).
-   3. Congelar prompts, umbrales y modelo.
+   2. ~~Ensayo en calibración (como mucho una ronda de ajuste) y, en paralelo, anotación del
+      test (hojas de cálculo; el usuario anota todo, sin propuesta del LLM).~~ Hechos
+      (2026-12-13 a 2026-12-15, PR #22); sin ronda de ajuste.
+   3. ~~Congelar prompts, umbrales y modelo.~~ Hecho (2026-12-15).
    4. Test, una sola vez, y análisis automático.
    5. Juicio de los textos de las 100 fotos (usuario).
    6. Descriptivos: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y

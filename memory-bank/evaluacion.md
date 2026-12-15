@@ -240,6 +240,29 @@ escalas, el modelo y el commit. El análisis comprueba que todas las ejecuciones
 usaron (cada `registro.json` guarda la versión de cada prompt y de las escalas): si alguna no,
 falla.
 
+**Congelado el 2026-12-15** (aprobado por el usuario), antes de abrir el test:
+
+| Qué | Versión |
+|---|---|
+| Modelo | `gemini/gemini-3.5-flash-lite` (`MODELO_LLM`) |
+| Prompt del agente visual (triaje y observaciones) | `2026-12-10` |
+| Prompt del agente técnico (crítica) | `2026-12-10` |
+| Escalas de lectura | `2026-12-04-recalibracion` |
+| Código del sistema | commit `e766974` (fusión del PR #22 en `main`): herramientas y sus umbrales, `parametros/`, pesos de la CNN y `uv.lock` |
+| Pesos de YOLO y SAM (no versionados) | MD5 de `contextoTecnico.md`, comprobados el 2026-12-15 |
+
+- Son las mismas versiones con las que se hizo el ensayo (`data/analisis_ensayo.json`).
+- `analizar_lote.py` guarda la tabla en `VERSIONES_CONGELADAS` y, en el lote `test`, falla si
+  las versiones comunes de las ejecuciones no son esas (antes solo comprobaba que todas
+  usaran las mismas). Un test comprueba que la tabla coincide con el código vigente: si
+  cambia el modelo, un prompt o las escalas, falla.
+- Después de `e766974` solo cambian los scripts de `experimentos/`, sus tests y el memory
+  bank. Antes de la tarea 4, `git diff e766974 -- src pyproject.toml uv.lock` debe salir
+  vacío.
+- **Qué permite y qué no:** el sistema se puede seguir ejecutando y se pueden probar otros
+  modelos (D9 va en su propio lote). Lo que no se hace es cambiar algo y repetir el test: un
+  cambio posterior es otra versión, y sus resultados sobre el test no son la evaluación.
+
 ## Ficheros
 
 - Anotación del test: `data/cajas_test.json`, las dos hojas (`data/anotacion_test.xlsx` y
@@ -254,7 +277,7 @@ falla.
   |---|---|---|
   | `anotar.py <orden> <conjunto>` | Hojas de anotación (`preparar`, `segmentar`, `importar`); antes `anotar_calibracion.py` | `cajas_*`, hojas y `anotacion_*.json` |
   | `ejecutar_lote.py <conjunto> <lote>` | El Flow foto a foto, en orden de nombre; se retoma si se corta; error de la API → un relanzamiento y, si se repite, se detiene | `data/lote_<lote>.json` (carpeta de cada ejecución y fallos) |
-  | `analizar_lote.py <lote>` | E1–E4, ejecuciones completas de E9 y D1–D5 frente a la anotación; falla si las ejecuciones no usan las mismas versiones | `data/analisis_<lote>.json` |
+  | `analizar_lote.py <lote>` | E1–E4, ejecuciones completas de E9 y D1–D5 frente a la anotación; falla si las ejecuciones no usan las mismas versiones y, en el lote `test`, si no son las congeladas | `data/analisis_<lote>.json` |
   | `determinismo.py <conjunto>` | Cada herramienta dos veces por foto, con los sujetos de la anotación (E9) | `data/determinismo_<conjunto>.json` |
   | `hoja_juicio.py crear <lote> [n]` y `leer <lote>` | Hoja de E5–E8 (pestañas de párrafos y de observaciones, desplegables de sí o no) y su lectura | `data/juicio_<lote>.xlsx` y `.json` |
 
@@ -292,7 +315,10 @@ falla.
 
 ## Cambios al protocolo
 
-Ninguno.
+| Fecha | Cambio | Motivo |
+|---|---|---|
+| 2026-12-15 | La hoja de juicio añade a cada cita su «qué mide», además de la lectura y el detalle (guía del juicio, «Hoja») | Sin saber qué se midió, una lectura como «centrado» o «moderado» no basta para juzgar C1. No cambia ningún criterio; aprobado por el usuario antes de abrir el test |
+| 2026-12-15 | El análisis del lote `test` comprueba que las ejecuciones usan las versiones congeladas, no solo que todas usan las mismas | Corrige un defecto: el script no hacía lo que pedía «Congelación» |
 
 ## Resultados
 
