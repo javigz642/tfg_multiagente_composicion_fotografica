@@ -7,7 +7,7 @@
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **Hecha** (2026-12-10). `crewai run` analiza una foto de principio a fin; `crewai eval` se ejecutó con criterios fijados antes: pasan C1, C2, C4 y las comprobaciones, **C3 no** en f175 (límite declarado, decisión del usuario; ver «Evolución de las decisiones») |
-| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15) |
+| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación (2026-12-15) |
 | 4 | Memoria | — | Pendiente |
 
 ## Qué funciona
@@ -93,11 +93,11 @@
   máscaras, la textura mínima y las escalas de lectura con el método aprobado antes de mirar
   los datos (`metricas.md`). Escribe `parametros/escalas_lectura.json` (ya no provisional) y
   `data/recalibracion.json` (medidas y decisiones).
-- `uv run pytest`: 680 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
+- `uv run pytest`: 682 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
   del conjunto de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37
   de contexto, 10 de detección, 72 de sujetos, 63 de la anotación, 27 de la recalibración,
   59 del triaje, 34 de consolidar, 10 de las piezas comunes de los agentes, 39 de la
-  crítica, 29 de las observaciones, 31 del informe, 12 del índice de la web, 18 del lote, 22 del análisis y 11 de la hoja de juicio y el determinismo). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
+  crítica, 29 de las observaciones, 31 del informe, 12 del índice de la web, 18 del lote, 24 del análisis y 11 de la hoja de juicio y el determinismo). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
   y 3 de las observaciones con Gemini (cuestan dinero).
   `uv run pytest -m integracion`: 640 en verde y 60 saltados (el de grupo en las fotos con
   menos de 2 cajas), en luz y tono, líneas, saliencia, contexto, detección y sujetos sobre las
@@ -110,8 +110,8 @@ Fase 2 hecha (2026-12-10). Fase 3 en curso: protocolo aprobado el 2026-12-11
 (`evaluacion.md`). El 2026-12-13, scripts del ensayo escritos y el ensayo ejecutado: los criterios automáticos
 cumplen (`evaluacion.md`). El 2026-12-14, anotación del test terminada
 (`data/anotacion_test.json`) y decidido no hacer la ronda de ajuste. El 2026-12-15, hoja de
-juicio probada en 5 fotos: la tarea 2 está hecha.
-Siguen la congelación, el test, el juicio de los textos y los descriptivos. Después, la fase 4
+juicio probada en 5 fotos: la tarea 2 está hecha. El mismo día, congelación (tarea 3).
+Siguen el test, el juicio de los textos y los descriptivos. Después, la fase 4
 (memoria).
 
 ## Decisiones aplazadas (no olvidar)
@@ -225,4 +225,5 @@ OpenCV).
 | 2026-12-11 | Fuera de la evaluación: fotos degradadas, segundo anotador, estudio de percepción de las lecturas, estudio con fotógrafos aficionados y pruebas de significación entre modelos (trabajo futuro o límite declarado). La anotación del test la hace el usuario entera, sin propuesta del LLM |
 | 2026-12-13 | Anotación del test: `anotar_calibracion.py` pasa a `anotar.py` con el conjunto como argumento; a petición del usuario, las columnas de cajas llevan un desplegable con «sin caja» y las cajas de cada foto (otro valor solo avisa, por los grupos). Scripts de la tarea 2: `ejecutar_lote.py`, `analizar_lote.py`, `determinismo.py` y `hoja_juicio.py` (detalle en `evaluacion.md`, «Ficheros») |
 | 2026-12-14 | Ensayo en calibración: **sin ronda de ajuste** (decisión del usuario). Los errores que se repiten en 3 o más fotos (textura leída como patrón, el conjunto leído como grupo sin caja) caen en fronteras que deja abiertas la guía de anotación, y corregirlos en el prompt sería cambiarla. Se congelan los prompts del 2026-12-10. Anotación del test terminada; las notas de la hoja de máscaras (motivo de cada «no») quedan solo en la hoja, no pasan al JSON |
+| 2026-12-15 | **Congelación** (tarea 3, aprobada por el usuario): modelo `gemini-3.5-flash-lite`, prompts del 2026-12-10, escalas `2026-12-04-recalibracion` y código del sistema en el commit `e766974` (`evaluacion.md`, «Congelación»). `analizar_lote.py` falla en el lote `test` si las ejecuciones no usan esas versiones (corrige un defecto: solo comprobaba que fueran las mismas entre sí). El usuario aprueba que la hoja de juicio añada el «qué mide» de cada cita (anotado en «Cambios al protocolo»). Congelar no impide ejecutar el sistema ni probar otros modelos: impide cambiar algo y repetir el test |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |
