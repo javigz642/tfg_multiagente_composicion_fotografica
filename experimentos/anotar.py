@@ -1,11 +1,12 @@
-"""Anotación de calibración: hojas de cálculo con las imágenes, máscaras de SAM e importación.
+"""Anotación de un conjunto de fotos: hojas de cálculo con las imágenes, máscaras e importación.
 
-Pasos (desde la raíz del proyecto):
-    uv run python experimentos/anotar_calibracion.py preparar    # cajas de YOLO y hoja de sujetos
-    # primera pasada en data/anotacion_calibracion.xlsx: organización, perspectiva y sujetos
-    uv run python experimentos/anotar_calibracion.py segmentar   # valida y crea la hoja de máscaras
-    # segunda pasada en data/anotacion_mascaras.xlsx: máscara correcta de cada sujeto con caja
-    uv run python experimentos/anotar_calibracion.py importar    # valida todo y escribe el JSON
+Sirve para los dos conjuntos, calibración y test, con los mismos pasos (desde la raíz del
+proyecto; `test` puede cambiarse por `calibracion`):
+    uv run python experimentos/anotar.py preparar test    # cajas de YOLO y hoja de sujetos
+    # primera pasada en data/anotacion_test.xlsx: organización, perspectiva y sujetos
+    uv run python experimentos/anotar.py segmentar test   # valida y crea la hoja de máscaras
+    # segunda pasada en data/anotacion_mascaras_test.xlsx: máscara correcta de cada sujeto
+    uv run python experimentos/anotar.py importar test    # valida todo y escribe el JSON
 
 Cada hoja lleva las imágenes dentro de sus filas: solo hay que mirar y anotar. Ningún script
 escribe en una hoja después de crearla (son la anotación en bruto), y ninguno sobrescribe una
@@ -48,11 +49,33 @@ from tfg_multiagente_composicion_fotografica.tools.verificacion import CapaVerif
 
 RAIZ = Path(__file__).resolve().parents[1]
 DIR_DATOS = RAIZ / "data"
-DIR_CALIBRACION = DIR_DATOS / "calibracion"
-FICHERO_CAJAS = DIR_DATOS / "cajas_calibracion.json"
-FICHERO_HOJA = DIR_DATOS / "anotacion_calibracion.xlsx"
-FICHERO_MASCARAS = DIR_DATOS / "anotacion_mascaras.xlsx"
-FICHERO_ANOTACION = DIR_DATOS / "anotacion_calibracion.json"
+
+
+class Conjunto(NamedTuple):
+    """Las fotos de un conjunto y los ficheros de su anotación."""
+
+    fotos: Path  # carpeta con las fotos fNNN.jpg
+    cajas: Path  # detección de YOLO congelada al preparar la hoja
+    hoja: Path  # hoja de sujetos (primera pasada)
+    mascaras: Path  # hoja de máscaras (segunda pasada)
+    anotacion: Path  # anotación validada, la que leen los experimentos
+
+
+CALIBRACION = Conjunto(
+    fotos=DIR_DATOS / "calibracion",
+    cajas=DIR_DATOS / "cajas_calibracion.json",
+    hoja=DIR_DATOS / "anotacion_calibracion.xlsx",
+    mascaras=DIR_DATOS / "anotacion_mascaras.xlsx",
+    anotacion=DIR_DATOS / "anotacion_calibracion.json",
+)
+TEST = Conjunto(
+    fotos=DIR_DATOS / "test",
+    cajas=DIR_DATOS / "cajas_test.json",
+    hoja=DIR_DATOS / "anotacion_test.xlsx",
+    mascaras=DIR_DATOS / "anotacion_mascaras_test.xlsx",
+    anotacion=DIR_DATOS / "anotacion_test.json",
+)
+CONJUNTOS = {"calibracion": CALIBRACION, "test": TEST}
 
 FECHA_GUIA = "2026-12-04"  # versión de la guía de anotación con la que se anota
 
@@ -94,7 +117,7 @@ class ImagenHoja(NamedTuple):
 # --- Modelos de los ficheros JSON ---
 
 
-class CajasCalibracion(BaseModel):
+class CajasDetectadas(BaseModel):
     """La detección de YOLO de cada foto, congelada al preparar la hoja.
 
     Los números de caja que se anotan se refieren a esta detección, no a la que daría YOLO más
@@ -120,7 +143,7 @@ class FotoAnotada(BaseModel):
     notas: str
 
 
-class AnotacionCalibracion(BaseModel):
+class Anotacion(BaseModel):
     guia: str  # fecha de la guía de anotación (memory-bank/conjuntoDatos.md)
     anotador: str
     confianza_min: float  # umbral de YOLO de las cajas entre las que se eligió
@@ -291,7 +314,7 @@ def construir_foto(foto: str, fila: dict, cajas: list[Caja]) -> FotoAnotada:
 
 
 def leer_primera_pasada(
-    cajas: CajasCalibracion, filas: dict[str, dict]
+    cajas: CajasDetectadas, filas: dict[str, dict]
 ) -> tuple[list[FotoAnotada], list[str]]:
     """Las fotos anotadas en la hoja de sujetos y los errores (incluidas las sin anotar)."""
     anotadas, errores = [], []
@@ -354,15 +377,14 @@ def a_jpeg(img_bgr: np.ndarray) -> ImagenHoja:
     return ImagenHoja(datos.tobytes(), ancho, alto)
 
 
-def imagenes_mascaras(foto: str, sujetos: list[list[Caja]]) -> list[ImagenHoja | None]:
+def imagenes_mascaras(ruta: Path, sujetos: list[list[Caja]]) -> list[ImagenHoja | None]:
     """Una imagen por sujeto con caja (None si no tiene): sus cajas y el contorno de su máscara.
 
     Es la imagen con la que se marca «máscara correcta». No lleva el score ni la fiabilidad que
-    calcula el sistema: son justo lo que se calibra con esa marca. En un grupo se dibuja el
-    contorno de la unión, que es lo que se juzga. Se guarda también en
+    calcula el sistema: son justo lo que se calibra (y en el test, se comprueba) con esa marca.
+    En un grupo se dibuja el contorno de la unión, que es lo que se juzga. Se guarda también en
     outputs/verificacion/anotacion/, para verla a tamaño completo.
     """
-    ruta = DIR_CALIBRACION / f"{foto}.jpg"
     trabajo = reescalar(cargar_imagen(ruta))
     alto, ancho = trabajo.shape[:2]
     cajas_px = [[a_pixeles(caja, ancho, alto) for caja in cajas] for cajas in sujetos]
@@ -437,8 +459,37 @@ def desplegable(hoja, columnas: list[str], nombres: list[str], opciones: tuple[s
         validacion.add(f"{letra}2:{letra}{max(hoja.max_row, 2)}")
 
 
+def desplegable_cajas(hoja, filas_por_n_cajas: dict[int, list[int]]) -> None:
+    """Lista desplegable en las columnas de cajas: «sin caja» y los números de cada foto.
+
+    `filas_por_n_cajas` da, por número de cajas de la foto, las filas de la hoja con ese
+    número: así cada foto solo ofrece sus cajas. Otro valor no se rechaza, solo da un aviso,
+    porque un grupo lleva varios números separados por comas («2,5»). La comprobación de
+    verdad la hace `segmentar`.
+    """
+    columnas = [COLUMNAS.index(f"s{n}_cajas") + 1 for n in range(1, MAX_SUJETOS + 1)]
+    for n_cajas, filas in filas_por_n_cajas.items():
+        opciones = [SIN_CAJA] + [str(numero) for numero in range(1, n_cajas + 1)]
+        validacion = DataValidation(
+            type="list",
+            formula1=f'"{",".join(opciones)}"',
+            allow_blank=True,
+            showErrorMessage=True,
+            errorStyle="warning",
+        )
+        validacion.errorTitle = "Varias cajas"
+        validacion.error = (
+            "Solo un grupo lleva varias cajas, separadas por comas («2,5»). "
+            "Si es un grupo, acepta; si no, elige una opción de la lista."
+        )
+        hoja.add_data_validation(validacion)
+        for fila in filas:
+            for columna in columnas:
+                validacion.add(hoja.cell(fila, columna).coordinate)
+
+
 def crear_hoja(
-    cajas: CajasCalibracion, imagenes: dict[str, tuple[ImagenHoja, ImagenHoja]], ruta: Path
+    cajas: CajasDetectadas, imagenes: dict[str, tuple[ImagenHoja, ImagenHoja]], ruta: Path
 ) -> None:
     """La hoja de sujetos vacía: una fila por foto, con la foto limpia y la de las cajas.
 
@@ -446,6 +497,7 @@ def crear_hoja(
     formato de texto, para que la hoja no convierta «2,5» en el número 2,5.
     """
     libro, hoja = nueva_hoja("Sujetos", COLUMNAS)
+    filas_por_n_cajas = {}
     for foto, cajas_foto in cajas.fotos.items():
         hoja.append([foto] + [None] * (len(COLUMNAS) - 1))
         fila = hoja.max_row
@@ -455,7 +507,9 @@ def crear_hoja(
         hoja.cell(fila, COLUMNAS.index("n_cajas") + 1, len(cajas_foto))
         for n in range(1, MAX_SUJETOS + 1):
             hoja.cell(fila, COLUMNAS.index(f"s{n}_cajas") + 1).number_format = "@"
+        filas_por_n_cajas.setdefault(len(cajas_foto), []).append(fila)
 
+    desplegable_cajas(hoja, filas_por_n_cajas)
     desplegable(hoja, COLUMNAS, ["organizacion"], ORGANIZACIONES)
     desplegable(hoja, COLUMNAS, ["perspectiva"], SI_NO)
     desplegable(hoja, COLUMNAS, [f"s{n}_papel" for n in range(1, MAX_SUJETOS + 1)], PAPELES)
@@ -501,12 +555,12 @@ def leer_filas(ruta: Path, columnas: list[str]) -> list[dict]:
     return resultado
 
 
-def leer_hoja(ruta: Path = FICHERO_HOJA) -> dict[str, dict]:
+def leer_hoja(ruta: Path) -> dict[str, dict]:
     """Las filas de la hoja de sujetos, por foto."""
     return {texto_celda(f["foto"]): f for f in leer_filas(ruta, COLUMNAS)}
 
 
-def leer_hoja_mascaras(ruta: Path = FICHERO_MASCARAS) -> dict[tuple, dict]:
+def leer_hoja_mascaras(ruta: Path) -> dict[tuple, dict]:
     """Las filas de la hoja de máscaras, por (foto, sujeto)."""
     return {
         (texto_celda(f["foto"]), texto_celda(f["sujeto"])): f
@@ -514,22 +568,29 @@ def leer_hoja_mascaras(ruta: Path = FICHERO_MASCARAS) -> dict[tuple, dict]:
     }
 
 
-def leer_cajas_calibracion(ruta: Path = FICHERO_CAJAS) -> CajasCalibracion:
+def leer_cajas(ruta: Path) -> CajasDetectadas:
     if not ruta.is_file():
         sys.exit(f"No existe {ruta}: lanza antes `preparar`.")
-    return CajasCalibracion.model_validate_json(ruta.read_text(encoding="utf-8"))
+    return CajasDetectadas.model_validate_json(ruta.read_text(encoding="utf-8"))
+
+
+def leer_anotacion(conjunto: Conjunto) -> Anotacion:
+    """La anotación validada de un conjunto (la que escribe `importar`)."""
+    if not conjunto.anotacion.is_file():
+        sys.exit(f"No existe {conjunto.anotacion}: falta importar la anotación.")
+    return Anotacion.model_validate_json(conjunto.anotacion.read_text(encoding="utf-8"))
 
 
 # --- Órdenes ---
 
 
-def preparar() -> None:
-    """Detecta las cajas de las fotos de calibración y crea la hoja de sujetos vacía."""
-    if FICHERO_HOJA.exists():
-        sys.exit(f"{FICHERO_HOJA} ya existe: no se sobrescribe una anotación.")
-    fotos = sorted(DIR_CALIBRACION.glob("f*.jpg"))
+def preparar(conjunto: Conjunto) -> None:
+    """Detecta las cajas de las fotos del conjunto y crea la hoja de sujetos vacía."""
+    if conjunto.hoja.exists():
+        sys.exit(f"{conjunto.hoja} ya existe: no se sobrescribe una anotación.")
+    fotos = sorted(conjunto.fotos.glob("f*.jpg"))
     if not fotos:
-        sys.exit(f"No hay fotos en {DIR_CALIBRACION}.")
+        sys.exit(f"No hay fotos en {conjunto.fotos}.")
 
     detecciones, imagenes = {}, {}
     for ruta in fotos:
@@ -539,17 +600,18 @@ def preparar() -> None:
         imagenes[ruta.stem] = (limpia, a_jpeg(cv2.imread(deteccion.cajas_path)))
         print(f"{ruta.stem}: {len(deteccion.cajas)} cajas")
 
-    cajas = CajasCalibracion(confianza_min=CONFIANZA_MIN, fotos=detecciones)
-    FICHERO_CAJAS.write_text(cajas.model_dump_json(indent=2), encoding="utf-8")
-    crear_hoja(cajas, imagenes, FICHERO_HOJA)
-    print(f"\nHoja creada: {FICHERO_HOJA}\nCajas guardadas: {FICHERO_CAJAS}")
+    cajas = CajasDetectadas(confianza_min=CONFIANZA_MIN, fotos=detecciones)
+    conjunto.cajas.write_text(cajas.model_dump_json(indent=2), encoding="utf-8")
+    crear_hoja(cajas, imagenes, conjunto.hoja)
+    print(f"\nHoja creada: {conjunto.hoja}\nCajas guardadas: {conjunto.cajas}")
 
 
-def segmentar_sujetos() -> None:
+def segmentar_sujetos(conjunto: Conjunto) -> None:
     """Valida la hoja de sujetos y crea la de máscaras, con SAM sobre los sujetos anotados."""
-    if FICHERO_MASCARAS.exists():
-        sys.exit(f"{FICHERO_MASCARAS} ya existe: no se sobrescribe una anotación.")
-    anotadas, errores = leer_primera_pasada(leer_cajas_calibracion(), leer_hoja())
+    if conjunto.mascaras.exists():
+        sys.exit(f"{conjunto.mascaras} ya existe: no se sobrescribe una anotación.")
+    cajas = leer_cajas(conjunto.cajas)
+    anotadas, errores = leer_primera_pasada(cajas, leer_hoja(conjunto.hoja))
     if errores:
         print("\n".join(errores))
         sys.exit(f"\n{len(errores)} fotos por corregir en la hoja de sujetos.")
@@ -558,30 +620,31 @@ def segmentar_sujetos() -> None:
     for anotada in anotadas:
         if not any(s.cajas for s in anotada.sujetos):
             continue
-        imagenes = imagenes_mascaras(anotada.foto, [s.cajas for s in anotada.sujetos])
+        ruta = conjunto.fotos / f"{anotada.foto}.jpg"
+        imagenes = imagenes_mascaras(ruta, [s.cajas for s in anotada.sujetos])
         for n, (sujeto, imagen) in enumerate(zip(anotada.sujetos, imagenes, strict=True), 1):
             if imagen is not None:
                 filas.append((anotada.foto, n, sujeto, imagen))
         print(f"{anotada.foto}: {sum(i is not None for i in imagenes)} máscaras")
-    crear_hoja_mascaras(filas, FICHERO_MASCARAS)
-    print(f"\nHoja de máscaras creada: {FICHERO_MASCARAS} ({len(filas)} sujetos con caja)")
+    crear_hoja_mascaras(filas, conjunto.mascaras)
+    print(f"\nHoja de máscaras creada: {conjunto.mascaras} ({len(filas)} sujetos con caja)")
 
 
-def importar() -> None:
+def importar(conjunto: Conjunto) -> None:
     """Valida las dos hojas y escribe la anotación en JSON."""
-    cajas = leer_cajas_calibracion()
-    anotadas, errores = leer_primera_pasada(cajas, leer_hoja())
+    cajas = leer_cajas(conjunto.cajas)
+    anotadas, errores = leer_primera_pasada(cajas, leer_hoja(conjunto.hoja))
     if not errores:
-        errores = asignar_mascaras(anotadas, leer_hoja_mascaras())
+        errores = asignar_mascaras(anotadas, leer_hoja_mascaras(conjunto.mascaras))
     if errores:
         print("\n".join(errores))
-        sys.exit(f"\n{len(errores)} errores: no se escribe {FICHERO_ANOTACION}.")
+        sys.exit(f"\n{len(errores)} errores: no se escribe {conjunto.anotacion}.")
 
-    anotacion = AnotacionCalibracion(
+    anotacion = Anotacion(
         guia=FECHA_GUIA, anotador="autor del TFG", confianza_min=cajas.confianza_min, fotos=anotadas
     )
-    FICHERO_ANOTACION.write_text(anotacion.model_dump_json(indent=2), encoding="utf-8")
-    print(f"Anotación escrita: {FICHERO_ANOTACION}\n")
+    conjunto.anotacion.write_text(anotacion.model_dump_json(indent=2), encoding="utf-8")
+    print(f"Anotación escrita: {conjunto.anotacion}\n")
     print(json.dumps(resumen(anotadas), ensure_ascii=False, indent=2))
 
 
@@ -602,6 +665,6 @@ def resumen(fotos: list[FotoAnotada]) -> dict:
 
 if __name__ == "__main__":
     ordenes = {"preparar": preparar, "segmentar": segmentar_sujetos, "importar": importar}
-    if len(sys.argv) != 2 or sys.argv[1] not in ordenes:
-        sys.exit(f"Uso: anotar_calibracion.py {{{', '.join(ordenes)}}}")
-    ordenes[sys.argv[1]]()
+    if len(sys.argv) != 3 or sys.argv[1] not in ordenes or sys.argv[2] not in CONJUNTOS:
+        sys.exit(f"Uso: anotar.py {{{', '.join(ordenes)}}} {{{', '.join(CONJUNTOS)}}}")
+    ordenes[sys.argv[1]](CONJUNTOS[sys.argv[2]])
