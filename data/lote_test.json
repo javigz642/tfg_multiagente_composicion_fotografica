@@ -1,0 +1,706 @@
+{
+  "nombre": "test",
+  "conjunto": "test",
+  "fotos": [
+    {
+      "foto": "f002",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105441_f002",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f004",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105452_f004",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f005",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105504_f005",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f008",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105519_f008",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f009",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105533_f009",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f010",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105543_f010",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f011",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105557_f011",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f012",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105617_f012",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f013",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105625_f013",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f014",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105644_f014",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f015",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105657_f015",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f016",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105713_f016",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f018",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105727_f018",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f024",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105738_f024",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f025",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105750_f025",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f028",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105804_f028",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f034",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105820_f034",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f039",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105832_f039",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f041",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105844_f041",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f045",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105856_f045",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f047",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105909_f047",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f048",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105919_f048",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f050",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105927_f050",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f051",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105938_f051",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f052",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105948_f052",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f055",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-105957_f055",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f056",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110007_f056",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f058",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110016_f058",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f060",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110029_f060",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f061",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110037_f061",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f064",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110046_f064",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f069",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110055_f069",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f070",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110107_f070",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f074",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110119_f074",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f075",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110129_f075",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f077",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110139_f077",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f078",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110150_f078",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f082",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110200_f082",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f083",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110209_f083",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f087",
+      "completa": false,
+      "carpeta": null,
+      "error": "RuntimeError: El triaje no dio una respuesta válida en 3 intentos. Últimos errores: En «grupo» el sujeto tiene dos cajas o más (una por miembro), o ninguna.",
+      "errores_api": []
+    },
+    {
+      "foto": "f088",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110343_f088",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f091",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110359_f091",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f093",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110411_f093",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f094",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110430_f094",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f095",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110450_f095",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f098",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110503_f098",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f099",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110515_f099",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f100",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110527_f100",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f103",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110541_f103",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f107",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110554_f107",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f108",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110609_f108",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f110",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110630_f110",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f112",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110641_f112",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f113",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110659_f113",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f114",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110705_f114",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f117",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110719_f117",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f119",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110735_f119",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f121",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110747_f121",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f122",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110803_f122",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f124",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110816_f124",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f126",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110828_f126",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f127",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110844_f127",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f128",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110906_f128",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f131",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110921_f131",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f133",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110928_f133",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f134",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110942_f134",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f136",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-110956_f136",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f138",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111008_f138",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f141",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111023_f141",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f143",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111037_f143",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f146",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111051_f146",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f149",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111102_f149",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f150",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111118_f150",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f152",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111128_f152",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f153",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111136_f153",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f154",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111207_f154",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f155",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111234_f155",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f157",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111254_f157",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f158",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111330_f158",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f159",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111533_f159",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f160",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111607_f160",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f161",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111629_f161",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f162",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111659_f162",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f163",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111719_f163",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f168",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111737_f168",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f171",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111813_f171",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f172",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111842_f172",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f173",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111906_f173",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f177",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-111932_f177",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f178",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112000_f178",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f181",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112011_f181",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f186",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112025_f186",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f190",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112051_f190",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f191",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112113_f191",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f192",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112139_f192",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f193",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112203_f193",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f194",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112229_f194",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f195",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112250_f195",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f196",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112326_f196",
+      "error": null,
+      "errores_api": []
+    },
+    {
+      "foto": "f197",
+      "completa": true,
+      "carpeta": "outputs/ejecuciones/20261215-112355_f197",
+      "error": null,
+      "errores_api": []
+    }
+  ]
+}

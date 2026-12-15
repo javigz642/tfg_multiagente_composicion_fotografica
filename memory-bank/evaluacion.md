@@ -322,4 +322,47 @@ falla.
 
 ## Resultados
 
-Pendientes.
+### Test: ejecución y análisis automático (tarea 4, 2026-12-15)
+
+Lote `test` (`data/lote_test.json`, `data/analisis_test.json`,
+`data/determinismo_test.json`), ejecutado **una sola vez** desde `main` en el commit
+`47e7b69` (código del sistema igual que en `e766974`) y con las versiones congeladas (lo
+comprueba el análisis). Sin errores de la API, así que no hubo que relanzar ninguna foto.
+Coste: 0,3702 USD.
+
+| # | Resultado | Criterio |
+|---|---|---|
+| E1 perspectiva | κ = 0,90 [0,80; 1,00], n = 99 | ≥ 0,61: cumple |
+| E2 hay sujeto | κ = 0,96 [0,89; 1,00], n = 99 | ≥ 0,41: cumple |
+| E3 sujeto correcto | 0,95 [0,85; 0,98], n = 56 | ≥ 0,70: cumple |
+| E4 precisión de fiable | 0,91 [0,81; 0,96], n = 58 (de 61 sujetos de una caja, 56 con máscara correcta) | ≥ 0,85: cumple |
+| E9 completas | 99 de 100, 0,99 [0,95; 1,00] | ≥ 0,95: cumple |
+| E9 determinismo | 100 de 100 fotos con informes idénticos | 100 %: cumple |
+
+- **Fallo (E9):** f087 (grupo de 4 cajas en la anotación). El triaje insiste en «grupo» con
+  una sola caja en los 3 intentos: es el mismo tipo de fallo que f188 en el ensayo.
+- **E1:** 4 desacuerdos, todos «sí» del sistema frente a «no» de la anotación (f082, f113,
+  f173 y f193). Es la misma dirección que en el ensayo.
+- **E3:** fallan f064, f082 y f134 (IoU = 0).
+- **D1:** acuerdo exacto de 0,88 [0,80; 0,93]. De los 12 desacuerdos, 5 son ninguno → patrón
+  (f011, f075, f088, f091 y f141; la frontera textura/repetición, como en el ensayo), 3 son
+  grupo → único (f058, f098 y f134), 2 grupo → patrón (f103 y f162), 1 único → varios (f070) y
+  1 varios → único (f163). Grupo es la organización que peor sale: 3 de 8 aciertos.
+- **D2:** de las 10 fotos con algún sujeto anotado sin caja, en 6 el sistema también lo deja
+  sin caja y en 4 elige otra caja (f052, f058, f154 y f163): en esas 4 mide otro objeto.
+  Ninguna responde «sin sujeto». Por contexto, los sujetos anotados sin caja son 0 de 20 en
+  animal, 3 de 9 en arquitectura, 3 de 10 en paisaje, 3 de 19 en producto y 1 de 20 en
+  retrato.
+- **D3:** válidas al primer intento: triaje 0,96 [0,90; 0,98] (4 reintentos), observaciones
+  1,00 [0,96; 1,00] (ninguno) y crítica 0,96 [0,90; 0,98] (5 reintentos).
+- **D4:** observaciones por foto: con 1, 6 fotos; con 2, 60, y con 3, 33. Ninguna foto se queda
+  sin observaciones. Aspectos: planos 48, punto de vista 41, luz 40, ritmo 22, horizonte 21,
+  dirección 19, distracciones 12, encuadre natural 8, simetría 8 y líneas guía 6.
+- **D5:** coste por foto, mediana 0,0036 USD y P90 0,0043; total 0,3702 USD. Tiempo por foto,
+  mediana 14,0 s y P90 27,7 s. En el ensayo la mediana fue de 6,1 s: la diferencia está en la
+  latencia de Gemini (triaje, mediana 7,6 s), no en el código, que es el mismo.
+- Solo se han mirado las cifras: ni las fotos del test ni los textos. Los desacuerdos se
+  describen, no se corrigen: el sistema está congelado.
+
+Pendientes: el juicio de los textos (E5–E8, tarea 5), los descriptivos D6–D9 (tarea 6) y las
+tablas para la memoria (tarea 7).
