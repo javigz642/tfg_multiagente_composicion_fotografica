@@ -21,16 +21,16 @@
 
 ## Tareas
 
-| Tarea | Qué | Quién | Coste |
+| Tarea | Qué | Papel del usuario | Coste |
 |---|---|---|---|
-| 1 | Este protocolo | Lo escribe el asistente y lo aprueba el usuario | — |
-| 2 | Ensayo en calibración (ver abajo): scripts de ejecución en lote y de análisis, como mucho una ronda de ajuste | El asistente ejecuta, con permiso del usuario para el gasto; el usuario prueba la hoja de juicio en 5 fotos | ≈ 0,42 USD (otros tantos si hay ronda) |
-| 2b | En paralelo: hojas de anotación del test y anotación | El asistente genera las hojas (como las de calibración); el usuario anota | — |
-| 3 | Congelar prompts, umbrales y modelo | El asistente lo anota; el usuario lo aprueba | — |
-| 4 | Ejecutar el sistema en las 100 fotos de test, una sola vez, y análisis automático | El asistente, con permiso del usuario | ≈ 0,42 USD |
-| 5 | Juicio de los textos de las 100 fotos | El asistente genera la hoja; el usuario juzga | — |
-| 6 | Descriptivos extra: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y modelo superior | El asistente, con permiso para el gasto; el usuario juzga los 20 informes del modelo superior | ≈ 0,1 + 0,3–0,6 USD |
-| 7 | Resultados en este fichero y tablas para la memoria | El asistente; el usuario revisa | — |
+| 1 | Este protocolo | Lo aprueba | — |
+| 2 | Ensayo en calibración (ver abajo): scripts de ejecución en lote y de análisis, como mucho una ronda de ajuste | Aprueba el gasto; prueba la hoja de juicio en 5 fotos | ≈ 0,42 USD (otros tantos si hay ronda) |
+| 2b | En paralelo: hojas de anotación del test (como las de calibración) y anotación | Anota | — |
+| 3 | Congelar prompts, umbrales y modelo | Lo aprueba | — |
+| 4 | Ejecutar el sistema en las 100 fotos de test, una sola vez, y análisis automático | Aprueba el gasto | ≈ 0,42 USD |
+| 5 | Juicio de los textos de las 100 fotos | Juzga | — |
+| 6 | Descriptivos extra: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y modelo superior | Aprueba el gasto; juzga los 20 informes del modelo superior | ≈ 0,1 + 0,3–0,6 USD |
+| 7 | Resultados en este fichero y tablas para la memoria | Los revisa | — |
 
 Coste total previsto: menos de 3 USD. Cada gasto se aprueba antes de lanzarlo.
 

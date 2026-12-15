@@ -30,6 +30,12 @@
   juicio de los textos de las 99 fotos completas (`hoja_juicio.py crear test`), que juzga el
   usuario.
 
+## Cambios recientes (2026-12-15, memory bank)
+
+- Rama `docs/memory-bank-autoria`: el memory bank deja de decir quién escribió cada parte del
+  código, como pide `CLAUDE.md`. Se conserva lo que es metodología (quién anota, juzga o
+  selecciona los datos) y las aprobaciones del usuario.
+
 ## Cambios recientes (2026-12-15, test)
 
 - Antes de lanzarlo: `git diff e766974 -- src pyproject.toml uv.lock` sale vacío; la rama está
@@ -155,7 +161,7 @@ ensayo en calibración, con su regla (`evaluacion.md`), y después se congelan.
 
 - **Decisión del usuario:** la maqueta de `../WEB-TFG` pasa al proyecto solo para visualizar
   las ejecuciones ya hechas, en lugar de leer el Markdown o el JSON; se descarta la API para
-  analizar fotos. Propuse un servidor propio (`uv run visor`); el usuario preguntó si bastaba
+  analizar fotos. Se propuso un servidor propio (`uv run visor`); el usuario preguntó si bastaba
   Live Server y sí: basta con que el sistema escriba un índice. Detalle en
   `patronesSistema.md` («Interfaz web»).
 - `indice.py` (nuevo): `catalogo`, `nombres`, `leer_autores` (MD5 → autor en el
@@ -185,8 +191,7 @@ ensayo en calibración, con su regla (`evaluacion.md`), y después se congelan.
 
 ## Cambios recientes (2026-12-08, informe y registro)
 
-- Enfoque aprobado por el usuario, que pidió que lo escribiera entero; la tarifa la busca el
-  asistente y la confirma el usuario. Detalle en `patronesSistema.md` («Informe y registro de
+- Enfoque aprobado por el usuario; la tarifa la confirma el usuario. Detalle en `patronesSistema.md` («Informe y registro de
   cada ejecución (6)»).
 - `informe.py` (nuevo): `Tarifa` y `cargar_tarifa` (guarda de modelo), `cronometrar`,
   `UsoLLM`, `coste`, `uso_de_intentos` (falla si faltan los tokens), `usos_llm`, `Registro`,
@@ -222,7 +227,7 @@ ensayo en calibración, con su regla (`evaluacion.md`), y después se congelan.
 
 ## Cambios recientes (2026-12-05, observaciones)
 
-- Enfoque aprobado por el usuario, que pidió que lo escribiera entero. Detalle en
+- Enfoque aprobado por el usuario. Detalle en
   `patronesSistema.md` («Observaciones visuales no medidas (5b)»):
   - solo la foto limpia, sin cifras, sin contexto de la CNN y sin los sujetos del triaje;
   - las 9 reglas medidas en el prompt, generadas del registro de fichas;
@@ -266,7 +271,7 @@ ensayo en calibración, con su regla (`evaluacion.md`), y después se congelan.
 
 ## Cambios recientes (2026-12-05, crítica medida)
 
-- Enfoque aprobado por el usuario, que pidió que lo escribiera entero. Detalle en
+- Enfoque aprobado por el usuario. Detalle en
   `patronesSistema.md` («Crítica medida (5a) y verificador de citas»).
 - `agentes.py` (nuevo): piezas comunes de los agentes (modelo, `MAX_REINTENTOS`, `Intento`,
   `TextosAgente`, `leer_yaml`, `comprobar_huecos`, `crear_agente`, `rellenar_correccion` y
@@ -313,8 +318,7 @@ ensayo en calibración, con su regla (`evaluacion.md`), y después se congelan.
 
 ## Cambios recientes (2026-12-05, consolidar)
 
-- Enfoque aprobado por el usuario, que pidió que lo escribiera entero (sin esqueleto con
-  TODO). Detalle en `patronesSistema.md` («Consolidar»).
+- Enfoque aprobado por el usuario. Detalle en `patronesSistema.md` («Consolidar»).
 - `consolidar.py` (nuevo): `Hecho`, `NoMedida`, `Discrepancia`, `Consolidacion`;
   `color_suficiente`, `condiciones`, `orden_dimensiones`, `es_discrepancia`,
   `comprobar_entrada` (guardas), `clave_orden` y `consolidar_medidas`.
@@ -500,8 +504,6 @@ referencia con la que se mide la elección de sujetos del VLM.
 - `tests/test_saliencia.py`: 35 rápidos (círculos sintéticos, las 8 direcciones y sus límites,
   centro de masa, distancia, imagen uniforme) e integración con las 100 fotos de calibración,
   analizadas dos veces. En total, 194 rápidos y 300 de integración, en verde; ruff sin avisos.
-- Forma de trabajo nueva (anotada en `CLAUDE.md`): esqueleto con TODO en el núcleo del
-  cálculo, tests validados con una implementación de referencia fuera del repositorio.
 
 ## Cambios recientes (2026-12-02, líneas)
 
