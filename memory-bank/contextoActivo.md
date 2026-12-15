@@ -2,15 +2,49 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-11 (protocolo de la fase 3)
+**Última actualización:** 2026-12-15 (hoja de juicio probada; tarea 2 hecha)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `feat/evaluacion`. Tarea 1 hecha: protocolo aprobado por el
-usuario (`evaluacion.md`). Siguiente, la **tarea 2**: ensayo en calibración (scripts de
-ejecución en lote y de análisis; la ejecución de las 100 fotos cuesta ≈ 0,42 USD y necesita
-el permiso del usuario) y, en paralelo, la **2b**: adaptar `anotar_calibracion.py` al test y
-generar las hojas para que el usuario anote.
+**Fase 3 (evaluación)**, rama `feat/ensayo-calibracion`. Tarea 2b hecha; tarea 2 en curso:
+- **2b (hecha, 2026-12-14):** anotación del test en `data/anotacion_test.json`, con las dos
+  hojas (`data/anotacion_test.xlsx`, `data/anotacion_mascaras_test.xlsx`) y la guía del
+  2026-12-04, sin propuesta del LLM, como fija el protocolo. 100 fotos: 48 único, 26 ninguno,
+  10 varios, 9 grupo y 7 patrón; perspectiva sí en 24; 78 sujetos (10 sin caja); 61 de 68
+  máscaras correctas. La hoja de máscaras lleva una columna `notas` añadida a mano con el
+  motivo de cada «no» (contorno que incluye zona de la caja o reflejos, partes del sujeto
+  que faltan); `importar` no la lee: queda solo en la hoja (decisión del usuario).
+- **2:** ensayo ejecutado (con permiso del usuario) y analizado: todos los criterios
+  automáticos cumplen (resultado en `evaluacion.md`, «Resultado del ensayo»). **Sin ronda de
+  ajuste** (decisión del usuario, 2026-12-14). Hoja de juicio probada (2026-12-15; resultado
+  en `evaluacion.md`): la tarea 2 está hecha. Siguen los commits del usuario y la tarea 3 (congelar los prompts del 2026-12-10, las escalas, el modelo y el
+  commit).
+
+## Cambios recientes (2026-12-13, hojas del test y scripts del ensayo)
+
+- `experimentos/anotar_calibracion.py` pasa a `anotar.py`, con el conjunto como argumento
+  (`Conjunto`, `CALIBRACION`, `TEST`); `CajasCalibracion` → `CajasDetectadas`,
+  `AnotacionCalibracion` → `Anotacion`, y `leer_anotacion(conjunto)`, que usa también
+  `recalibrar.py`. El JSON de calibración se sigue leyendo igual (test).
+- Petición del usuario: desplegables en las celdas. Las columnas de cajas ofrecen «sin caja»
+  y los números de las cajas **de esa foto**; otro valor solo avisa (un grupo se escribe
+  «2,5»). Organización, perspectiva y papel ya tenían el suyo.
+- `preparar test` ejecutado: `data/cajas_test.json` y `data/anotacion_test.xlsx` (100 fotos;
+  25 sin cajas, máximo 32, 8 con más de 10). Sin propuesta del LLM; el asistente no ha mirado
+  las fotos del test.
+- Scripts de la tarea 2: `ejecutar_lote.py`, `analizar_lote.py`, `determinismo.py` y
+  `hoja_juicio.py`. Probados sin coste con las 15 ejecuciones de calibración que ya había
+  (prompts 2026-12-10) y la anotación de esas fotos: el análisis y la hoja de juicio salen
+  bien (se corrigió un tipo de numpy que no pasaba a JSON y se recortó el intervalo de κ a
+  [−1, 1]). Esas cifras no son el ensayo: no se anotan como resultado.
+- Tests: `test_anotar.py` (antes `test_anotar_calibracion.py`, 3 nuevos),
+  `test_ejecutar_lote.py` (18), `test_analizar_lote.py` (22) y `test_hoja_juicio.py` (11,
+  con el determinismo). 680 rápidos en verde; ruff sin avisos.
+- Ensayo de E9 (determinismo), sin coste: `determinismo.py calibracion` da **100 de 100 fotos
+  con informes idénticos** en las seis herramientas, con los sujetos de la anotación
+  (`data/determinismo_calibracion.json`).
+- Pendiente de confirmar con el usuario: la hoja de juicio añade a cada cita su «qué mide»
+  (el protocolo pedía lectura y detalle); no cambia ningún criterio.
 
 ## Cambios recientes (2026-12-11, protocolo de la fase 3)
 

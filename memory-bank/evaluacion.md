@@ -187,6 +187,52 @@ Fijada antes de ver ningún texto del test. Todas las respuestas son sí o no, c
 - Los resultados del ensayo son de calibración: pueden ir a la memoria como ensayo, nunca
   como resultados de la evaluación.
 
+### Resultado del ensayo (2026-12-13, prompts 2026-12-10)
+
+Lote `ensayo` (`data/lote_ensayo.json`, `data/analisis_ensayo.json`,
+`data/determinismo_calibracion.json`). 0,3644 USD; mediana de 6,1 s por foto.
+
+| # | Resultado | Criterio |
+|---|---|---|
+| E1 perspectiva | κ = 0,79 [0,66; 0,93], n = 99 | Cumple |
+| E2 hay sujeto | κ = 0,89 [0,80; 0,98], n = 99 | Cumple |
+| E3 sujeto correcto | 0,91 [0,80; 0,96], n = 53 | Cumple |
+| E4 precisión de fiable | 0,94 [0,85; 0,98], n = 53 (los datos de la recalibración: solo prueba el script) | Cumple |
+| E9 completas | 99 de 100 [0,95; 1,00] | Cumple |
+| E9 determinismo | 100 de 100 fotos con informes idénticos | Cumple |
+
+- **Fallo:** f188 (rebaño): el triaje insistió en «grupo» con dos sujetos en 3 intentos.
+- **D1:** acuerdo exacto 0,85. **D2:** de 11 fotos con algún sujeto anotado sin caja, 7 «sin
+  caja», 3 «otra caja» y 1 «sin sujeto». **D3:** válidas al primer intento: triaje 0,98,
+  observaciones 1,00 y crítica 0,94. **D4:** observaciones por foto 0: 1, 1: 5, 2: 61, 3: 32.
+- **Desacuerdos revisados con la regla de ajuste** (mirando las fotos de calibración):
+  - Perspectiva: 8, todos «sí» del sistema frente a «no» de la anotación (f022, f023, f033,
+    f118, f135, f145, f148 y f176), con causas distintas: camino curvo (f118, que el prompt ya
+    excluye), calle desenfocada al fondo de un retrato (f022), objetos de cerca (f145),
+    espigón (f135), suelo visto desde arriba (f033) y tres carreteras o calles (f023, f148,
+    f176) que según la guía («Sí: calles, vías») podrían ser «sí»: ahí el desacuerdo puede
+    venir de la anotación, que no se cambia.
+  - Organización, con 3 o más fotos: ninguno → patrón en texturas que llenan el encuadre
+    (f063, f139 y f179; sin efecto en ninguna medida ni en E1–E3, porque los dos van sin
+    SAM), el conjunto leído como grupo sin caja (f068, f116 y f102: dos bodegones y un
+    rebaño, donde la anotación tiene sujetos con caja; son 3 de los 5 fallos de E3) y
+    ninguno → con sujeto (f046, persona pequeña; f086, el sol; f101, coches ante una
+    fachada; motivos distintos). Por debajo de 3: grupo ↔ varios (f033, f044) y sueltos.
+  - Las fronteras textura/repetición y conjunto/varios las deja abiertas la propia guía:
+    corregirlas en el prompt sería cambiar la guía, y el protocolo no lo permite.
+- **Ronda de ajuste: no se hace** (decisión del usuario, 2026-12-14). Ningún error que se
+  repita en 3 o más fotos se puede corregir con una regla general sin cambiar la guía de
+  anotación. Se congelan los prompts del 2026-12-10.
+- Hoja de juicio de prueba: `data/juicio_ensayo.xlsx` (f032, f076, f125, f129 y f167; 13
+  párrafos y 10 observaciones), juzgada por el usuario y leída el 2026-12-15
+  (`data/juicio_ensayo.json`). Solo prueba la hoja y el script; con n = 10 no dice nada del
+  test. E5 13 de 13, E6 13 de 13, E7 2 de 10 (0,20, por encima del 0,15: f032 y f167 hablan
+  de lo marcadas que son las sombras dentro del aspecto «luz») y E8 8 de 10 (f125, «cenital»
+  en un picado; f129, «cielo cubierto» con nubes dispersas). En las notas, la crítica mete
+  a veces la etiqueta tal cual en la frase y queda agramatical («muestra un sin recorte», «es
+  algo desplazado»), sin cambiar la lectura. No se toca nada: la ronda de ajuste ya se
+  descartó y no sale de las 5 fotos ninguna regla general.
+
 ## Congelación (tarea 3)
 
 Antes de abrir el test se anotan aquí las versiones de los dos prompts, la versión de las
@@ -196,12 +242,28 @@ falla.
 
 ## Ficheros
 
-- Anotación del test: `data/cajas_test.json`, las dos hojas y `data/anotacion_test.json`
-  (versionados, como los de calibración).
+- Anotación del test: `data/cajas_test.json`, las dos hojas (`data/anotacion_test.xlsx` y
+  `data/anotacion_mascaras_test.xlsx`) y `data/anotacion_test.json` (versionados, como los de
+  calibración).
 - Resultados: un JSON por análisis en `data/` (ensayo y test), con el dato de cada foto y cada
   decisión, versionado como `data/recalibracion.json`. Las ejecuciones quedan en
   `outputs/ejecuciones/` (no versionado) y entran en el índice de la web.
-- Los scripts van en `experimentos/`; sus nombres se deciden en la tarea 2.
+- **Scripts** (tarea 2, 2026-12-13), en `experimentos/`, los mismos para el ensayo y el test:
+
+  | Script | Qué hace | Escribe |
+  |---|---|---|
+  | `anotar.py <orden> <conjunto>` | Hojas de anotación (`preparar`, `segmentar`, `importar`); antes `anotar_calibracion.py` | `cajas_*`, hojas y `anotacion_*.json` |
+  | `ejecutar_lote.py <conjunto> <lote>` | El Flow foto a foto, en orden de nombre; se retoma si se corta; error de la API → un relanzamiento y, si se repite, se detiene | `data/lote_<lote>.json` (carpeta de cada ejecución y fallos) |
+  | `analizar_lote.py <lote>` | E1–E4, ejecuciones completas de E9 y D1–D5 frente a la anotación; falla si las ejecuciones no usan las mismas versiones | `data/analisis_<lote>.json` |
+  | `determinismo.py <conjunto>` | Cada herramienta dos veces por foto, con los sujetos de la anotación (E9) | `data/determinismo_<conjunto>.json` |
+  | `hoja_juicio.py crear <lote> [n]` y `leer <lote>` | Hoja de E5–E8 (pestañas de párrafos y de observaciones, desplegables de sí o no) y su lectura | `data/juicio_<lote>.xlsx` y `.json` |
+
+  Lotes: `ensayo` (calibración) y `test`. Decisiones de detalle: en E3, las cajas se
+  emparejan por sus coordenadas (las del triaje salen del registro y las de la anotación de
+  `cajas_*.json`); en D2, la respuesta del sistema se clasifica por foto (sin sujeto, algún
+  sujeto sin caja u otra caja), sin emparejar los sujetos de «varios» uno a uno, y la
+  frecuencia de «sin caja» va por el contexto de la fila del manifiesto; el intervalo de κ se
+  recorta a [−1, 1]; la hoja de juicio añade a cada cita su «qué mide», para poder juzgar C1.
 
 ## Fuera de la evaluación
 

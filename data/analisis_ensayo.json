@@ -1,0 +1,2159 @@
+{
+  "lote": "ensayo",
+  "conjunto": "calibracion",
+  "versiones": {
+    "modelo": "gemini/gemini-3.5-flash-lite",
+    "escalas": "2026-12-04-recalibracion",
+    "prompt_triaje": "2026-12-10",
+    "prompt_observaciones": "2026-12-10",
+    "prompt_critica": "2026-12-10"
+  },
+  "E1_perspectiva": {
+    "n": 99,
+    "acuerdo": 0.9191919191919192,
+    "acuerdo_azar": 0.6094276094276095,
+    "kappa": 0.7931034482758621,
+    "intervalo": [
+      0.65564626849672,
+      0.9305606280550042
+    ],
+    "cumple": true
+  },
+  "E2_hay_sujeto": {
+    "n": 99,
+    "acuerdo": 0.9494949494949495,
+    "acuerdo_azar": 0.5344352617079889,
+    "kappa": 0.8915187376725838,
+    "intervalo": [
+      0.7988630403576458,
+      0.9841744349875219
+    ],
+    "cumple": true
+  },
+  "E3_sujeto_correcto": {
+    "n": 53,
+    "aciertos": 48,
+    "valor": 0.9056603773584906,
+    "intervalo": [
+      0.7974602432629856,
+      0.9590279625581031
+    ],
+    "cumple": true
+  },
+  "E4_precision_fiable": {
+    "n": 53,
+    "aciertos": 50,
+    "valor": 0.9433962264150944,
+    "intervalo": [
+      0.8462955106387368,
+      0.9805636910726857
+    ],
+    "cumple": true,
+    "sujetos_una_caja": 57,
+    "correctas": 51
+  },
+  "E4_grupos": [
+    {
+      "sujeto": "s1",
+      "n_cajas": 7,
+      "fiable": false,
+      "mascara_correcta": false
+    },
+    {
+      "sujeto": "s1",
+      "n_cajas": 5,
+      "fiable": true,
+      "mascara_correcta": true
+    },
+    {
+      "sujeto": "s1",
+      "n_cajas": 2,
+      "fiable": true,
+      "mascara_correcta": true
+    },
+    {
+      "sujeto": "s1",
+      "n_cajas": 2,
+      "fiable": true,
+      "mascara_correcta": true
+    },
+    {
+      "sujeto": "s1",
+      "n_cajas": 2,
+      "fiable": true,
+      "mascara_correcta": true
+    },
+    {
+      "sujeto": "s1",
+      "n_cajas": 2,
+      "fiable": true,
+      "mascara_correcta": false
+    },
+    {
+      "sujeto": "s1",
+      "n_cajas": 2,
+      "fiable": false,
+      "mascara_correcta": true
+    }
+  ],
+  "E9_completas": {
+    "n": 100,
+    "aciertos": 99,
+    "valor": 0.99,
+    "intervalo": [
+      0.9455124752390653,
+      0.9982326134344526
+    ],
+    "cumple": true,
+    "fallos": [
+      {
+        "foto": "f188",
+        "error": "RuntimeError: El triaje no dio una respuesta válida en 3 intentos. Últimos errores: En «grupo» hay exactamente un sujeto, no 2.; En «grupo» el sujeto tiene dos cajas o más (una por miembro), o ninguna.; En «grupo» el sujeto tiene dos cajas o más (una por miembro), o ninguna."
+      }
+    ],
+    "relanzadas_api": []
+  },
+  "D1_organizacion": {
+    "matriz": {
+      "ninguno": {
+        "ninguno": 22,
+        "unico": 2,
+        "grupo": 0,
+        "varios": 1,
+        "patron": 3
+      },
+      "unico": {
+        "ninguno": 1,
+        "unico": 42,
+        "grupo": 1,
+        "varios": 0,
+        "patron": 0
+      },
+      "grupo": {
+        "ninguno": 0,
+        "unico": 1,
+        "grupo": 5,
+        "varios": 2,
+        "patron": 0
+      },
+      "varios": {
+        "ninguno": 0,
+        "unico": 1,
+        "grupo": 2,
+        "varios": 6,
+        "patron": 1
+      },
+      "patron": {
+        "ninguno": 0,
+        "unico": 0,
+        "grupo": 0,
+        "varios": 0,
+        "patron": 9
+      }
+    },
+    "acuerdo_exacto": {
+      "n": 99,
+      "aciertos": 84,
+      "valor": 0.8484848484848485,
+      "intervalo": [
+        0.7649571422359811,
+        0.905977576788227
+      ],
+      "cumple": null
+    }
+  },
+  "D2_sin_caja": {
+    "respuestas": {
+      "sin_caja": 7,
+      "otra_caja": 3,
+      "sin_sujeto": 1
+    },
+    "por_contexto": {
+      "animal": {
+        "sujetos": 20,
+        "sin_caja": 1
+      },
+      "arquitectura": {
+        "sujetos": 7,
+        "sin_caja": 2
+      },
+      "paisaje": {
+        "sujetos": 8,
+        "sin_caja": 3
+      },
+      "producto": {
+        "sujetos": 23,
+        "sin_caja": 6
+      },
+      "retrato": {
+        "sujetos": 18,
+        "sin_caja": 0
+      }
+    }
+  },
+  "D3_reintentos": {
+    "triaje": {
+      "primer_intento": {
+        "n": 99,
+        "aciertos": 97,
+        "valor": 0.9797979797979798,
+        "intervalo": [
+          0.9293083037313168,
+          0.9944423963744768
+        ],
+        "cumple": null
+      },
+      "reintentos": 2,
+      "max_intentos": 2
+    },
+    "observaciones": {
+      "primer_intento": {
+        "n": 99,
+        "aciertos": 99,
+        "valor": 1.0,
+        "intervalo": [
+          0.9626454664260378,
+          1.0
+        ],
+        "cumple": null
+      },
+      "reintentos": 0,
+      "max_intentos": 1
+    },
+    "critica": {
+      "primer_intento": {
+        "n": 99,
+        "aciertos": 93,
+        "valor": 0.9393939393939394,
+        "intervalo": [
+          0.8740305823550434,
+          0.9719305851102626
+        ],
+        "cumple": null
+      },
+      "reintentos": 6,
+      "max_intentos": 2
+    }
+  },
+  "D4_observaciones": {
+    "por_foto": {
+      "0": 1,
+      "1": 5,
+      "2": 61,
+      "3": 32
+    },
+    "aspectos": {
+      "planos": 48,
+      "luz": 46,
+      "punto_de_vista": 43,
+      "direccion": 25,
+      "ritmo": 18,
+      "horizonte": 14,
+      "distracciones": 9,
+      "lineas_guia": 8,
+      "simetria": 8,
+      "encuadre_natural": 4
+    }
+  },
+  "D5_coste_tiempo": {
+    "triaje": {
+      "coste": {
+        "mediana": 0.00127,
+        "p90": 0.0013606999999999998,
+        "total": 0.12881009999999998
+      },
+      "segundos_llm": {
+        "mediana": 2.23,
+        "p90": 2.6540000000000004,
+        "total": 226.38
+      }
+    },
+    "observaciones": {
+      "coste": {
+        "mediana": 0.0009923,
+        "p90": 0.0011872999999999999,
+        "total": 0.10173979999999999
+      },
+      "segundos_llm": {
+        "mediana": 1.6,
+        "p90": 1.912,
+        "total": 162.81
+      }
+    },
+    "critica": {
+      "coste": {
+        "mediana": 0.0012636,
+        "p90": 0.00176498,
+        "total": 0.1338951
+      },
+      "segundos_llm": {
+        "mediana": 1.31,
+        "p90": 1.732,
+        "total": 136.9
+      }
+    },
+    "total": {
+      "coste": {
+        "mediana": 0.0035676999999999996,
+        "p90": 0.00425258,
+        "total": 0.36444499999999996
+      },
+      "segundos": {
+        "mediana": 6.07,
+        "p90": 7.258,
+        "total": 598.46
+      }
+    },
+    "moneda": "USD"
+  },
+  "fotos": [
+    {
+      "foto": "f001",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f003",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f006",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f007",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f017",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 0.8481135117703966,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f019",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f020",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f021",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f022",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": false,
+          "mascara_correcta": false
+        }
+      ]
+    },
+    {
+      "foto": "f023",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f026",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f027",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 7,
+          "fiable": false,
+          "mascara_correcta": false
+        }
+      ]
+    },
+    {
+      "foto": "f029",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": [],
+      "respuesta_sin_caja": "sin_caja"
+    },
+    {
+      "foto": "f030",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f031",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f032",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 0.9999920793752212,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 5,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f033",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 2,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f035",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f036",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f037",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": false,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f038",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 2,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f040",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f042",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f043",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f044",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 2,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f046",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f049",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f053",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f054",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f057",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f059",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f062",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f063",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f065",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f066",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f067",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f068",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 0.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ],
+      "respuesta_sin_caja": "sin_caja"
+    },
+    {
+      "foto": "f071",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 0.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 2,
+          "fiable": true,
+          "mascara_correcta": false
+        }
+      ]
+    },
+    {
+      "foto": "f072",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f073",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": false
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": false,
+          "mascara_correcta": false
+        }
+      ]
+    },
+    {
+      "foto": "f076",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f079",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": [],
+      "respuesta_sin_caja": "otra_caja"
+    },
+    {
+      "foto": "f080",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f081",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f084",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f085",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f086",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f089",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": [],
+      "respuesta_sin_caja": "sin_caja"
+    },
+    {
+      "foto": "f090",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f092",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f096",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f097",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f101",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f102",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 0.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f104",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f105",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f106",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f109",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f111",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": false
+        }
+      ]
+    },
+    {
+      "foto": "f115",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f116",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 0.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ],
+      "respuesta_sin_caja": "sin_caja"
+    },
+    {
+      "foto": "f118",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f120",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": false,
+          "mascara_correcta": false
+        }
+      ]
+    },
+    {
+      "foto": "f123",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": [],
+      "respuesta_sin_caja": "sin_caja"
+    },
+    {
+      "foto": "f125",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 0.5697702656758463,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s3",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ],
+      "respuesta_sin_caja": "otra_caja"
+    },
+    {
+      "foto": "f129",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": [],
+      "respuesta_sin_caja": "sin_caja"
+    },
+    {
+      "foto": "f130",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f132",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f135",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": [],
+      "respuesta_sin_caja": "sin_caja"
+    },
+    {
+      "foto": "f137",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f139",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f140",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f142",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f144",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f145",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ],
+      "respuesta_sin_caja": "sin_sujeto"
+    },
+    {
+      "foto": "f147",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f148",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f151",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f156",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f164",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f165",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f166",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f167",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f169",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f170",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": [],
+      "respuesta_sin_caja": "otra_caja"
+    },
+    {
+      "foto": "f174",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "varios",
+        "sistema": "varios"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        },
+        {
+          "sujeto": "s2",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f175",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f176",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f179",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f180",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f182",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f183",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "patron",
+        "sistema": "patron"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f184",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f185",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f187",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f188",
+      "completa": false,
+      "organizacion": {
+        "anotacion": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f189",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 0.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": false
+        }
+      ]
+    },
+    {
+      "foto": "f198",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "grupo",
+        "sistema": "grupo"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 2,
+          "fiable": false,
+          "mascara_correcta": true
+        }
+      ]
+    },
+    {
+      "foto": "f199",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "ninguno",
+        "sistema": "ninguno"
+      },
+      "perspectiva": {
+        "anotacion": true,
+        "sistema": true
+      },
+      "iou": null,
+      "sujetos_anotados": []
+    },
+    {
+      "foto": "f200",
+      "completa": true,
+      "organizacion": {
+        "anotacion": "unico",
+        "sistema": "unico"
+      },
+      "perspectiva": {
+        "anotacion": false,
+        "sistema": false
+      },
+      "iou": 1.0,
+      "sujetos_anotados": [
+        {
+          "sujeto": "s1",
+          "n_cajas": 1,
+          "fiable": true,
+          "mascara_correcta": true
+        }
+      ]
+    }
+  ]
+}

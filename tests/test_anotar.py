@@ -1,17 +1,21 @@
-"""Tests de las hojas de anotación de calibración: lectura de celdas, coherencia e importación."""
+"""Tests de las hojas de anotación: lectura de celdas, coherencia, hojas e importación."""
 
 import numpy as np
 import pytest
-from anotar_calibracion import (
+from anotar import (
+    CALIBRACION,
     COLUMNAS,
     COLUMNAS_MASCARAS,
-    CajasCalibracion,
+    CONJUNTOS,
+    TEST,
+    CajasDetectadas,
     a_jpeg,
     asignar_mascaras,
     construir_foto,
     crear_hoja,
     crear_hoja_mascaras,
     esta_pendiente,
+    leer_anotacion,
     leer_hoja,
     leer_hoja_mascaras,
     leer_numeros_cajas,
@@ -192,7 +196,7 @@ def test_construir_foto_sin_sujetos():
 
 
 def test_primera_pasada_informa_de_pendientes_y_errores():
-    cajas = CajasCalibracion(confianza_min=0.2, fotos={"f001": CAJAS, "f002": [], "f003": []})
+    cajas = CajasDetectadas(confianza_min=0.2, fotos={"f001": CAJAS, "f002": [], "f003": []})
     filas = {"f001": fila(**sujeto(1, "2")), "f002": fila(organizacion="unos")}
     anotadas, encontrados = leer_primera_pasada(cajas, filas)
     assert [a.foto for a in anotadas] == ["f001"]
@@ -263,7 +267,7 @@ def test_resumen():
 
 @pytest.fixture
 def hoja(tmp_path):
-    cajas = CajasCalibracion(confianza_min=0.2, fotos={"f001": CAJAS, "f003": []})
+    cajas = CajasDetectadas(confianza_min=0.2, fotos={"f001": CAJAS, "f003": []})
     imagenes = {"f001": (imagen(), imagen()), "f003": (imagen(40, 60), imagen(40, 60))}
     ruta = tmp_path / "sujetos.xlsx"
     crear_hoja(cajas, imagenes, ruta)
@@ -286,14 +290,37 @@ def test_hoja_lleva_las_dos_imagenes_de_cada_foto(hoja):
     assert celdas == [(1, limpia), (1, cajas), (2, limpia), (2, cajas)]  # desde 0
 
 
+def validaciones(pagina) -> dict[str, object]:
+    """Las listas desplegables de la hoja, por sus opciones."""
+    return {v.formula1: v for v in pagina.data_validations.dataValidation}
+
+
 def test_hoja_desplegables_y_cajas_como_texto(hoja):
     pagina = load_workbook(hoja).active
     assert [c.value for c in pagina[1]] == COLUMNAS
-    opciones = sorted(v.formula1 for v in pagina.data_validations.dataValidation)
-    assert opciones == sorted(
-        ['"ninguno,unico,grupo,varios,patron"', '"si,no"', '"principal,secundario"']
-    )
+    opciones = validaciones(pagina)
+    assert '"ninguno,unico,grupo,varios,patron"' in opciones
+    assert '"si,no"' in opciones
+    assert '"principal,secundario"' in opciones
+    assert opciones['"si,no"'].errorStyle in (None, "stop")  # rechaza otro valor
     assert pagina.cell(2, COLUMNAS.index("s1_cajas") + 1).number_format == "@"
+
+
+def celdas_de(validacion) -> set[str]:
+    return {str(rango) for rango in validacion.sqref.ranges}
+
+
+def test_hoja_desplegable_de_cajas_con_las_de_cada_foto(hoja):
+    pagina = load_workbook(hoja).active
+    opciones = validaciones(pagina)
+    con_cajas = opciones['"sin caja,1,2,3,4"']  # f001, fila 2, con 4 cajas
+    sin_cajas = opciones['"sin caja"']  # f003, fila 3, sin cajas
+    letras = [pagina.cell(1, COLUMNAS.index(f"s{n}_cajas") + 1).column_letter for n in (1, 2, 3)]
+    assert celdas_de(con_cajas) == {f"{letra}2" for letra in letras}
+    assert celdas_de(sin_cajas) == {f"{letra}3" for letra in letras}
+    # Otro valor solo avisa: un grupo se escribe «2,5»
+    assert con_cajas.errorStyle == "warning"
+    assert con_cajas.showErrorMessage
 
 
 def test_hoja_anotada_se_lee(hoja):
@@ -309,6 +336,21 @@ def test_hoja_anotada_se_lee(hoja):
     assert validar_fila(fila_leida, N_CAJAS) == []
     anotada = construir_foto("f001", fila_leida, CAJAS)
     assert [c.numero for c in anotada.sujetos[0].cajas] == [1, 2]
+
+
+def test_conjuntos_no_comparten_ficheros():
+    assert set(CONJUNTOS.values()) == {CALIBRACION, TEST}
+    assert set(CALIBRACION).isdisjoint(TEST)
+    assert TEST.fotos.name == "test"
+    assert TEST.anotacion.name == "anotacion_test.json"
+
+
+def test_anotacion_de_calibracion_se_sigue_leyendo():
+    """La anotación ya escrita de calibración se lee con los modelos de ahora."""
+    if not CALIBRACION.anotacion.is_file():
+        pytest.skip("no está la anotación de calibración")
+    anotacion = leer_anotacion(CALIBRACION)
+    assert len(anotacion.fotos) == 100
 
 
 def test_hoja_mascaras_una_fila_por_sujeto_con_caja(tmp_path):

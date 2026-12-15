@@ -23,7 +23,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
-from anotar_calibracion import FICHERO_ANOTACION, AnotacionCalibracion, FotoAnotada
+from anotar import CALIBRACION, FotoAnotada, leer_anotacion
 
 from tfg_multiagente_composicion_fotografica.metricas import (
     ESCALAS_PATH,
@@ -394,9 +394,7 @@ def imprimir_a1(evaluaciones: list[Evaluacion], elegida: Evaluacion, cumple: boo
 
 
 def main() -> None:
-    anotacion = AnotacionCalibracion.model_validate_json(
-        FICHERO_ANOTACION.read_text(encoding="utf-8")
-    )
+    anotacion = leer_anotacion(CALIBRACION)
     fotos = []
     for anotada in anotacion.fotos:
         fotos.append(medir_foto(anotada))
