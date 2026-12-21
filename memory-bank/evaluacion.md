@@ -280,6 +280,7 @@ falla.
   | `analizar_lote.py <lote>` | E1–E4, ejecuciones completas de E9 y D1–D5 frente a la anotación; falla si las ejecuciones no usan las mismas versiones y, en el lote `test`, si no son las congeladas | `data/analisis_<lote>.json` |
   | `determinismo.py <conjunto>` | Cada herramienta dos veces por foto, con los sujetos de la anotación (E9) | `data/determinismo_<conjunto>.json` |
   | `hoja_juicio.py crear <lote> [n]` y `leer <lote>` | Hoja de E5–E8 (pestañas de párrafos y de observaciones, desplegables de sí o no) y su lectura | `data/juicio_<lote>.xlsx` y `.json` |
+  | `tablas_memoria.py` | Tablas de resultados para la memoria (tarea 7): solo lee los resultados ya guardados | `data/tablas_memoria/` (un CSV por tabla y `tablas.md`) |
 
   Lotes: `ensayo` (calibración) y `test`. Decisiones de detalle: en E3, las cajas se
   emparejan por sus coordenadas (las del triaje salen del registro y las de la anotación de
@@ -498,4 +499,39 @@ juicio del test.
   15,6 s por foto.
 - **Límite declarado:** el usuario sabía qué modelo produjo cada informe al juzgarlo.
 
-Pendiente: las tablas para la memoria (tarea 7).
+### Tablas para la memoria (tarea 7, 2026-12-21)
+
+`experimentos/tablas_memoria.py` escribe en `data/tablas_memoria/` (versionado) **15 tablas**:
+un CSV por tabla (separado por «;», coma decimal y BOM, para abrirlo en Excel) y `tablas.md`
+con todas, para revisarlas y copiarlas a Word (la memoria se escribe en Word, como en la v1).
+Solo lee los resultados ya guardados (`analisis_*`, `juicio_test`, `determinismo_*`,
+`estabilidad_triaje`, `sensibilidad_pesos_test`, `contexto_fila_test` y
+`comparacion_superior`), sin recalcular nada ni llamar a Gemini, y saca los criterios y los
+nombres de los módulos que los fijaron. Se puede volver a ejecutar: las tablas no se editan a
+mano.
+
+| Tabla | Contenido |
+|---|---|
+| 1 | E1–E9 en el test (valor, IC, criterio, si cumple) y el ensayo en calibración al lado |
+| 2 | D1: matriz de confusión de la organización |
+| 3 y 4 | D2: respuesta del sistema con sujetos anotados sin caja (test y ensayo); sin caja por contexto de la fila |
+| 5 | D3: válidas al primer intento y reintentos por agente |
+| 6 | E5 y E6 por dimensión de la crítica |
+| 7 y 8 | D4, E7 y E8 por aspecto; observaciones por foto |
+| 9 | D5: coste y tiempo por tarea |
+| 10 | D6: estabilidad del triaje |
+| 11 y 12 | D7: por contexto de la CNN y por variación de un peso |
+| 13 y 14 | D8: matriz fila × CNN y acuerdo con y sin «otro» |
+| 15 | D9: flash-lite frente a `gemini-3.8-flash` |
+
+- **El desglose por aspecto y por dimensión** sale de la hoja juzgada
+  (`data/juicio_test.xlsx`), porque `juicio_test.json` no guarda el aspecto ni la dimensión
+  de cada fila. Guardas: la hoja debe dar los mismos recuentos que el JSON del juicio, y cada
+  aspecto las mismas observaciones que D4 del análisis.
+- **Redondeo de la mitad hacia arriba**, sobre el valor tal como se escribe: 7,55 → 7,6 (en
+  coma flotante es 7,5499… y el formato de Python daba 7,5). Solo cambia dos medianas de D5
+  (triaje 7,6 s y observaciones 4,1 s).
+- Comprobado una a una con las cifras de este fichero: coinciden todas. En D9, los aciertos de
+  sujeto se dan sin total (no son sobre las 20 fotos, sino sobre las que tienen sujeto anotado
+  con caja).
+- Tests: `tests/test_tablas_memoria.py` (21 rápidos, con resultados sintéticos).

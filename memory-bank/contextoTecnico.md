@@ -123,7 +123,7 @@ experimentos/      # conjunto_datos.py (selección y reparto), umbral_yolo.py,
                    # anotar.py (hojas de anotación de calibración y test, máscaras e importación),
                    # ejecutar_lote.py, analizar_lote.py, determinismo.py, hoja_juicio.py,
                    # sensibilidad_pesos.py, contexto_fila.py, estabilidad_triaje.py y
-                   # modelo_superior.py (fase 3) y
+                   # modelo_superior.py y tablas_memoria.py (fase 3) y
                    # recalibrar.py (fiabilidad de SAM, textura mínima y escalas de lectura)
 models/            # pesos de YOLO, SAM y la CNN
 memory-bank/       # este memory bank

@@ -7,7 +7,7 @@
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **Hecha** (2026-12-10). `crewai run` analiza una foto de principio a fin; `crewai eval` se ejecutó con criterios fijados antes: pasan C1, C2, C4 y las comprobaciones, **C3 no** en f175 (límite declarado, decisión del usuario; ver «Evolución de las decisiones») |
-| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen; juicio de los textos (2026-12-21): E5, E6 y E8 cumplen, E7 no; descriptivos D6–D9 (2026-12-21): `gemini-3.8-flash` no es «mejor» por la regla fijada |
+| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen; juicio de los textos (2026-12-21): E5, E6 y E8 cumplen, E7 no; descriptivos D6–D9 (2026-12-21): `gemini-3.8-flash` no es «mejor» por la regla fijada; tablas para la memoria (2026-12-21, `data/tablas_memoria/`), a falta de la revisión del usuario |
 | 4 | Memoria | — | Pendiente |
 
 ## Qué funciona
@@ -93,11 +93,11 @@
   máscaras, la textura mínima y las escalas de lectura con el método aprobado antes de mirar
   los datos (`metricas.md`). Escribe `parametros/escalas_lectura.json` (ya no provisional) y
   `data/recalibracion.json` (medidas y decisiones).
-- `uv run pytest`: 707 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
+- `uv run pytest`: 728 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
   del conjunto de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37
   de contexto, 10 de detección, 72 de sujetos, 63 de la anotación, 27 de la recalibración,
   59 del triaje, 34 de consolidar, 10 de las piezas comunes de los agentes, 39 de la
-  crítica, 29 de las observaciones, 31 del informe, 12 del índice de la web, 20 del lote, 24 del análisis, 11 de la hoja de juicio y el determinismo y 25 de los descriptivos). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
+  crítica, 29 de las observaciones, 31 del informe, 12 del índice de la web, 20 del lote, 24 del análisis, 11 de la hoja de juicio y el determinismo, 25 de los descriptivos y 21 de las tablas de la memoria). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
   y 3 de las observaciones con Gemini (cuestan dinero).
   `uv run pytest -m integracion`: 640 en verde y 60 saltados (el de grupo en las fotos con
   menos de 2 cajas), en luz y tono, líneas, saliencia, contexto, detección y sujetos sobre las
@@ -114,9 +114,9 @@ juicio probada en 5 fotos: la tarea 2 está hecha. El mismo día, congelación (
 el test, ejecutado una sola vez y analizado (tarea 4): E1–E4 y E9 cumplen (`evaluacion.md`,
 «Resultados»). El 2026-12-21, juicio de los textos (tarea 5): E5 0,99, E6 0,97 y E8 0,94
 cumplen; E7 0,20 no (≤ 0,15). El mismo día, los descriptivos D6–D9 (tarea 6, `evaluacion.md`):
-`gemini-3.8-flash` no es «mejor» por la regla fijada antes. Siguen las tablas (tarea 7) y
-la fase 4 (memoria).
-Después, la fase 4 (memoria).
+`gemini-3.8-flash` no es «mejor» por la regla fijada antes. También el 2026-12-21, las
+tablas para la memoria (tarea 7, `experimentos/tablas_memoria.py`): falta que el usuario las
+revise. Después, la fase 4 (memoria), empezando por decidir su estructura.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -129,7 +129,7 @@ Se definen más adelante, pero **en el momento indicado**:
 | Recalibración de umbrales | **Hecha** (2026-12-04) | Método fijado antes de cruzar ningún dato y resultados en `metricas.md` (secciones «Recalibración»); script `experimentos/recalibrar.py`. Se hizo solo con el conjunto de calibración y los sujetos anotados por el usuario, para que las escalas que dependen del sujeto no arrastren los errores del VLM |
 | Conjunto de datos (Unsplash) | Descarga y separación: **hechas** (2026-12-01; diseño en `conjuntoDatos.md`). Anotación de calibración: fase 1, después de portar YOLO. Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta. **Anotación del test (2026-12-04):** en hojas de cálculo como las de calibración, que el asistente genera cuando el usuario las pida; si se preanota con un LLM se decide entonces (recomendación: no, porque es la referencia con la que se mide el VLM). **Decidido el 2026-12-11** (`evaluacion.md`): el usuario anota todo, sin propuesta del LLM; las variantes degradadas quedan fuera (trabajo futuro) |
 | Registro de cada ejecución | **Construido** (2026-12-08, `informe.py`; ver `patronesSistema.md`); se analiza en la fase 3 | Aprobado por el usuario (2026-12-04). Un fichero por ejecución con la salida estructurada de cada llamada al LLM, tokens de entrada y salida, latencia de cada paso (también de las herramientas de visión), modelo y fecha. El coste se calcula con los tokens y la tarifa del modelo, anotada con su fecha porque las tarifas cambian. Comprobar en la versión instalada de CrewAI cómo da los tokens. Las respuestas guardadas son la única forma de reproducir un informe (el modelo ignora la temperatura). En la fase 3: latencia, tokens y coste por foto, y estabilidad del triaje repitiéndolo sobre una muestra, con los criterios fijados antes de ver resultados |
-| Estructura de la memoria | Cuando el sistema funcione de principio a fin | |
+| Estructura de la memoria | Al empezar la fase 4 (el sistema ya funciona de principio a fin) | La memoria se escribe en Word, como en la v1 (2026-12-21); las tablas de resultados de la fase 3 ya están en `data/tablas_memoria/` |
 | Interfaz gráfica | **Hecha** como visor de solo lectura (2026-12-08, `web/`; ver `patronesSistema.md`). El paso (3), la API de FastAPI, lo descarta el usuario | Historia: **maqueta web en `../WEB-TFG`** (2026-12-05, fuera de este repositorio): HTML, CSS y JS sin dependencias; los datos solo se piden en `js/api.js`, hoy con datos simulados (`js/mock-data.js`). **Plan aprobado (2026-12-05):** (1) ahora no se toca: la tarea 5 diseña el informe para la terminal y como un JSON por ejecución, y es la web la que se adapta a ese contrato, no al revés; (2) al cerrar la fase 2, si se quiere para la defensa, la web lee los JSON de informes ya generados (servidor estático, sin FastAPI y sin coste de Gemini); (3) API de FastAPI con subida de fotos, solo al final y si sobra tiempo (cada foto son 3 llamadas a Gemini). **Desajustes de la maqueta que hay que corregir al conectarla:** falta el paso `observaciones` (5b) en `PASOS_FLOW` y en el informe (R2); contextos imposibles con el umbral de 0,85 (f175 0,81, f123 0,74 y f017 0,66 serían «otro»); el triaje de f017 dice «varios» y la ejecución real dio «ninguno»; críticas, probabilidades y tokens redactados a mano. **Los datos simulados nunca van a la memoria ni a la defensa como resultados del sistema** |
 
 ## Trabajo futuro (fuera de alcance)
@@ -233,5 +233,6 @@ OpenCV).
 | 2026-12-15 | **Test ejecutado una sola vez** (tarea 4, con el permiso del usuario; 0,37 USD): 99 de 100 ejecuciones completas (falla f087, «grupo» con una caja) y 100 de 100 deterministas; E1 κ 0,90, E2 κ 0,96, E3 0,95 y E4 0,91: se cumplen todos los criterios automáticos. Los desacuerdos se describen y no se corrigen (sistema congelado) |
 | 2026-12-21 | **Juicio de los textos del test** (tarea 5, el usuario juzga 275 párrafos y 225 observaciones): E5 0,99, E6 0,97 y E8 0,94 cumplen; **E7 0,20 no cumple** (≤ 0,15), sobre todo por el aspecto «luz» (22 de 44). El criterio no se relaja ni se toca el prompt: es un resultado de la memoria, y D9 dirá si un modelo superior lo respeta mejor |
 | 2026-12-21 | **Descriptivos de la tarea 6** (con el permiso del usuario para el gasto, 0,48 USD en total): D7 y D8 solo con código; D6 con 3 triajes más en 20 fotos; D9 con `gemini-3.8-flash` en las mismas 20, cambiando el modelo y la tarifa solo en el proceso del script (aprobado por el usuario: el sistema congelado no se toca) |
+| 2026-12-21 | Tablas para la memoria (tarea 7): la memoria se escribe en Word, como en la v1. Un script genera las tablas de resultados ya rellenas a partir de los JSON de `data/` (un CSV por tabla y `tablas.md`), para no copiar cifras a mano; se regeneran, no se editan |
 | 2026-12-21 | **D9:** el usuario juzga los 20 informes de `gemini-3.8-flash`. Con la regla fijada antes no es «mejor» (0 mejoras, 0 empeoramientos; C3 +0,09, por debajo de 0,10, y no se relaja): el sistema sigue con flash-lite y el cambio de modelo no va a trabajo futuro por este criterio |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |
