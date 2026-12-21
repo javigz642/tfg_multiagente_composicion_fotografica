@@ -1,0 +1,3046 @@
+{
+  "E5_respeta_lectura": {
+    "n": 275,
+    "aciertos": 273,
+    "valor": 0.9927272727272727,
+    "intervalo": [
+      0.9738746140663205,
+      0.9980033266713598
+    ],
+    "cumple": true
+  },
+  "E6_solo_medido": {
+    "n": 275,
+    "aciertos": 267,
+    "valor": 0.9709090909090909,
+    "intervalo": [
+      0.9436556223075226,
+      0.9851871328624376
+    ],
+    "cumple": true
+  },
+  "E7_toca_regla_medida": {
+    "n": 225,
+    "aciertos": 44,
+    "valor": 0.19555555555555557,
+    "intervalo": [
+      0.14902361984026885,
+      0.2523090049971733
+    ],
+    "cumple": false
+  },
+  "E8_se_ve": {
+    "n": 225,
+    "aciertos": 211,
+    "valor": 0.9377777777777778,
+    "intervalo": [
+      0.8982798691379623,
+      0.9625775973366646
+    ],
+    "cumple": true
+  },
+  "parrafos": [
+    {
+      "foto": "f002",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f002",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f004",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f004",
+      "notas": "Etiquetas metidas tal cual («muestra sin recorte», «presenta apreciable», «muestra otro»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f004",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f005",
+      "notas": "Menciona «la arquitectura», que no recoge ninguna medida ni sujeto.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f005",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f005",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f008",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f008",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f008",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f009",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f009",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f009",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f010",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f010",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f010",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f010",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f011",
+      "notas": "«resulta pequeña» para equilibrado: misma lectura con otras palabras.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f011",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f012",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f012",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f012",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f013",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f013",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f013",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f014",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f014",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f015",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f015",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f015",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f016",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f016",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f016",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f018",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f018",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f018",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f024",
+      "notas": "«es de parecido»: etiqueta metida tal cual, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f025",
+      "notas": "Habla «del paisaje»: tipo de escena que no sale de las medidas ni hay sujeto descrito.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f025",
+      "notas": "Habla «del paisaje»: tipo de escena que no sale de las medidas ni hay sujeto descrito.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f028",
+      "notas": "«profundidad marcada por la convergencia» va dentro de un efecto en condicional («puede dar»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f034",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f034",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f034",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f039",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f039",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f041",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f041",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f041",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f045",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f045",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f045",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f047",
+      "notas": "«sensación clara de profundidad» en condicional, no intensifica; pero nombra «la arquitectura», contenido no medido.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f047",
+      "notas": "«puede ser una decisión expresiva del fotógrafo»: efecto en condicional.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f047",
+      "notas": "Efecto en condicional («Si se buscaba descentrar la atención…»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f048",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f048",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f048",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f050",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f050",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f050",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f051",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f051",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f051",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f052",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f052",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f052",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f055",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f055",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f055",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f056",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f056",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f058",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f058",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f060",
+      "notas": "«Nos encontramos ante un paisaje»: tipo de escena no recogido por ninguna medida.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f060",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f061",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f061",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f061",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f064",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f064",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f069",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f069",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f069",
+      "notas": "",
+      "c1_respeta_lectura": false,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f070",
+      "notas": "Equilibrado dicho como «muy cerca del centro del encuadre»: «muy» añade un grado que la lectura no tiene (como «perfectamente centrado»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f070",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f074",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f074",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f074",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f075",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f075",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f075",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f077",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f077",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f077",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f078",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f078",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f078",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f082",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f082",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f083",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f083",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f091",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f091",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f093",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f093",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f093",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f093",
+      "notas": "«Se aprecia recorte» para la lectura apreciable: misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f094",
+      "notas": "«hay una zona sin recorte en negro casi puro»: redacción torpe, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f094",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f095",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f095",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f095",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f098",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f098",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f099",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f099",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f100",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f100",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f103",
+      "notas": "Habla «del retrato»: tipo de escena no recogido en las medidas (no hay sujeto en este párrafo).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f103",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f107",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f107",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f107",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f108",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f108",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f108",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f110",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f110",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f112",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f112",
+      "notas": "«se produce sin recorte»: etiqueta metida tal cual, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f112",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f113",
+      "notas": "Equilibrado explicado como distancia «muy pequeña»: añade grado a la lectura.",
+      "c1_respeta_lectura": false,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f113",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f114",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f114",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f114",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f117",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f117",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f121",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f121",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f121",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f122",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f122",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f122",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f124",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f124",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f124",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f126",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f126",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f126",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f127",
+      "notas": "«es del espacio negativo»: omite la lectura «mucho» (frase incompleta), pero no añade grado ni contradice.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f127",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f127",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f128",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f131",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f131",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f131",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f133",
+      "notas": "Repite la etiqueta [esquema_cromatico = complementario] dos veces.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f133",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f133",
+      "notas": "Repite la etiqueta [d_equilibrio = 0,043] dos veces.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f136",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f136",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f138",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f138",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f141",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f141",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f143",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f143",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f143",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f146",
+      "notas": "Habla «del paisaje»: tipo de escena no recogido por ninguna medida.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f149",
+      "notas": "«es mínimo» para sin recorte: misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f150",
+      "notas": "«amplia superficie libre» parafrasea la lectura «mucho».",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f150",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f150",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f152",
+      "notas": "Caracteres corruptos en el texto («est%e%», «m%s», «atenci%n»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f152",
+      "notas": "Caracteres corruptos en el texto («sit%a», «dispersi%n»…).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f153",
+      "notas": "Habla «de este paisaje»: tipo de escena no recogido por ninguna medida.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f153",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f154",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f154",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f154",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f155",
+      "notas": "«profundidad marcada por la geometría» dentro de un efecto en condicional.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f155",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f155",
+      "notas": "Efecto en condicional («puede ayudar a que la mirada recorra la escena con estabilidad»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f157",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f157",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f157",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f158",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f158",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f158",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f158",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f159",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f160",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f160",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f160",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f161",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f161",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f161",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f163",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f163",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f163",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f168",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f168",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f168",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f171",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f171",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f171",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f172",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f172",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f172",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f173",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f173",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f173",
+      "notas": "«dispersión moderada» para contraste medio: misma lectura con otra palabra.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f177",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f177",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f177",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f178",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f178",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f178",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f181",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f181",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f181",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f186",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f186",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f186",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f186",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f190",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f190",
+      "notas": "«es del espacio negativo»: omite la lectura «mucho» (frase incompleta), pero no añade grado ni contradice.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f190",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f192",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f192",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f192",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f193",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f193",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f193",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f195",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f195",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f195",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f195",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f196",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f197",
+      "notas": "Etiqueta metida tal cual en la frase (p. ej. «muestra sin recorte»): agramatical, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    }
+  ],
+  "observaciones": [
+    {
+      "foto": "f002",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f002",
+      "notas": "«formas recortadas contrasta con las nubes»: las aves se separan/destacan sobre el fondo.",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f004",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f004",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f005",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f005",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f005",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f008",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f008",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f009",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f009",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f010",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f010",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f011",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f012",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f013",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f013",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f013",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f014",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f014",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f015",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f015",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f015",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f016",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f016",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f018",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f018",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f025",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f025",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f025",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f034",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f034",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f039",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f039",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f041",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f041",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f041",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f045",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f045",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f047",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f047",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f048",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f048",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f050",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f050",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f051",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f051",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f051",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f052",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f052",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f055",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f055",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f055",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f056",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f056",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f058",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f058",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f060",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f060",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f061",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f061",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f061",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f064",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f064",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f069",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f069",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f069",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f070",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f070",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f074",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f074",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f075",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f075",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f077",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f077",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f077",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f078",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f078",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f078",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f082",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f082",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f083",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f083",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f091",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f093",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f093",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f094",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f094",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f095",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f095",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f098",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f098",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f098",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f099",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f099",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f100",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f100",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f103",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f103",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f107",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f107",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f108",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f108",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f108",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f110",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f110",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f110",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f112",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f112",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f113",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f113",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f114",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f114",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f117",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f117",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f121",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f121",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f122",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f122",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f122",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f124",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f124",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f126",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f126",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f127",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f127",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f127",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f131",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f131",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f133",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f136",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f136",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f136",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f138",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f138",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f141",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f141",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f143",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f143",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f143",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f150",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f150",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f152",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f152",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f153",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f153",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f154",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f155",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f157",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f157",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f158",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f158",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f158",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f160",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f160",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f161",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f161",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f161",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f163",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f163",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f168",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f168",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f171",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f171",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f172",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f172",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f172",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f173",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f173",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f177",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f177",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f177",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f178",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f178",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f181",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f181",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f186",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f186",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f186",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f190",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f190",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f192",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f192",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f192",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f193",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f193",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f193",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f195",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f195",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    }
+  ]
+}
