@@ -1,0 +1,281 @@
+{
+  "fotos": [
+    "f024",
+    "f028",
+    "f060",
+    "f088",
+    "f113",
+    "f119",
+    "f128",
+    "f133",
+    "f134",
+    "f146",
+    "f149",
+    "f152",
+    "f154",
+    "f155",
+    "f159",
+    "f162",
+    "f191",
+    "f194",
+    "f196",
+    "f197"
+  ],
+  "modelos": {
+    "flash_lite": {
+      "versiones": {
+        "modelo": "gemini/gemini-3.5-flash-lite",
+        "escalas": "2026-12-04-recalibracion",
+        "prompt_triaje": "2026-12-10",
+        "prompt_observaciones": "2026-12-10",
+        "prompt_critica": "2026-12-10"
+      },
+      "completas": 20,
+      "fotos": 20,
+      "acuerdo_perspectiva": 19,
+      "acuerdo_hay_sujeto": 19,
+      "aciertos_sujeto": 9,
+      "parrafos": 56,
+      "observaciones": 45,
+      "parrafos_c1_y_c2": 0.9464285714285714,
+      "observaciones_sin_solape": 0.8888888888888888,
+      "observaciones_se_ven": 0.9555555555555556,
+      "reintentos": {
+        "triaje": {
+          "primer_intento": {
+            "n": 20,
+            "aciertos": 19,
+            "valor": 0.95,
+            "intervalo": [
+              0.7638641064874331,
+              0.9911187805671268
+            ],
+            "cumple": null
+          },
+          "reintentos": 1,
+          "max_intentos": 2
+        },
+        "observaciones": {
+          "primer_intento": {
+            "n": 20,
+            "aciertos": 20,
+            "valor": 1.0,
+            "intervalo": [
+              0.8388698745050667,
+              1.0
+            ],
+            "cumple": null
+          },
+          "reintentos": 0,
+          "max_intentos": 1
+        },
+        "critica": {
+          "primer_intento": {
+            "n": 20,
+            "aciertos": 19,
+            "valor": 0.95,
+            "intervalo": [
+              0.7638641064874331,
+              0.9911187805671268
+            ],
+            "cumple": null
+          },
+          "reintentos": 1,
+          "max_intentos": 2
+        }
+      },
+      "coste_tiempo": {
+        "triaje": {
+          "coste": {
+            "mediana": 0.0012559999999999997,
+            "p90": 0.0013011999999999998,
+            "total": 0.0263014
+          },
+          "segundos_llm": {
+            "mediana": 8.785,
+            "p90": 17.423000000000002,
+            "total": 200.15
+          }
+        },
+        "observaciones": {
+          "coste": {
+            "mediana": 0.00102095,
+            "p90": 0.00119651,
+            "total": 0.020537899999999998
+          },
+          "segundos_llm": {
+            "mediana": 4.615,
+            "p90": 8.311,
+            "total": 99.58
+          }
+        },
+        "critica": {
+          "coste": {
+            "mediana": 0.0013533,
+            "p90": 0.0016809800000000003,
+            "total": 0.0268083
+          },
+          "segundos_llm": {
+            "mediana": 1.545,
+            "p90": 2.3409999999999997,
+            "total": 33.37
+          }
+        },
+        "total": {
+          "coste": {
+            "mediana": 0.003557,
+            "p90": 0.004310630000000001,
+            "total": 0.0736476
+          },
+          "segundos": {
+            "mediana": 15.620000000000001,
+            "p90": 27.454,
+            "total": 348.21999999999997
+          }
+        },
+        "moneda": "USD"
+      }
+    },
+    "superior": {
+      "versiones": {
+        "modelo": "gemini/gemini-3.8-flash",
+        "escalas": "2026-12-04-recalibracion",
+        "prompt_triaje": "2026-12-10",
+        "prompt_observaciones": "2026-12-10",
+        "prompt_critica": "2026-12-10"
+      },
+      "completas": 20,
+      "fotos": 20,
+      "acuerdo_perspectiva": 20,
+      "acuerdo_hay_sujeto": 20,
+      "aciertos_sujeto": 9,
+      "parrafos": 54,
+      "observaciones": 56,
+      "parrafos_c1_y_c2": 0.9074074074074074,
+      "observaciones_sin_solape": 0.9821428571428571,
+      "observaciones_se_ven": 0.9821428571428571,
+      "reintentos": {
+        "triaje": {
+          "primer_intento": {
+            "n": 20,
+            "aciertos": 20,
+            "valor": 1.0,
+            "intervalo": [
+              0.8388698745050667,
+              1.0
+            ],
+            "cumple": null
+          },
+          "reintentos": 0,
+          "max_intentos": 1
+        },
+        "observaciones": {
+          "primer_intento": {
+            "n": 20,
+            "aciertos": 20,
+            "valor": 1.0,
+            "intervalo": [
+              0.8388698745050667,
+              1.0
+            ],
+            "cumple": null
+          },
+          "reintentos": 0,
+          "max_intentos": 1
+        },
+        "critica": {
+          "primer_intento": {
+            "n": 20,
+            "aciertos": 20,
+            "valor": 1.0,
+            "intervalo": [
+              0.8388698745050667,
+              1.0
+            ],
+            "cumple": null
+          },
+          "reintentos": 0,
+          "max_intentos": 1
+        }
+      },
+      "coste_tiempo": {
+        "triaje": {
+          "coste": {
+            "mediana": 0.0041208749999999995,
+            "p90": 0.006527700000000003,
+            "total": 0.09427050000000001
+          },
+          "segundos_llm": {
+            "mediana": 11.425,
+            "p90": 15.229000000000003,
+            "total": 224.15
+          }
+        },
+        "observaciones": {
+          "coste": {
+            "mediana": 0.00573075,
+            "p90": 0.006896175,
+            "total": 0.115041
+          },
+          "segundos_llm": {
+            "mediana": 14.98,
+            "p90": 19.651,
+            "total": 297.86
+          }
+        },
+        "critica": {
+          "coste": {
+            "mediana": 0.007915124999999999,
+            "p90": 0.011978550000000006,
+            "total": 0.19111424999999999
+          },
+          "segundos_llm": {
+            "mediana": 18.54,
+            "p90": 24.954000000000008,
+            "total": 404.88
+          }
+        },
+        "total": {
+          "coste": {
+            "mediana": 0.018661499999999998,
+            "p90": 0.025592925,
+            "total": 0.40042574999999997
+          },
+          "segundos": {
+            "mediana": 45.585,
+            "p90": 53.667,
+            "total": 941.0699999999999
+          }
+        },
+        "moneda": "USD"
+      }
+    }
+  },
+  "decision": {
+    "diferencias": {
+      "acuerdo_perspectiva": {
+        "diferencia": 1,
+        "sentido": "igual"
+      },
+      "acuerdo_hay_sujeto": {
+        "diferencia": 1,
+        "sentido": "igual"
+      },
+      "aciertos_sujeto": {
+        "diferencia": 0,
+        "sentido": "igual"
+      },
+      "parrafos_c1_y_c2": {
+        "diferencia": -0.039021164,
+        "sentido": "igual"
+      },
+      "observaciones_sin_solape": {
+        "diferencia": 0.093253968,
+        "sentido": "igual"
+      }
+    },
+    "mejoras": 0,
+    "empeoramientos": 0,
+    "mejor": false
+  }
+}

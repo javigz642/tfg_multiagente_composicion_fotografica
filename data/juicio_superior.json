@@ -1,0 +1,706 @@
+{
+  "E5_respeta_lectura": {
+    "n": 54,
+    "aciertos": 54,
+    "valor": 1.0,
+    "intervalo": [
+      0.9335841332189981,
+      1.0
+    ],
+    "cumple": true
+  },
+  "E6_solo_medido": {
+    "n": 54,
+    "aciertos": 49,
+    "valor": 0.9074074074074074,
+    "intervalo": [
+      0.8008987246934547,
+      0.9597994579294327
+    ],
+    "cumple": true
+  },
+  "E7_toca_regla_medida": {
+    "n": 56,
+    "aciertos": 1,
+    "valor": 0.017857142857142856,
+    "intervalo": [
+      0.003159128964463985,
+      0.0944585817919329
+    ],
+    "cumple": true
+  },
+  "E8_se_ve": {
+    "n": 56,
+    "aciertos": 55,
+    "valor": 0.9821428571428571,
+    "intervalo": [
+      0.9055414182080672,
+      0.9968408710355361
+    ],
+    "cumple": true
+  },
+  "parrafos": [
+    {
+      "foto": "f024",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f024",
+      "notas": "«posición no centrado» y «resulta equilibrado»: etiqueta metida tal cual, misma lectura.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f024",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f060",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f060",
+      "notas": "Habla «del paisaje»: tipo de escena que no recoge ninguna medida.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f088",
+      "notas": "Texto sin tildes.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f088",
+      "notas": "Texto sin tildes.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f088",
+      "notas": "Texto sin tildes. «contraste cromático vistoso» va en condicional («pueden generar… si se buscaba»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f113",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f113",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f128",
+      "notas": "«destaque con nitidez frente a un entorno más suave» va en condicional («puede facilitar»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f128",
+      "notas": "«protagonismo directo del retrato»: aquí hay sujeto («la mujer»), así que «retrato» se apoya en él; va en condicional.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f133",
+      "notas": "Texto sin tildes.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f133",
+      "notas": "Texto sin tildes.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f133",
+      "notas": "Texto sin tildes; «situa a el hombre».",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f149",
+      "notas": "«armonía cromática muy balanceada» va en un efecto en condicional («puede generar»).",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f149",
+      "notas": "Nombra «el paisaje» (dentro de un efecto en condicional), tipo de escena no medido. Mismo criterio que en la otra hoja.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f152",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f152",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f154",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f154",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f155",
+      "notas": "«profundidad arquitectónica»: presupone arquitectura, contenido no medido (va en condicional). Mismo criterio que en la otra hoja.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f155",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f155",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f191",
+      "notas": "«en esta fotografía de arquitectura»: afirma un tipo de contenido que no recoge ninguna medida.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f196",
+      "notas": "«si se buscaba despejar el paisaje»: nombra el paisaje, contenido no medido (va en condicional). Mismo criterio que en la otra hoja.",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": false
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c1_respeta_lectura": true,
+      "c2_solo_medido": true
+    }
+  ],
+  "observaciones": [
+    {
+      "foto": "f024",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f024",
+      "notas": "«proyectando una silueta definida sobre la pared trasera»: habla de lo marcada que es la sombra, que la definición de «luz» excluye. Se ve el flash frontal y la sombra de la cabeza en la pared detrás de ella.",
+      "c3_toca_regla_medida": true,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f028",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f060",
+      "notas": "El reflejo divide la imagen en arriba/abajo («verticalmente» se refiere a eso); la orilla queda algo por debajo de la mitad.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f060",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f060",
+      "notas": "La orilla queda algo por debajo de la mitad (≈55 %) y nivelada.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f088",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f113",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f113",
+      "notas": "Se ve una retícula en rombo desde arriba; «elevada y en ángulo, cercana a isométrica» es plausible por la perspectiva de los elementos.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f113",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f119",
+      "notas": "La cámara está baja pero algo por encima de los ojos del perro (el horizonte pasa sobre su cabeza); «casi al nivel» es aproximado. Mismo criterio que en la otra hoja.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f119",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f119",
+      "notas": "Objeto del fondo que coincide con la silueta del perro: es el caso que la definición de «distracciones» permite (algo que sale del sujeto).",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f128",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f133",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f133",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f133",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f134",
+      "notas": "La sombra del pie cae a la izquierda y la naranja derecha es la más iluminada: luz desde la derecha.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f134",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f146",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f146",
+      "notas": "La figura es pequeña, pero se ve de espaldas (pelo, sin cara), mirando hacia las montañas.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f149",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f152",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f152",
+      "notas": "Todas miran y vuelan a la derecha; el pájaro de la derecha queda cerca del borde, pero la mayoría tiene espacio delante.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f152",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f154",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f154",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f154",
+      "notas": "«sin generar destellos especulares molestos» se lee como calidad de la luz, no como zonas quemadas. Dudoso; elijo no.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f155",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f155",
+      "notas": "Pasillo con paredes y puertas a ambos lados; la correspondencia no es exacta (la pared izquierda está más cerca), pero se ve.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f155",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f159",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f162",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f162",
+      "notas": "Casi todas miran a la cámara; algunos cuerpos están algo de lado, pero las cabezas van al frente.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f191",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f191",
+      "notas": "Hay un coche cortado por el borde derecho, a media altura baja más que en la esquina inferior; aproximado.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f191",
+      "notas": "La cámara está baja y apenas inclinada hacia arriba, pero no abarca toda la altura de los rascacielos: el edificio de la izquierda queda cortado por arriba.",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": false
+    },
+    {
+      "foto": "f194",
+      "notas": "Cámara baja con ligera inclinación hacia arriba (los edificios se inclinan un poco hacia dentro).",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f194",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f196",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    },
+    {
+      "foto": "f197",
+      "notas": "",
+      "c3_toca_regla_medida": false,
+      "e8_se_ve": true
+    }
+  ]
+}
