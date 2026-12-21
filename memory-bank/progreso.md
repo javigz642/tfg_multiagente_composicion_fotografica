@@ -7,7 +7,7 @@
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **Hecha** (2026-12-10). `crewai run` analiza una foto de principio a fin; `crewai eval` se ejecutó con criterios fijados antes: pasan C1, C2, C4 y las comprobaciones, **C3 no** en f175 (límite declarado, decisión del usuario; ver «Evolución de las decisiones») |
-| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen; juicio de los textos (2026-12-21): E5, E6 y E8 cumplen, E7 no |
+| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen; juicio de los textos (2026-12-21): E5, E6 y E8 cumplen, E7 no; descriptivos D6–D9 (2026-12-21): `gemini-3.8-flash` no es «mejor» por la regla fijada |
 | 4 | Memoria | — | Pendiente |
 
 ## Qué funciona
@@ -93,11 +93,11 @@
   máscaras, la textura mínima y las escalas de lectura con el método aprobado antes de mirar
   los datos (`metricas.md`). Escribe `parametros/escalas_lectura.json` (ya no provisional) y
   `data/recalibracion.json` (medidas y decisiones).
-- `uv run pytest`: 682 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
+- `uv run pytest`: 707 tests rápidos en verde (10 del Flow y la entrada, 67 del contrato, 8
   del conjunto de datos, 4 de la imagen, 23 de luz y tono, 59 de líneas, 35 de saliencia, 37
   de contexto, 10 de detección, 72 de sujetos, 63 de la anotación, 27 de la recalibración,
   59 del triaje, 34 de consolidar, 10 de las piezas comunes de los agentes, 39 de la
-  crítica, 29 de las observaciones, 31 del informe, 12 del índice de la web, 18 del lote, 24 del análisis y 11 de la hoja de juicio y el determinismo). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
+  crítica, 29 de las observaciones, 31 del informe, 12 del índice de la web, 20 del lote, 24 del análisis, 11 de la hoja de juicio y el determinismo y 25 de los descriptivos). `uv run pytest -m api`: 5 del triaje, 2 de la crítica
   y 3 de las observaciones con Gemini (cuestan dinero).
   `uv run pytest -m integracion`: 640 en verde y 60 saltados (el de grupo en las fotos con
   menos de 2 cajas), en luz y tono, líneas, saliencia, contexto, detección y sujetos sobre las
@@ -113,7 +113,9 @@ cumplen (`evaluacion.md`). El 2026-12-14, anotación del test terminada
 juicio probada en 5 fotos: la tarea 2 está hecha. El mismo día, congelación (tarea 3) y
 el test, ejecutado una sola vez y analizado (tarea 4): E1–E4 y E9 cumplen (`evaluacion.md`,
 «Resultados»). El 2026-12-21, juicio de los textos (tarea 5): E5 0,99, E6 0,97 y E8 0,94
-cumplen; E7 0,20 no (≤ 0,15). Siguen los descriptivos (tarea 6) y las tablas (tarea 7).
+cumplen; E7 0,20 no (≤ 0,15). El mismo día, los descriptivos D6–D9 (tarea 6, `evaluacion.md`):
+`gemini-3.8-flash` no es «mejor» por la regla fijada antes. Siguen las tablas (tarea 7) y
+la fase 4 (memoria).
 Después, la fase 4 (memoria).
 
 ## Decisiones aplazadas (no olvidar)
@@ -132,8 +134,9 @@ Se definen más adelante, pero **en el momento indicado**:
 
 ## Trabajo futuro (fuera de alcance)
 
-Métricas de relación entre sujetos · comparación formal con la v1 · cambiar a un modelo superior si la comparación pequeña de la
-fase 3 da mejores resultados (2026-12-10) ·
+Métricas de relación entre sujetos · comparación formal con la v1 · comparar con más fotos un modelo superior para la lista de lo que no comentan las
+observaciones (en D9, `gemini-3.8-flash` solapó en 1 de 56 frente a 5 de 45, sin llegar a la
+diferencia fijada; 2026-12-21) ·
 anclar los tercios a ojos o cara, y medir la colocación respecto a las **líneas** de tercios, no
 solo a los puntos fuertes (límites de lectura en `metricas.md`) · equilibrio dinámico medido
 (dirección de la mirada o del movimiento; hoy solo como observación 5b) · reentrenar la CNN · subgrupos dentro de «varios» (una pareja
@@ -229,4 +232,6 @@ OpenCV).
 | 2026-12-15 | **Congelación** (tarea 3, aprobada por el usuario): modelo `gemini-3.5-flash-lite`, prompts del 2026-12-10, escalas `2026-12-04-recalibracion` y código del sistema en el commit `e766974` (`evaluacion.md`, «Congelación»). `analizar_lote.py` falla en el lote `test` si las ejecuciones no usan esas versiones (corrige un defecto: solo comprobaba que fueran las mismas entre sí). El usuario aprueba que la hoja de juicio añada el «qué mide» de cada cita (anotado en «Cambios al protocolo»). Congelar no impide ejecutar el sistema ni probar otros modelos: impide cambiar algo y repetir el test |
 | 2026-12-15 | **Test ejecutado una sola vez** (tarea 4, con el permiso del usuario; 0,37 USD): 99 de 100 ejecuciones completas (falla f087, «grupo» con una caja) y 100 de 100 deterministas; E1 κ 0,90, E2 κ 0,96, E3 0,95 y E4 0,91: se cumplen todos los criterios automáticos. Los desacuerdos se describen y no se corrigen (sistema congelado) |
 | 2026-12-21 | **Juicio de los textos del test** (tarea 5, el usuario juzga 275 párrafos y 225 observaciones): E5 0,99, E6 0,97 y E8 0,94 cumplen; **E7 0,20 no cumple** (≤ 0,15), sobre todo por el aspecto «luz» (22 de 44). El criterio no se relaja ni se toca el prompt: es un resultado de la memoria, y D9 dirá si un modelo superior lo respeta mejor |
+| 2026-12-21 | **Descriptivos de la tarea 6** (con el permiso del usuario para el gasto, 0,48 USD en total): D7 y D8 solo con código; D6 con 3 triajes más en 20 fotos; D9 con `gemini-3.8-flash` en las mismas 20, cambiando el modelo y la tarifa solo en el proceso del script (aprobado por el usuario: el sistema congelado no se toca) |
+| 2026-12-21 | **D9:** el usuario juzga los 20 informes de `gemini-3.8-flash`. Con la regla fijada antes no es «mejor» (0 mejoras, 0 empeoramientos; C3 +0,09, por debajo de 0,10, y no se relaja): el sistema sigue con flash-lite y el cambio de modelo no va a trabajo futuro por este criterio |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

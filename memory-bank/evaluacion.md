@@ -404,4 +404,98 @@ completas), juzgada por el usuario con la guía fijada antes; lectura en
   resultado** de la memoria. La comparación con `gemini-3.8-flash` (D9) dirá si un modelo
   superior respeta mejor la lista de lo que no se comenta.
 
-Pendientes: los descriptivos D6–D9 (tarea 6) y las tablas para la memoria (tarea 7).
+### Test: descriptivos (tarea 6, 2026-12-21)
+
+**D6. Estabilidad del triaje** (`experimentos/estabilidad_triaje.py`,
+`data/estabilidad_triaje.json`, con las respuestas). Las 20 fotos del sorteo: f024, f028,
+f060, f088, f113, f119, f128, f133, f134, f146, f149, f152, f154, f155, f159, f162, f191,
+f194, f196 y f197 (ninguna es f087). 3 triajes más por foto, con la detección repetida (las
+mismas cajas que en el test, lo comprueba el script): las 60 respuestas válidas, sin errores
+de la API; 0,078 USD. Cajas comparadas por sujeto, sin importar el orden de los sujetos.
+
+| Aspecto | Fotos con las 4 respuestas idénticas |
+|---|---|
+| Organización | 19 de 20 (0,95) |
+| Cajas elegidas | 18 de 20 (0,90) |
+| Perspectiva | 19 de 20 (0,95) |
+| Las tres a la vez | 17 de 20 (0,85) |
+
+Las 3 fotos inestables cambian en 1 de las 4 respuestas, y son casos frontera: f113
+(perspectiva sí en 3, no en 1; es uno de los 4 desacuerdos de E1), f133 (único en 3,
+ninguno en 1) y f154 (caja 1 en 3, sin caja en 1; es uno de los 4 casos de D2 en los que el
+sistema mide otro objeto, y en esa repetición lo deja sin caja, como la anotación). Lectura:
+el modelo ignora la temperatura, pero el triaje es estable salvo en las fotos dudosas; por eso
+el registro guarda cada respuesta.
+
+**D7. Sensibilidad de los pesos W** (`experimentos/sensibilidad_pesos.py test`,
+`data/sensibilidad_pesos_test.json`; solo código). 99 ejecuciones completas; el orden
+recalculado coincide con el de cada ejecución en las 99 (lo comprueba el script). Solo cuentan
+las dimensiones con hechos: 29 fotos tienen 2, 63 tienen 3 y 7 tienen 4. El peso movido se
+redondea a 2 decimales antes de renormalizar (sin ello, 0,17 + 0,05 rompía por coma flotante
+el empate con 0,22).
+- **(a) ±0,05:** el orden cambia con alguna de las 8 variaciones en **66 de 99** (0,67). Por
+  contexto: retrato 0 de 15, paisaje 4 de 20, animal 14 de 15, producto 14 de 15,
+  arquitectura 18 de 18 y «otro» 16 de 16 (en la fila uniforme cualquier variación deshace el
+  empate). Las variaciones que más cambian: composición −0,05 (34) y luz y tono +0,05 (30).
+  Muchas filas de W separan dos dimensiones por 0,05 o menos: en esos contextos el orden es
+  frágil, en retrato y paisaje no.
+- **(b) Pesos iguales:** el orden cambia en **83 de 83** fotos (sin las 16 «otro»), **por
+  construcción**: composición y luz y tono tienen hechos en todas las fotos (`d_equilibrio`
+  y la clave tonal aplican siempre), en todas las filas de W luz y tono pesa más que
+  composición, y con pesos iguales manda el orden de `Dimension`, que pone composición
+  primero. Lectura: sin la CNN la crítica seguiría siempre el mismo orden fijo; con ella
+  empieza por la dimensión que su contexto prioriza.
+
+**D8. CNN frente a la fila** (`experimentos/contexto_fila.py test`,
+`data/contexto_fila_test.json`; la CNN sobre las 100 fotos, también f087; da la misma
+etiqueta que las 99 ejecuciones). Coincide con la fila en **79 de 100** (0,79); «otro» en
+**16 de 100**; sin las «otro», **79 de 84** (0,94). La clase más probable, sin el umbral de
+0,85, coincide en 90 de 100: casi todo lo que se pierde es por el umbral, no por confundir
+la clase. Los 5 errores con clase: animal → paisaje, arquitectura → paisaje, producto →
+arquitectura y retrato → arquitectura (2). «Otro» por fila: animal 4, arquitectura 4,
+producto 3, retrato 3 y paisaje 2.
+
+**D9. Modelo superior: ejecución** (`experimentos/modelo_superior.py ejecutar`, lote
+`superior`, `data/lote_superior.json`). El Flow completo con `gemini/gemini-3.8-flash` en las
+20 fotos de D6, con los prompts y las escalas congelados. El sistema no se toca: el script
+cambia el modelo y la tarifa (`data/tarifa_gemini_3_8_flash.json`) solo en la memoria de su
+proceso, y cada `registro.json` guarda el modelo usado. **20 de 20 completas**, sin errores de
+la API; **0,40 USD** (0,020 por foto, unas 5,5 veces flash-lite); mediana de 45,9 s por foto
+(flash-lite, 14,0 s en el test). La parte automática no se miró hasta después del
+juicio de los textos.
+
+**D9. Comparación** (2026-12-21; el usuario juzga `data/juicio_superior.xlsx` con la misma
+guía, `data/juicio_superior.json`; `modelo_superior.py comparar`,
+`data/comparacion_superior.json`). Las mismas 20 fotos; flash-lite con su ejecución y su
+juicio del test.
+
+| Medida | flash-lite | `gemini-3.8-flash` | Diferencia (cuenta si ≥ 2 fotos o ≥ 0,10) |
+|---|---|---|---|
+| Acuerdo en perspectiva | 19 de 20 | 20 de 20 | +1: no cuenta |
+| Acuerdo en hay sujeto | 19 de 20 | 20 de 20 | +1: no cuenta |
+| Aciertos de sujeto (IoU ≥ 0,5) | 9 | 9 | 0 |
+| Párrafos que pasan C1 y C2 | 53 de 56 (0,95) | 49 de 54 (0,91) | −0,04: no cuenta |
+| Observaciones sin solape (C3) | 40 de 45 (0,89) | 55 de 56 (0,98) | +0,09: no cuenta |
+| Observaciones que se ven (E8, fuera de la decisión) | 43 de 45 (0,96) | 55 de 56 (0,98) | — |
+
+- **Resultado: no es «mejor»** según la regla fijada antes (0 mejoras y 0 empeoramientos). El
+  sistema sigue con flash-lite, como estaba previsto, y no hay cambio de modelo que llevar a
+  trabajo futuro por este criterio.
+- **Lo más cerca de contar es C3:** el modelo superior toca una regla medida en 1 de 56
+  observaciones (f024, la sombra marcada dentro de «luz») frente a 5 de 45 de flash-lite; la
+  diferencia, 0,093, queda por debajo de 0,10 y no se relaja. Con 20 fotos es descriptivo,
+  pero apunta a que E7 depende del modelo: flash-lite incumple la lista de lo que no se
+  comenta y un modelo superior casi no. Además da más observaciones (2,8 por foto frente a
+  2,25).
+- **C2:** los 5 párrafos que fallan nombran el tipo de escena («el paisaje», «fotografía de
+  arquitectura»), la misma causa que los 8 fallos de E6 con flash-lite. No depende del
+  modelo: viene del contexto de la CNN que recibe el agente técnico.
+- **E8:** falla 1 (f191, «punto de vista» que abarca la altura de los rascacielos, cuando
+  el de la izquierda queda cortado).
+- **Reintentos:** ninguno con el modelo superior; flash-lite, 1 en el triaje y 1 en la
+  crítica en estas 20 fotos.
+- **Coste y tiempo:** 0,40 USD frente a 0,074 (5,4 veces) y mediana de 45,6 s frente a
+  15,6 s por foto.
+- **Límite declarado:** el usuario sabía qué modelo produjo cada informe al juzgarlo.
+
+Pendiente: las tablas para la memoria (tarea 7).

@@ -121,7 +121,9 @@ web/               # visor de los informes: index.html, css/styles.css, js/ (dat
                    # app.js, views/inicio.js y views/informe.js); ver patronesSistema.md
 experimentos/      # conjunto_datos.py (selección y reparto), umbral_yolo.py,
                    # anotar.py (hojas de anotación de calibración y test, máscaras e importación),
-                   # ejecutar_lote.py, analizar_lote.py, determinismo.py y hoja_juicio.py (fase 3) y
+                   # ejecutar_lote.py, analizar_lote.py, determinismo.py, hoja_juicio.py,
+                   # sensibilidad_pesos.py, contexto_fila.py, estabilidad_triaje.py y
+                   # modelo_superior.py (fase 3) y
                    # recalibrar.py (fiabilidad de SAM, textura mínima y escalas de lectura)
 models/            # pesos de YOLO, SAM y la CNN
 memory-bank/       # este memory bank
