@@ -7,7 +7,7 @@
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **Hecha** (2026-12-10). `crewai run` analiza una foto de principio a fin; `crewai eval` se ejecutó con criterios fijados antes: pasan C1, C2, C4 y las comprobaciones, **C3 no** en f175 (límite declarado, decisión del usuario; ver «Evolución de las decisiones») |
-| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen |
+| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen; juicio de los textos (2026-12-21): E5, E6 y E8 cumplen, E7 no |
 | 4 | Memoria | — | Pendiente |
 
 ## Qué funciona
@@ -112,8 +112,9 @@ cumplen (`evaluacion.md`). El 2026-12-14, anotación del test terminada
 (`data/anotacion_test.json`) y decidido no hacer la ronda de ajuste. El 2026-12-15, hoja de
 juicio probada en 5 fotos: la tarea 2 está hecha. El mismo día, congelación (tarea 3) y
 el test, ejecutado una sola vez y analizado (tarea 4): E1–E4 y E9 cumplen (`evaluacion.md`,
-«Resultados»). Siguen el juicio de los textos y los descriptivos. Después, la fase 4
-(memoria).
+«Resultados»). El 2026-12-21, juicio de los textos (tarea 5): E5 0,99, E6 0,97 y E8 0,94
+cumplen; E7 0,20 no (≤ 0,15). Siguen los descriptivos (tarea 6) y las tablas (tarea 7).
+Después, la fase 4 (memoria).
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -227,4 +228,5 @@ OpenCV).
 | 2026-12-14 | Ensayo en calibración: **sin ronda de ajuste** (decisión del usuario). Los errores que se repiten en 3 o más fotos (textura leída como patrón, el conjunto leído como grupo sin caja) caen en fronteras que deja abiertas la guía de anotación, y corregirlos en el prompt sería cambiarla. Se congelan los prompts del 2026-12-10. Anotación del test terminada; las notas de la hoja de máscaras (motivo de cada «no») quedan solo en la hoja, no pasan al JSON |
 | 2026-12-15 | **Congelación** (tarea 3, aprobada por el usuario): modelo `gemini-3.5-flash-lite`, prompts del 2026-12-10, escalas `2026-12-04-recalibracion` y código del sistema en el commit `e766974` (`evaluacion.md`, «Congelación»). `analizar_lote.py` falla en el lote `test` si las ejecuciones no usan esas versiones (corrige un defecto: solo comprobaba que fueran las mismas entre sí). El usuario aprueba que la hoja de juicio añada el «qué mide» de cada cita (anotado en «Cambios al protocolo»). Congelar no impide ejecutar el sistema ni probar otros modelos: impide cambiar algo y repetir el test |
 | 2026-12-15 | **Test ejecutado una sola vez** (tarea 4, con el permiso del usuario; 0,37 USD): 99 de 100 ejecuciones completas (falla f087, «grupo» con una caja) y 100 de 100 deterministas; E1 κ 0,90, E2 κ 0,96, E3 0,95 y E4 0,91: se cumplen todos los criterios automáticos. Los desacuerdos se describen y no se corrigen (sistema congelado) |
+| 2026-12-21 | **Juicio de los textos del test** (tarea 5, el usuario juzga 275 párrafos y 225 observaciones): E5 0,99, E6 0,97 y E8 0,94 cumplen; **E7 0,20 no cumple** (≤ 0,15), sobre todo por el aspecto «luz» (22 de 44). El criterio no se relaja ni se toca el prompt: es un resultado de la memoria, y D9 dirá si un modelo superior lo respeta mejor |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

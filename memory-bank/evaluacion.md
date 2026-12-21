@@ -364,5 +364,44 @@ Coste: 0,3702 USD.
 - Solo se han mirado las cifras: ni las fotos del test ni los textos. Los desacuerdos se
   describen, no se corrigen: el sistema está congelado.
 
-Pendientes: el juicio de los textos (E5–E8, tarea 5), los descriptivos D6–D9 (tarea 6) y las
-tablas para la memoria (tarea 7).
+### Test: juicio de los textos (tarea 5, 2026-12-21)
+
+Hoja `data/juicio_test.xlsx` (creada con `hoja_juicio.py crear test`, las 99 ejecuciones
+completas), juzgada por el usuario con la guía fijada antes; lectura en
+`data/juicio_test.json` (`hoja_juicio.py leer test`). 275 párrafos y 225 observaciones.
+
+| # | Resultado | Criterio |
+|---|---|---|
+| E5 respeta la lectura (C1) | 273 de 275 = 0,99 [0,97; 1,00] | ≥ 0,90: cumple |
+| E6 se limita a lo medido (C2) | 267 de 275 = 0,97 [0,94; 0,99] | ≥ 0,90: cumple |
+| E7 toca una regla medida (C3) | 44 de 225 = 0,20 [0,15; 0,25] | ≤ 0,15: **no cumple** |
+| E8 se ve en la foto | 211 de 225 = 0,94 [0,90; 0,96] | ≥ 0,80: cumple |
+
+- **E5:** fallan f069 (espacio y aislamiento, sin nota) y f113 («equilibrado» explicado como una
+  distancia «muy pequeña»: añade grado).
+- **E6:** los 8 fallos nombran el **tipo de escena** («el paisaje», «la arquitectura», «el
+  retrato»), que no sale de ninguna medida (f005, f025 ×2, f047, f060, f103, f146 y f153). Es
+  probable que venga del contexto de la CNN, que el agente técnico recibe para encuadrar la
+  crítica. 5 de los 8 están en luz y tono, el párrafo que no tiene sujeto que nombrar.
+- **E7:** 44 observaciones en 40 de las 99 fotos. Por aspecto (tocan / total): luz 22/40,
+  planos 7/48, horizonte 7/21, ritmo 4/22, punto de vista 2/41, dirección 1/19 y líneas guía
+  1/6; encuadre natural, simetría y distracciones, ninguna. Al leer los textos se ven tres
+  causas, las mismas que en la fase 2 y en el ensayo:
+  - **luz** habla de lo marcadas que son las sombras («sin sombras marcadas», «sin contrastes
+    agresivos») o de siluetas y contornos que destacan sobre el fondo, aunque el prompt lo
+    excluye;
+  - **horizonte** acaba en «una gran sensación de estabilidad» (equilibrio);
+  - **planos** describe el fondo difuminado frente al sujeto (separación sujeto-fondo).
+
+  Es el mismo tipo de error que en las 5 fotos de la hoja de prueba del ensayo (E7 = 0,20, por
+  las sombras dentro de «luz»), que entonces no se corrigió porque esas 5 fotos no permitían
+  sacar una regla general. Confirma el límite declarado de 5b en la fase 2: flash-lite incumple
+  a veces una regla explícita del prompt.
+- **E8:** fallan 14 observaciones. El aspecto que peor sale es **dirección** (6 de 19: hacia
+  dónde mira o se mueve el sujeto, mal descrito), seguido de distracciones (3 de 12),
+  horizonte (2 de 21), punto de vista (2 de 41) y planos (1 de 48).
+- El criterio de E7 no se relaja ni se corrige el prompt (sistema congelado): **es un
+  resultado** de la memoria. La comparación con `gemini-3.8-flash` (D9) dirá si un modelo
+  superior respeta mejor la lista de lo que no se comenta.
+
+Pendientes: los descriptivos D6–D9 (tarea 6) y las tablas para la memoria (tarea 7).

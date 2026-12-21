@@ -2,11 +2,22 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-15 (tarea 4: test ejecutado y analizado)
+**Última actualización:** 2026-12-21 (tarea 5: juicio de los textos del test)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `feat/ejecutar-test` (tarea 4). Tareas 1, 2, 2b y 3 hechas
+**Fase 3 (evaluación)**, rama `feat/juicio-textos` (tarea 5, hecha). Siguen la **tarea 6**
+(descriptivos D6–D9; D6 y D9 cuestan dinero y la tarifa de `gemini-3.8-flash` se duplica el
+2027-01-01) y la 7 (tablas para la memoria).
+
+- **5 (hecha, 2026-12-21):** el usuario juzgó los 275 párrafos y las 225 observaciones de
+  `data/juicio_test.xlsx`; `hoja_juicio.py leer test` escribe `data/juicio_test.json`.
+  E5 0,99, E6 0,97 y E8 0,94 cumplen; **E7 = 0,20 no cumple** (≤ 0,15): 22 de las 44
+  observaciones que tocan una regla medida son del aspecto «luz» (sombras marcadas,
+  siluetas sobre el fondo); también horizonte → «estabilidad» y planos → fondo difuminado. Es
+  un resultado: no se corrige nada (sistema congelado). Detalle en `evaluacion.md`.
+
+Tareas 1, 2, 2b, 3 y 4 hechas
 (`feat/ensayo-calibracion` y `docs/congelar-evaluacion`, fusionadas en `main` con los PR #22 y
 #23):
 - **2b (hecha, 2026-12-14):** anotación del test en `data/anotacion_test.json`, con las dos
@@ -640,7 +651,7 @@ queda cerrado hasta la fase 3.
       (2026-12-13 a 2026-12-15, PR #22); sin ronda de ajuste.
    3. ~~Congelar prompts, umbrales y modelo.~~ Hecho (2026-12-15).
    4. ~~Test, una sola vez, y análisis automático.~~ Hecho (2026-12-15).
-   5. Juicio de los textos de las 100 fotos (usuario).
+   5. ~~Juicio de los textos de las 100 fotos (usuario).~~ Hecho (2026-12-21): E7 no cumple.
    6. Descriptivos: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y
       `gemini-3.8-flash` en 20 fotos.
    7. Resultados.
