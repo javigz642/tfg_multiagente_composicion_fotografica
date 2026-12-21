@@ -1,0 +1,3436 @@
+{
+  "semilla": 2026,
+  "repeticiones": 3,
+  "fotos": {
+    "f024": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "La fotografía muestra a una mujer sentada en la calle como sujeto principal claro y destacado.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  2
+                ],
+                "descripcion": "la mujer",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "La fachada del edificio y la línea del suelo de la calle generan una perspectiva que se adentra hacia el fondo a la derecha.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"La fotografía muestra a una mujer sentada en la calle como sujeto principal claro y destacado.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[2],\"descripcion\":\"la mujer\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La fachada del edificio y la línea del suelo de la calle generan una perspectiva que se adentra hacia el fondo a la derecha.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3113,
+              "prompt_tokens": 2974,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 139,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 5.998637542012148
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay una única persona sentada en la calle que actúa claramente como el tema principal de la fotografía.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    2
+                  ],
+                  "descripcion": "la mujer",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "Las líneas de la fachada y el suelo en la parte derecha convergen hacia el fondo, creando profundidad mediante perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una única persona sentada en la calle que actúa claramente como el tema principal de la fotografía.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[2],\"descripcion\":\"la mujer\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas de la fachada y el suelo en la parte derecha convergen hacia el fondo, creando profundidad mediante perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3113,
+                "prompt_tokens": 2974,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 139,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 3.299415500019677
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La fotografía muestra a una única persona sentada en la calle como sujeto principal claro, rodeada por elementos arquitectónicos.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    2
+                  ],
+                  "descripcion": "la mujer",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "Las líneas de la arquitectura del fondo, la fachada y el suelo convergen en profundidad hacia la derecha de la imagen.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La fotografía muestra a una única persona sentada en la calle como sujeto principal claro, rodeada por elementos arquitectónicos.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[2],\"descripcion\":\"la mujer\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas de la arquitectura del fondo, la fachada y el suelo convergen en profundidad hacia la derecha de la imagen.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3117,
+                "prompt_tokens": 2974,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 143,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.9891508750151843
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay una única persona sentada en la calle que actúa como el tema claro de la imagen.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    2
+                  ],
+                  "descripcion": "la mujer",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "Las líneas de la arquitectura del fondo y el suelo crean una clara profundidad en escorzo.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una única persona sentada en la calle que actúa como el tema claro de la imagen.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[2],\"descripcion\":\"la mujer\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas de la arquitectura del fondo y el suelo crean una clara profundidad en escorzo.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3111,
+                "prompt_tokens": 2974,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 137,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0692604999931064
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f028": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "La escena es una calle urbana ancha entre grandes edificios que convergen hacia el fondo, sin un elemento principal recortable que actúe como protagonista claro, por lo que la organización es de tipo ninguno.",
+            "organizacion": "ninguno",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "Las líneas de los edificios a ambos lados de la calle, así como las líneas de los carriles y la señalización vial en el pavimento, convergen claramente hacia un punto de fuga central al fondo de la avenida.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"La escena es una calle urbana ancha entre grandes edificios que convergen hacia el fondo, sin un elemento principal recortable que actúe como protagonista claro, por lo que la organización es de tipo ninguno.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de los edificios a ambos lados de la calle, así como las líneas de los carriles y la señalización vial en el pavimento, convergen claramente hacia un punto de fuga central al fondo de la avenida.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3122,
+              "prompt_tokens": 2976,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 146,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 9.33643274998758
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La fotografía muestra un paisaje urbano, concretamente una calle ancha flanqueada por grandes edificios simétricos que guían la mirada hacia el fondo, sin centrarse en un sujeto principal recortable, por lo que se clasifica como ninguno.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas de los edificios a ambos lados de la calle, junto con las líneas del pavimento y las marcas viales centrales, convergen claramente hacia el fondo de la composición, creando una fuerte perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La fotografía muestra un paisaje urbano, concretamente una calle ancha flanqueada por grandes edificios simétricos que guían la mirada hacia el fondo, sin centrarse en un sujeto principal recortable, por lo que se clasifica como ninguno.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de los edificios a ambos lados de la calle, junto con las líneas del pavimento y las marcas viales centrales, convergen claramente hacia el fondo de la composición, creando una fuerte perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3127,
+                "prompt_tokens": 2976,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 151,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.3650580840185285
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La escena es una calle urbana ancha entre grandes edificios que convergen hacia el fondo, sin un solo elemento protagonista recortable que domine la composición.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas de los edificios a ambos lados y las marcas viales en el asfalto convergen fuertemente hacia un punto de fuga central en el fondo de la calle.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La escena es una calle urbana ancha entre grandes edificios que convergen hacia el fondo, sin un solo elemento protagonista recortable que domine la composición.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de los edificios a ambos lados y las marcas viales en el asfalto convergen fuertemente hacia un punto de fuga central en el fondo de la calle.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3102,
+                "prompt_tokens": 2976,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 126,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.8572712500172202
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La fotografía muestra un paisaje urbano, específicamente una calle mojada flanqueada por grandes edificios y rascacielos. Las líneas de la calle y las estructuras guían la mirada hacia el fondo, pero no hay un protagonista único o recortable que destaque como tema principal, ya que toda la escena funciona como un conjunto arquitectónico y ambiental.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas de los edificios a ambos lados de la calle, las marcas viales pintadas en el pavimento y la propia perspectiva lineal de la calzada convergen fuertemente hacia el centro del fondo de la imagen, creando una sensación de profundidad muy marcada.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La fotografía muestra un paisaje urbano, específicamente una calle mojada flanqueada por grandes edificios y rascacielos. Las líneas de la calle y las estructuras guían la mirada hacia el fondo, pero no hay un protagonista único o recortable que destaque como tema principal, ya que toda la escena funciona como un conjunto arquitectónico y ambiental.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de los edificios a ambos lados de la calle, las marcas viales pintadas en el pavimento y la propia perspectiva lineal de la calzada convergen fuertemente hacia el centro del fondo de la imagen, creando una sensación de profundidad muy marcada.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3158,
+                "prompt_tokens": 2976,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 182,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.323096959007671
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f060": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "Es un paisaje abierto de un bosque reflejado en el agua, sin un solo protagonista recortable, por lo que la organización es ninguno.",
+            "organizacion": "ninguno",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "La escena es plana con los elementos distribuidos horizontalmente, sin líneas convergentes que organicen la profundidad.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"Es un paisaje abierto de un bosque reflejado en el agua, sin un solo protagonista recortable, por lo que la organización es ninguno.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es plana con los elementos distribuidos horizontalmente, sin líneas convergentes que organicen la profundidad.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3127,
+              "prompt_tokens": 3017,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 110,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 4.250992374960333
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es un paisaje abierto de un lago con un bosque reflejado y el cielo, sin un elemento protagonista único recortable.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es un paisaje plano con horizontes formados por la línea de árboles y el agua, sin líneas convergentes que organicen la profundidad.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es un paisaje abierto de un lago con un bosque reflejado y el cielo, sin un elemento protagonista único recortable.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es un paisaje plano con horizontes formados por la línea de árboles y el agua, sin líneas convergentes que organicen la profundidad.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3131,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 114,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.4333124999830034
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es un paisaje abierto de un bosque reflejado en un lago bajo un cielo nublado, sin un protagonista recortable o elemento individual destacado.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es plana, con la línea horizontal del horizonte de los árboles y la simetría del reflejo en el agua, sin líneas convergentes de profundidad.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es un paisaje abierto de un bosque reflejado en un lago bajo un cielo nublado, sin un protagonista recortable o elemento individual destacado.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es plana, con la línea horizontal del horizonte de los árboles y la simetría del reflejo en el agua, sin líneas convergentes de profundidad.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3138,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 121,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.81899733399041
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es un paisaje abierto de un lago con un bosque reflejado y el cielo, donde no hay un protagonista individual o recortable, por lo que la organización es ninguno.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es un paisaje plano con líneas horizontales formadas por la orilla, la línea de árboles y el horizonte, sin líneas que converjan hacia un punto de fuga.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es un paisaje abierto de un lago con un bosque reflejado y el cielo, donde no hay un protagonista individual o recortable, por lo que la organización es ninguno.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es un paisaje plano con líneas horizontales formadas por la orilla, la línea de árboles y el horizonte, sin líneas que converjan hacia un punto de fuga.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3147,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 130,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.8134205840178765
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f088": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "La imagen muestra un pasillo de supermercado repleto de estanterias con galletas y productos organizados en filas y columnas. Se trata de un plano general de un lineal comercial donde la repeticion y la abundancia de productos forman un patron visual sin un elemento principal destacado que actue como protagonista unico.",
+            "organizacion": "patron",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "Las lineas de las baldas de los estanterias, el techo y el suelo convergen claramente hacia el fondo a la izquierda de la composicion, generando una marcada profundidad lineal.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"La imagen muestra un pasillo de supermercado repleto de estanterias con galletas y productos organizados en filas y columnas. Se trata de un plano general de un lineal comercial donde la repeticion y la abundancia de productos forman un patron visual sin un elemento principal destacado que actue como protagonista unico.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las lineas de las baldas de los estanterias, el techo y el suelo convergen claramente hacia el fondo a la izquierda de la composicion, generando una marcada profundidad lineal.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3093,
+              "prompt_tokens": 2931,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 162,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 9.681295458984096
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La imagen muestra los pasillos de un supermercado repletos de estanterias con una gran cantidad de productos dispuestos en patrones repetitivos, sin un protagonista individual o un grupo destacado.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las estanterias del supermercado y el suelo con baldosas crean claras lineas horizontales y diagonales que convergen en profundidad hacia la izquierda de la composicion, generando una fuerte sensacion de perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La imagen muestra los pasillos de un supermercado repletos de estanterias con una gran cantidad de productos dispuestos en patrones repetitivos, sin un protagonista individual o un grupo destacado.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las estanterias del supermercado y el suelo con baldosas crean claras lineas horizontales y diagonales que convergen en profundidad hacia la izquierda de la composicion, generando una fuerte sensacion de perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3074,
+                "prompt_tokens": 2931,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 143,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.603150792012457
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La imagen muestra los pasillos de un supermercivo repletos de estanterías con productos ordenados en patrones repetitivos, sin un elemento principal que destaque como protagonista único.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas horizontales de las baldas de las estanterías y las líneas del suelo convergen hacia el fondo de la imagen generando una marcada perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La imagen muestra los pasillos de un supermercivo repletos de estanterías con productos ordenados en patrones repetitivos, sin un elemento principal que destaque como protagonista único.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas horizontales de las baldas de las estanterías y las líneas del suelo convergen hacia el fondo de la imagen generando una marcada perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3059,
+                "prompt_tokens": 2931,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 128,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.067596125009004
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La imagen muestra los pasillos de un supermercivo repletos de estanterias con productos. No hay un solo tema destacable o recortable, sino una composicion general basada en la repeticion y la abundancia de articulos.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las estanterias de la izquierda se extienden en profundidad creando lineas paralelas convergentes hacia el fondo de la composicion, marcando fuertemente la perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La imagen muestra los pasillos de un supermercivo repletos de estanterias con productos. No hay un solo tema destacable o recortable, sino una composicion general basada en la repeticion y la abundancia de articulos.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las estanterias de la izquierda se extienden en profundidad creando lineas paralelas convergentes hacia el fondo de la composicion, marcando fuertemente la perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3077,
+                "prompt_tokens": 2931,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 146,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.063431665999815
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f113": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "El tema principal es la repetición de numerosos pequeños objetos idénticos ordenados en una cuadrícula sobre un fondo rosa.",
+            "organizacion": "patron",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "Las líneas de la retícula y la disposición geométrica de los objetos crean una sensación de profundidad isométrica o diagonal.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es la repetición de numerosos pequeños objetos idénticos ordenados en una cuadrícula sobre un fondo rosa.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de la retícula y la disposición geométrica de los objetos crean una sensación de profundidad isométrica o diagonal.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3127,
+              "prompt_tokens": 3017,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 110,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 3.2124794999836013
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Los elementos se repiten formando una cuadrícula sobre un fondo rosa.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La disposición en retícula isométrica sugiere profundidad y volumen tridimensional mediante líneas paralelas en diagonal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Los elementos se repiten formando una cuadrícula sobre un fondo rosa.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La disposición en retícula isométrica sugiere profundidad y volumen tridimensional mediante líneas paralelas en diagonal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3110,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 93,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.9722272919898387
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es la repetición de numerosos elementos oscuros dispuestos en una retícula isométrica sobre un fondo rosa.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena utiliza una proyección isométrica donde las líneas de la cuadrícula son paralelas y no convergen en un punto de fuga real, manteniendo la profundidad sugerida únicamente por la disposición geométrica.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es la repetición de numerosos elementos oscuros dispuestos en una retícula isométrica sobre un fondo rosa.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena utiliza una proyección isométrica donde las líneas de la cuadrícula son paralelas y no convergen en un punto de fuga real, manteniendo la profundidad sugerida únicamente por la disposición geométrica.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3144,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 127,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.2851228340005036
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema de la fotografía es la repetición geométrica y rítmica de múltiples elementos oscuros dispuestos en una cuadrícula sobre un fondo rosa.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La disposición de los elementos en filas diagonales crea una perspectiva isométrica o axonométrica, organizada mediante líneas paralelas que convergen visualmente en profundidad según las reglas de la proyección espacial.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema de la fotografía es la repetición geométrica y rítmica de múltiples elementos oscuros dispuestos en una cuadrícula sobre un fondo rosa.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La disposición de los elementos en filas diagonales crea una perspectiva isométrica o axonométrica, organizada mediante líneas paralelas que convergen visualmente en profundidad según las reglas de la proyección espacial.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3146,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 129,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.3768873749941122
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f119": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "El tema principal es el perro caminando hacia la cámara por el centro del encuadre, por lo que la organización es único.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el perro",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "Las líneas del muelle convergen hacia el fondo de la imagen creando una fuerte sensación de profundidad y perspectiva lineal.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es el perro caminando hacia la cámara por el centro del encuadre, por lo que la organización es único.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el perro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas del muelle convergen hacia el fondo de la imagen creando una fuerte sensación de profundidad y perspectiva lineal.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3144,
+              "prompt_tokens": 3000,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 144,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 6.032193582970649
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal es el perro caminando hacia la cámara por el centro del encuadre, organizándose como un único sujeto recortable sobre el fondo del muelle y el agua.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el perro",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "Las líneas del muelle convergen claramente hacia el fondo de la imagen, creando una fuerte sensación de profundidad y perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es el perro caminando hacia la cámara por el centro del encuadre, organizándose como un único sujeto recortable sobre el fondo del muelle y el agua.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el perro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas del muelle convergen claramente hacia el fondo de la imagen, creando una fuerte sensación de profundidad y perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3156,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 156,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.309437416988658
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal es el perro caminando hacia la cámara por el centro del encuadre. La organización es única ya que hay un solo protagonista claro.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el perro",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "Las líneas del muelle convergen hacia el fondo, organizando claramente la profundidad de la imagen.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es el perro caminando hacia la cámara por el centro del encuadre. La organización es única ya que hay un solo protagonista claro.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el perro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas del muelle convergen hacia el fondo, organizando claramente la profundidad de la imagen.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3145,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 145,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.5811676250013988
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es un perro que camina hacia el espectador por el centro de un muelle.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el perro",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "Las líneas laterales del muelle convergen hacia el fondo de la imagen, creando una clara perspectiva lineal que guía la profundidad.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es un perro que camina hacia el espectador por el centro de un muelle.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el perro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas laterales del muelle convergen hacia el fondo de la imagen, creando una clara perspectiva lineal que guía la profundidad.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3144,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 144,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.1235122500220314
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f128": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "El rostro de la mujer ocupa todo el encuadre y es el único elemento protagonista de la imagen.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "la mujer",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "No hay líneas que organicen la profundidad; es un plano frontal y plano de un rostro.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El rostro de la mujer ocupa todo el encuadre y es el único elemento protagonista de la imagen.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la mujer\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas que organicen la profundidad; es un plano frontal y plano de un rostro.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3135,
+              "prompt_tokens": 3000,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 135,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 7.674884292006027
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal es el rostro de una persona en primer plano, ocupando prácticamente todo el encuadre.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "la persona",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "No hay líneas de profundidad convergentes; es un plano frontal y plano de un rostro.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es el rostro de una persona en primer plano, ocupando prácticamente todo el encuadre.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la persona\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas de profundidad convergentes; es un plano frontal y plano de un rostro.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3135,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 135,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.803029749979032
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal es el rostro de la mujer que ocupa todo el encuadre en un plano detalle o primer plano muy cerrado, por lo que la organización es único.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "la mujer",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "No hay líneas de profundidad ni puntos de fuga, la escena es un retrato frontal plano centrado en el rostro.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es el rostro de la mujer que ocupa todo el encuadre en un plano detalle o primer plano muy cerrado, por lo que la organización es único.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la mujer\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas de profundidad ni puntos de fuga, la escena es un retrato frontal plano centrado en el rostro.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3152,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 152,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.6756138330092654
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal es el rostro de una persona en primer plano, ocupando todo el encuadre, por lo que la organización es único.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "la mujer",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "No hay líneas convergentes que organicen la profundidad; es un retrato plano centrado en el rostro.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es el rostro de una persona en primer plano, ocupando todo el encuadre, por lo que la organización es único.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la mujer\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas convergentes que organicen la profundidad; es un retrato plano centrado en el rostro.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3145,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 145,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.958063416997902
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f133": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "La imagen muestra un primer plano cerrado del rostro de una persona, por lo que la organización es de un único protagonista que abarca todo el encuadre.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el hombre",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "La escena es un primer plano retrato muy cercano y plano, sin líneas de fuga o elementos arquitectónicos que generen perspectiva de profundidad.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"La imagen muestra un primer plano cerrado del rostro de una persona, por lo que la organización es de un único protagonista que abarca todo el encuadre.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el hombre\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un primer plano retrato muy cercano y plano, sin líneas de fuga o elementos arquitectónicos que generen perspectiva de profundidad.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3154,
+              "prompt_tokens": 3000,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 154,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 7.554834708047565
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La imagen muestra un primer plano cerrado del rostro de una persona, por lo que el sujeto principal es único, abarcando toda la composición.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el rostro",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es un plano plano de un rostro sin líneas que organicen la profundidad hacia un punto de fuga.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La imagen muestra un primer plano cerrado del rostro de una persona, por lo que el sujeto principal es único, abarcando toda la composición.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el rostro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un plano plano de un rostro sin líneas que organicen la profundidad hacia un punto de fuga.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3146,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 146,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.4828958330035675
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La imagen muestra un primer plano muy cerrado de un rostro humano, centrándose en la textura de la piel, el ojo y parte de la boca, funcionando como un retrato detallado.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es un plano plano de detalle sin líneas de fuga ni profundidad geométrica marcada.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La imagen muestra un primer plano muy cerrado de un rostro humano, centrándose en la textura de la piel, el ojo y parte de la boca, funcionando como un retrato detallado.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es un plano plano de detalle sin líneas de fuga ni profundidad geométrica marcada.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3117,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 117,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.8985305409878492
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La fotografía muestra un primer plano muy cerrado de un rostro humano, centrándose en la textura de la piel, el ojo y parte de la boca, por lo que se trata de un único protagonista parcial.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el rostro",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es plana, un retrato cercano sin líneas que converjan hacia un punto de fuga, limitándose a un fondo texturizado y un primer plano.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La fotografía muestra un primer plano muy cerrado de un rostro humano, centrándose en la textura de la piel, el ojo y parte de la boca, por lo que se trata de un único protagonista parcial.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el rostro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es plana, un retrato cercano sin líneas que converjan hacia un punto de fuga, limitándose a un fondo texturizado y un primer plano.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3170,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 170,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.9715615419845562
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f134": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "El frutero con la fruta dentro actúa como el único motivo principal de la escena, formando un bodegón unitario.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el frutero",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "La escena es completamente plana, centrada en un bodegón sobre un fondo neutro, sin líneas convergentes que organicen la profundidad.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El conjunto de fruta dentro de la copa de cristal forma un bodegón compacto que actúa como el motivo principal de la escena.\",\"organizacion\":\"grupo\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el frutero\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es plana, centrada en un bodegón sobre un fondo neutro, sin líneas convergentes que organicen la profundidad.\",\"hay_perspectiva\":false}",
+            "errores": [
+              "En «grupo» el sujeto tiene dos cajas o más (una por miembro), o ninguna."
+            ],
+            "uso": {
+              "total_tokens": 3158,
+              "prompt_tokens": 3004,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 154,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 4.38869741599774
+          },
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El frutero con la fruta dentro actúa como el único motivo principal de la escena, formando un bodegón unitario.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el frutero\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es completamente plana, centrada en un bodegón sobre un fondo neutro, sin líneas convergentes que organicen la profundidad.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3309,
+              "prompt_tokens": 3159,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 150,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 3.686078874976374
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal es la frutera completa como un único objeto que contiene las piezas de fruta.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "la frutera",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es frontal y simétrica, sin líneas convergentes de profundidad significativas.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema es la frutera completa con la fruta dispuesta sobre ella, formando un conjunto unitario de naturaleza muerta.\",\"organizacion\":\"grupo\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la frutera\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es frontal y simétrica, sin líneas convergentes de profundidad significativas, tratándose de un bodegón plano respecto al plano focal.\",\"hay_perspectiva\":false}",
+              "errores": [
+                "En «grupo» el sujeto tiene dos cajas o más (una por miembro), o ninguna."
+              ],
+              "uso": {
+                "total_tokens": 3158,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 154,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.220808540994767
+            },
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es la frutera completa como un único objeto que contiene las piezas de fruta.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la frutera\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es frontal y simétrica, sin líneas convergentes de profundidad significativas.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3290,
+                "prompt_tokens": 3159,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 131,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.2561179590120446
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal es el frutero completo lleno de fruta, que se lee como una unidad compositiva de naturaleza muerta.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el frutero",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "No hay líneas convergentes que organicen la profundidad; la toma es frontal y plana respecto al fondo neutro.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es el frutero completo lleno de fruta, que se lee como una unidad compositiva de naturaleza muerta.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el frutero\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas convergentes que organicen la profundidad; la toma es frontal y plana respecto al fondo neutro.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3148,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 144,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.6104143330012448
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la composición es el frutero de cristal azul lleno de fruta variada que actúa como una unidad visual compacta.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el frutero con fruta",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es frontal y plana respecto al fondo neutro, sin líneas convergentes que organicen una perspectiva lineal profunda.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la composición es el frutero de cristal azul lleno de fruta variada que actúa como una unidad visual compacta.\",\"organizacion\":\"grupo\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el frutero con fruta\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es predominantemente frontal y plana respecto al fondo neutro, sin líneas convergentes que organicen una perspectiva lineal profunda.\",\"hay_perspectiva\":false}",
+              "errores": [
+                "En «grupo» el sujeto tiene dos cajas o más (una por miembro), o ninguna."
+              ],
+              "uso": {
+                "total_tokens": 3155,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 151,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.4653442499984521
+            },
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la composición es el frutero de cristal azul lleno de fruta variada que actúa como una unidad visual compacta.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el frutero con fruta\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es frontal y plana respecto al fondo neutro, sin líneas convergentes que organicen una perspectiva lineal profunda.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3309,
+                "prompt_tokens": 3160,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 149,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.1175137090031058
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f146": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "Hay una persona de pie en el centro que actúa como único protagonista en medio del paisaje.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "la persona",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "La profundidad se sugiere por la escala de las montañas y la línea del horizonte, pero no hay líneas geométricas que converjan.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una persona de pie en el centro que actúa como único protagonista en medio del paisaje.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la persona\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La profundidad se sugiere por la escala de las montañas y la línea del horizonte, pero no hay líneas geométricas que converjan.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3138,
+              "prompt_tokens": 3000,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 138,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 5.4206815420184284
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay una persona de pie en el centro que actúa como el tema claro de la imagen, destacando sobre el paisaje.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "la persona",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La profundidad se sugiere mediante bandas horizontales superpuestas (agua, orilla y montañas) sin líneas convergentes.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una persona de pie en el centro que actúa como el tema claro de la imagen, destacando sobre el paisaje.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la persona\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La profundidad se sugiere mediante bandas horizontales superpuestas (agua, orilla y montañas) sin líneas convergentes.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3143,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 143,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.1736235829885118
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay una sola persona en medio de un gran paisaje que actúa claramente como sujeto único y protagonista.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "la persona",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "El paisaje muestra líneas horizontales superpuestas (suelo, orilla, montañas, cielo) sin líneas convergentes de profundidad.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una sola persona en medio de un gran paisaje que actúa claramente como sujeto único y protagonista.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la persona\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"El paisaje muestra líneas horizontales superpuestas (suelo, orilla, montañas, cielo) sin líneas convergentes de profundidad.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3141,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 141,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.9576042919943575
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay una persona de pie en el centro que actúa como el tema principal recortable frente al paisaje.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "la persona",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "Las líneas del horizonte y las formaciones montañosas son paralelas al plano de la imagen, sin líneas convergentes que organicen la profundidad.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una persona de pie en el centro que actúa como el tema principal recortable frente al paisaje.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"la persona\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"Las líneas del horizonte y las formaciones montañosas son paralelas al plano de la imagen, sin líneas convergentes que organicen la profundidad.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3144,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 144,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.6823310839827172
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f149": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "Hay una persona de espaldas con los brazos abiertos en primer término que actúa claramente como el tema principal de la fotografía.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el hombre",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "La profundidad se organiza de manera gradual por superposición de planos naturales y un sendero curvo a la izquierda, sin converger en líneas rectas geométricas estrictas.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una persona de espaldas con los brazos abiertos en primer término que actúa claramente como el tema principal de la fotografía.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el hombre\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La profundidad se organiza de manera gradual por superposición de planos naturales y un sendero curvo a la izquierda, sin converger en líneas rectas geométricas estrictas.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3066,
+              "prompt_tokens": 2914,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 152,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 8.228220292017795
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "La figura humana en primer término con los brazos abiertos actúa como el único sujeto claro que atrae la atención y se recorta sobre el paisaje de montaña.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el hombre",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La profundidad se organiza de manera gradual por superposición de planos naturales y un sendero curvo, pero no hay líneas rectas geométricas que converjan en un punto de fuga clásico.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"La figura humana en primer término con los brazos abiertos actúa como el único sujeto claro que atrae la atención y se recorta sobre el paisaje de montaña.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el hombre\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La profundidad se organiza de manera gradual por superposición de planos naturales y un sendero curvo, pero no hay líneas rectas geométricas que converjan en un punto de fuga clásico.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3076,
+                "prompt_tokens": 2914,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 162,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.4546757499920204
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay una persona de espaldas con los brazos abiertos en primer término que actúa claramente como el tema principal de la fotografía.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el excursionista",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "No hay líneas rectas convergentes que organicen la profundidad; la perspectiva se sugiere únicamente por la superposición de planos y la reducción gradual del tamaño de los elementos naturales.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una persona de espaldas con los brazos abiertos en primer término que actúa claramente como el tema principal de la fotografía.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el excursionista\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas rectas convergentes que organicen la profundidad; la perspectiva se sugiere únicamente por la superposición de planos y la reducción gradual del tamaño de los elementos naturales.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3068,
+                "prompt_tokens": 2914,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 154,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.9492633329937235
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay una persona de espaldas en primer término con los brazos abiertos que actúa como único protagonista de la escena, destacando claramente sobre el paisaje montañoso.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el hombre",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La profundidad se organiza de manera natural a través de planos superpuestos de las colinas y montañas, y un camino curvo a la izquierda, sin líneas geométricas rectas que converjan rígidamente hacia un punto de fuga único.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay una persona de espaldas en primer término con los brazos abiertos que actúa como único protagonista de la escena, destacando claramente sobre el paisaje montañoso.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el hombre\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La profundidad se organiza de manera natural a través de planos superpuestos de las colinas y montañas, y un camino curvo a la izquierda, sin líneas geométricas rectas que converjan rígidamente hacia un punto de fuga único.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3089,
+                "prompt_tokens": 2914,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 175,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0153097080183215
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f152": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "Hay muchos loros volando repartidos por el encuadre, lo que corresponde a más de tres protagonistas separados sin una unidad compacta de grupo, formando un patrón de repetición.",
+            "organizacion": "patron",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "La imagen muestra aves volando en el cielo abierto sin líneas arquitectónicas ni elementos que establezcan una perspectiva lineal.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"Hay muchos loros volando repartidos por el encuadre, lo que corresponde a más de tres protagonistas separados sin una unidad compacta de grupo, formando un patrón de repetición.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La imagen muestra aves volando en el cielo abierto sin líneas arquitectónicas ni elementos que establezcan una perspectiva lineal.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3128,
+              "prompt_tokens": 3006,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 122,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 3.044753791997209
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay numerosos loros verdes volando dispersos por el cielo, lo que constituye un patrón de múltiples elementos separados sin formar un único bloque compacto ni haber un protagonista individual.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La imagen muestra un cielo plano sin líneas de fuga o elementos arquitectónicos que organicen la profundidad mediante convergencia.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay numerosos loros verdes volando dispersos por el cielo, lo que constituye un patrón de múltiples elementos separados sin formar un único bloque compacto ni haber un protagonista individual.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La imagen muestra un cielo plano sin líneas de fuga o elementos arquitectónicos que organicen la profundidad mediante convergencia.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3123,
+                "prompt_tokens": 3006,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 117,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0427144590066746
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay muchos loros volando en formación dispersa contra el cielo azul, por lo que se trata de un patrón de elementos repetidos sin formar una unidad cerrada.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es completamente plana, mostrando únicamente loros en vuelo contra un fondo de cielo azul sin líneas convergentes.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay muchos loros volando en formación dispersa contra el cielo azul, por lo que se trata de un patrón de elementos repetidos sin formar una unidad cerrada.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es completamente plana, mostrando únicamente loros en vuelo contra un fondo de cielo azul sin líneas convergentes.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3122,
+                "prompt_tokens": 3006,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 116,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.3279552909953054
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay muchos loros volando repartidos por el encuadre sin formar una unidad compacta, por lo que se trata de una repetición de sujetos independientes organizados como un patrón.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La imagen muestra loros volando contra un cielo azul despejado, sin elementos arquitectónicos ni líneas rectas que generen líneas de fuga o profundidad geométrica.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay muchos loros volando repartidos por el encuadre sin formar una unidad compacta, por lo que se trata de una repetición de sujetos independientes organizados como un patrón.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La imagen muestra loros volando contra un cielo azul despejado, sin elementos arquitectónicos ni líneas rectas que generen líneas de fuga o profundidad geométrica.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3137,
+                "prompt_tokens": 3006,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 131,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.2720344169938471
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f154": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "El tema principal es un reloj de pulsera con esfera azul colocado verticalmente en el centro del encuadre.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el reloj",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "No hay líneas de perspectiva marcadas; el fondo está desenfocado y el plano es frontal respecto a la superficie de apoyo.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal es un reloj de pulsera con esfera azul colocado verticalmente en el centro del encuadre.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el reloj\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas de perspectiva marcadas; el fondo está desenfocado y el plano es frontal respecto a la superficie de apoyo.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3144,
+              "prompt_tokens": 3000,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 144,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 18.97849208302796
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es el reloj de pulsera con esfera azul, colocado de forma destacada en el centro de la composición.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el reloj",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es predominantemente plana, con el plano del reloj paralelo a la cámara y un fondo y primer plano difuminados sin líneas de fuga convergentes.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es el reloj de pulsera con esfera azul, colocado de forma destacada en el centro de la composición.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el reloj\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es predominantemente plana, con el plano del reloj paralelo a la cámara y un fondo y primer plano difuminados sin líneas de fuga convergentes.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3155,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 155,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.8221012919966597
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es el reloj de pulsera con esfera azul, colocado de forma destacada en el centro de la composición y sobre un fondo difuminado. Su organización es único.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el reloj",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es predominantemente plana y frontal respecto al reloj, sin líneas convergentes marcadas que organicen la profundidad en el fondo, por lo que no hay perspectiva.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es el reloj de pulsera con esfera azul, colocado de forma destacada en el centro de la composición y sobre un fondo difuminado. Su organización es único.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el reloj\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es predominantemente plana y frontal respecto al reloj, sin líneas convergentes marcadas que organicen la profundidad en el fondo, por lo que no hay perspectiva.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3169,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 169,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0366892919992097
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es un reloj de pulsera con esfera azul colocado verticalmente en el centro, el cual destaca claramente sobre el fondo oscuro y desenfocado gracias al enfoque y al contraste de color.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [],
+                  "descripcion": "el reloj",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es frontal y plana respecto al plano del sensor, con una profundidad generada puramente por el desenfoque del fondo (bokeh) y la superficie en primer plano, sin líneas de fuga convergentes.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es un reloj de pulsera con esfera azul colocado verticalmente en el centro, el cual destaca claramente sobre el fondo oscuro y desenfocado gracias al enfoque y al contraste de color.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[],\"descripcion\":\"el reloj\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es frontal y plana respecto al plano del sensor, con una profundidad generada puramente por el desenfoque del fondo (bokeh) y la superficie en primer plano, sin líneas de fuga convergentes.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3179,
+                "prompt_tokens": 3000,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 179,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0218179999792483
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f155": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "Es un pasillo interior, no hay un protagonista recortable individual sino la estructura arquitectónica del espacio.",
+            "organizacion": "ninguno",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "Las líneas del suelo, el techo y las paredes convergen claramente hacia el fondo del pasillo creando una fuerte perspectiva lineal.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"Es un pasillo interior, no hay un protagonista recortable individual sino la estructura arquitectónica del espacio.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas del suelo, el techo y las paredes convergen claramente hacia el fondo del pasillo creando una fuerte perspectiva lineal.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3123,
+              "prompt_tokens": 3017,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 106,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 9.795295541989617
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es un pasillo interior, una fotografía arquitectónica donde no hay un protagonista recortable como una persona u objeto aislado, sino que el tema es el espacio en sí mismo.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas del suelo, el techo y las paredes convergen claramente hacia un punto de fuga central en el fondo del pasillo.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es un pasillo interior, una fotografía arquitectónica donde no hay un protagonista recortable como una persona u objeto aislado, sino que el tema es el espacio en sí mismo.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas del suelo, el techo y las paredes convergen claramente hacia un punto de fuga central en el fondo del pasillo.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3138,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 121,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.290725458005909
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una fotografía de interior que muestra un pasillo largo, donde no hay ningún sujeto o protagonista recortable, sino la estructura arquitectónica y la perspectiva como tema principal.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas del techo, las paredes, las puertas y el suelo convergen claramente hacia el fondo del pasillo, creando una fuerte perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una fotografía de interior que muestra un pasillo largo, donde no hay ningún sujeto o protagonista recortable, sino la estructura arquitectónica y la perspectiva como tema principal.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas del techo, las paredes, las puertas y el suelo convergen claramente hacia el fondo del pasillo, creando una fuerte perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3140,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 123,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.7635667499853298
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una fotografía de un pasillo interior, donde no hay un sujeto protagonista recortable, sino que el espacio arquitectónico es el tema principal.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas del suelo, el techo y las paredes convergen claramente hacia el fondo del pasillo, creando una fuerte perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una fotografía de un pasillo interior, donde no hay un sujeto protagonista recortable, sino que el espacio arquitectónico es el tema principal.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas del suelo, el techo y las paredes convergen claramente hacia el fondo del pasillo, creando una fuerte perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3132,
+                "prompt_tokens": 3017,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 115,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.6509199580177665
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f159": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "El motivo es un pato en primer plano ocupando todo el encuadre, centrado frontalmente, por lo que la organización es único.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el pato",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "No hay líneas convergentes que organicen la profundidad, el plano frontal del pato domina la composición y la escena es casi bidimensional en su enfoque.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El motivo es un pato en primer plano ocupando todo el encuadre, centrado frontalmente, por lo que la organización es único.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el pato\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas convergentes que organicen la profundidad, el plano frontal del pato domina la composición y la escena es casi bidimensional en su enfoque.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3162,
+              "prompt_tokens": 3004,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 158,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 22.24091325001791
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es un pato visto de frente en primer plano, con un único sujeto claramente destacado.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el pato",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "No hay líneas de perspectiva geométrica que organicen la profundidad; es una composición frontal y plana centrada en el sujeto.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es un pato visto de frente en primer plano, con un único sujeto claramente destacado.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el pato\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"No hay líneas de perspectiva geométrica que organicen la profundidad; es una composición frontal y plana centrada en el sujeto.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3149,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 145,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.1319910830061417
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es un pato visto de frente en primer plano. La caja 1 encuadra al pato completo, mientras que la caja 2 encuadra únicamente la cabeza.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el pato",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es frontal y simétrica, centrada en el sujeto, sin líneas de fuga o profundidad pronunciadas que organicen la toma mediante perspectiva.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es un pato visto de frente en primer plano. La caja 1 encuadra al pato completo, mientras que la caja 2 encuadra únicamente la cabeza.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el pato\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es frontal y simétrica, centrada en el sujeto, sin líneas de fuga o profundidad pronunciadas que organicen la toma mediante perspectiva.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3172,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 168,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0905410000123084
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El motivo es un único pato visto desde una perspectiva frontal muy cercana, donde su cabeza y pico ocupan el centro de atención con un enfoque nítido.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el pato",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es predominantemente plana y simétrica, centrada en el sujeto, sin líneas geométricas que organicen la profundidad hacia un punto de fuga.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El motivo es un único pato visto desde una perspectiva frontal muy cercana, donde su cabeza y pico ocupan el centro de atención con un enfoque nítido.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el pato\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es predominantemente plana y simétrica, centrada en el sujeto, sin líneas geométricas que organicen la profundidad hacia un punto de fuga.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3167,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 163,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.8057473749795463
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f162": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "Hay más de tres ovejas separadas repartidas por el campo sin formar una unidad compacta, por lo que se trata de varios sujetos independientes o un patrón de repetición de elementos.",
+            "organizacion": "patron",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "La escena muestra un campo abierto con colinas al fondo y pastizal sin líneas convergentes geométricas marcadas que organicen la profundidad.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"Hay más de tres ovejas separadas repartidas por el campo sin formar una unidad compacta, por lo que se trata de varios sujetos independientes o un patrón de repetición de elementos.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena muestra un campo abierto con colinas al fondo y pastizal sin líneas convergentes geométricas marcadas que organicen la profundidad.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3130,
+              "prompt_tokens": 3004,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 126,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 11.423213000001851
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay más de 3 protagonistas separados sin una unidad de grupo compacta, interpretándose como un patrón de varios animales distribuidos en el campo.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es predominantemente plana respecto a líneas convergentes hacia un punto; la profundidad se sugiere por la disposición en el plano y los tamaños relativos, pero no hay líneas geométricas que organicen la perspectiva.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay más de 3 protagonistas separados sin una unidad de grupo compacta, interpretándose como un patrón de varios animales distribuidos en el campo.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es predominantemente plana respecto a líneas convergentes hacia un punto; la profundidad se sugiere por la disposición en el plano y los tamaños relativos, pero no hay líneas geométricas que organicen la perspectiva.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3135,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 131,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.8436018750071526
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay más de 3 protagonistas separados sin unidad, formando un conjunto de ovejas repartidas en la pradera.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es predominantemente plana, con el prado y las colinas del fondo paralelas al plano de la toma, sin líneas convergentes.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay más de 3 protagonistas separados sin unidad, formando un conjunto de ovejas repartidas en la pradera.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es predominantemente plana, con el prado y las colinas del fondo paralelas al plano de la toma, sin líneas convergentes.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3116,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 112,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0784511670062784
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay más de 3 protagonistas separados sin unidad, formando una línea de ovejas en un campo, por lo que la organización es un patrón.",
+              "organizacion": "patron",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La escena es predominantemente plana respecto a la profundidad, con el prado y las colinas extendiéndose horizontalmente sin líneas convergentes geométricas marcadas.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay más de 3 protagonistas separados sin unidad, formando una línea de ovejas en un campo, por lo que la organización es un patrón.\",\"organizacion\":\"patron\",\"sujetos\":[]},\"motivo_perspectiva\":\"La escena es predominantemente plana respecto a la profundidad, con el prado y las colinas extendiéndose horizontalmente sin líneas convergentes geométricas marcadas.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3124,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 120,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.193335207994096
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f191": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "Es una fotografía nocturna de una calle urbana con edificios altos a la izquierda y árboles a la derecha, por lo que es una vista general de un entorno urbano sin un protagonista claro.",
+            "organizacion": "ninguno",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "Las líneas de la calle y las marcas viales convergen hacia el fondo, creando una clara perspectiva lineal que guía la mirada hacia el centro de la composición.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"Es una fotografía nocturna de una calle urbana con edificios altos a la izquierda y árboles a la derecha, por lo que es una vista general de un entorno urbano sin un protagonista claro.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de la calle y las marcas viales convergen hacia el fondo, creando una clara perspectiva lineal que guía la mirada hacia el centro de la composición.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3065,
+              "prompt_tokens": 2936,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 129,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 15.468251917045563
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una toma urbana nocturna centrada en una calle vacía entre edificios y árboles, por lo que no hay un protagonista individual ni un grupo recortable, tratándose de un paisaje urbano general.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas de los carriles de la calle y la disposición de los edificios organizan la profundidad convergiendo hacia el fondo de la avenida.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una toma urbana nocturna centrada en una calle vacía entre edificios y árboles, por lo que no hay un protagonista individual ni un grupo recortable, tratándose de un paisaje urbano general.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de los carriles de la calle y la disposición de los edificios organizan la profundidad convergiendo hacia el fondo de la avenida.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3065,
+                "prompt_tokens": 2936,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 129,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.2386886660242453
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una fotografía nocturna de una calle urbana con edificios altos y luces de tráfico, donde no hay un protagonista individual destacado sino la escena completa del entorno urbano.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas de la calzada, las marcas viales y la disposición de los edificios y farolas convergen hacia el fondo, creando una fuerte perspectiva lineal que guía la mirada hacia el centro de la imagen.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una fotografía nocturna de una calle urbana con edificios altos y luces de tráfico, donde no hay un protagonista individual destacado sino la escena completa del entorno urbano.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de la calzada, las marcas viales y la disposición de los edificios y farolas convergen hacia el fondo, creando una fuerte perspectiva lineal que guía la mirada hacia el centro de la imagen.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3070,
+                "prompt_tokens": 2936,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 134,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0389252079767175
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una toma urbana nocturna centrada en la calle principal que se aleja hacia el fondo, sin un elemento protagonista individual recortable, por lo que la organización es de tipo ninguno.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas de los carriles de la carretera y los bordillos convergen claramente hacia el fondo de la composición, creando una fuerte perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una toma urbana nocturna centrada en la calle principal que se aleja hacia el fondo, sin un elemento protagonista individual recortable, por lo que la organización es de tipo ninguno.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de los carriles de la carretera y los bordillos convergen claramente hacia el fondo de la composición, creando una fuerte perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3063,
+                "prompt_tokens": 2936,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 127,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.4999389159784187
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f194": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "La fotografía muestra una escena urbana nocturna de una calle flanqueada por grandes rascacielos. Al tratarse de una vista general de un paisaje urbano sin un elemento principal destacado que actúe como protagonista recortable, no hay un sujeto central.",
+            "organizacion": "ninguno",
+            "sujetos": []
+          },
+          "motivo_perspectiva": "La profundidad se organiza claramente mediante las líneas convergentes de la calle, las aceras y las filas de farolas que se dirigen hacia un punto de fuga central en el fondo.",
+          "hay_perspectiva": true
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"La fotografía muestra una escena urbana nocturna de una calle flanqueada por grandes rascacielos. Al tratarse de una vista general de un paisaje urbano sin un elemento principal destacado que actúe como protagonista recortable, no hay un sujeto central.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La profundidad se organiza claramente mediante las líneas convergentes de la calle, las aceras y las filas de farolas que se dirigen hacia un punto de fuga central en el fondo.\",\"hay_perspectiva\":true}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3154,
+              "prompt_tokens": 3004,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 150,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 13.842937125009485
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una fotografía urbana nocturna centrada en la perspectiva de una avenida flanqueada por grandes rascacielos y farolas. No hay un sujeto protagonista único ni un grupo claramente diferenciado que capte la atención por encima del entorno arquitectónico y lumínico, tratándose de una vista general urbana.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La profundidad se organiza claramente mediante las líneas convergentes de la calle, las marcas viales y la doble hilera simétrica de farolas que se dirigen hacia un punto de fuga central en el fondo.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una fotografía urbana nocturna centrada en la perspectiva de una avenida flanqueada por grandes rascacielos y farolas. No hay un sujeto protagonista único ni un grupo claramente diferenciado que capte la atención por encima del entorno arquitectónico y lumínico, tratándose de una vista general urbana.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La profundidad se organiza claramente mediante las líneas convergentes de la calle, las marcas viales y la doble hilera simétrica de farolas que se dirigen hacia un punto de fuga central en el fondo.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3170,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 166,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.275313082995126
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una fotografía urbana nocturna centrada en la perspectiva de una avenida flanqueada por grandes rascacielos y farolas. No hay un sujeto único, grupo o varios elementos destacados que actúen como protagonistas claros frente al entorno general; la composición muestra la arquitectura y las líneas urbanas como un todo.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "Las líneas de la calzada, las hileras de farolas y la disposición simétrica de los edificios a ambos lados convergen fuertemente hacia el fondo central de la imagen, creando una clara perspectiva lineal.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una fotografía urbana nocturna centrada en la perspectiva de una avenida flanqueada por grandes rascacielos y farolas. No hay un sujeto único, grupo o varios elementos destacados que actúen como protagonistas claros frente al entorno general; la composición muestra la arquitectura y las líneas urbanas como un todo.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"Las líneas de la calzada, las hileras de farolas y la disposición simétrica de los edificios a ambos lados convergen fuertemente hacia el fondo central de la imagen, creando una clara perspectiva lineal.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3173,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 169,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.9577996250009164
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Es una fotografía urbana nocturna donde se muestra una avenida flanqueada por grandes rascacielos y farolas. No hay un único sujeto protagonista o figura aislada que destaque como tema principal, sino que la composición se centra en la escena urbana general, la perspectiva de la calle y el entorno arquitectónico.",
+              "organizacion": "ninguno",
+              "sujetos": []
+            },
+            "motivo_perspectiva": "La profundidad está claramente organizada por las líneas de la calle y las filas de farolas a ambos lados, que convergen hacia un punto central en el fondo de la imagen.",
+            "hay_perspectiva": true
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Es una fotografía urbana nocturna donde se muestra una avenida flanqueada por grandes rascacielos y farolas. No hay un único sujeto protagonista o figura aislada que destaque como tema principal, sino que la composición se centra en la escena urbana general, la perspectiva de la calle y el entorno arquitectónico.\",\"organizacion\":\"ninguno\",\"sujetos\":[]},\"motivo_perspectiva\":\"La profundidad está claramente organizada por las líneas de la calle y las filas de farolas a ambos lados, que convergen hacia un punto central en el fondo de la imagen.\",\"hay_perspectiva\":true}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3164,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 160,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.0225355830043554
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f196": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "En la pradera verde hay dos caballos separados que actúan como sujetos principales en la escena.",
+            "organizacion": "varios",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el caballo pinto",
+                "papel": "principal"
+              },
+              {
+                "cajas": [
+                  2
+                ],
+                "descripcion": "el caballo oscuro",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "La escena es un paisaje plano donde la profundidad está sugerida por la superposición de planos y la atmósfera, sin líneas convergentes.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"En la pradera verde hay dos caballos separados que actúan como sujetos principales en la escena.\",\"organizacion\":\"varios\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el caballo pinto\",\"papel\":\"principal\"},{\"cajas\":[2],\"descripcion\":\"el caballo oscuro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un paisaje plano donde la profundidad está sugerida por la superposición de planos y la atmósfera, sin líneas convergentes.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3182,
+              "prompt_tokens": 3004,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 178,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 17.249101417022757
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "En la pradera verde hay dos caballos separados que actúan como protagonistas de la escena.",
+              "organizacion": "varios",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el caballo blanco y negro",
+                  "papel": "principal"
+                },
+                {
+                  "cajas": [
+                    2
+                  ],
+                  "descripcion": "el caballo oscuro",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es un paisaje abierto y plano, sin líneas de fuga convergentes.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"En la pradera verde hay dos caballos separados que actúan como protagonistas de la escena.\",\"organizacion\":\"varios\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el caballo blanco y negro\",\"papel\":\"principal\"},{\"cajas\":[2],\"descripcion\":\"el caballo oscuro\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un paisaje abierto y plano, sin líneas de fuga convergentes.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3171,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 167,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.483040916005848
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "En la pradera verde hay dos caballos separados que actúan como varios protagonistas.",
+              "organizacion": "varios",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el caballo pinto",
+                  "papel": "principal"
+                },
+                {
+                  "cajas": [
+                    2
+                  ],
+                  "descripcion": "el caballo marrón",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es un paisaje abierto y plano con praderas y árboles al fondo, sin líneas convergentes que organicen la profundidad.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"En la pradera verde hay dos caballos separados que actúan como varios protagonistas.\",\"organizacion\":\"varios\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el caballo pinto\",\"papel\":\"principal\"},{\"cajas\":[2],\"descripcion\":\"el caballo marrón\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un paisaje abierto y plano con praderas y árboles al fondo, sin líneas convergentes que organicen la profundidad.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3178,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 174,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.3102917920041364
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "Hay dos caballos pastando en un prado verde rodeado de árboles y montañas al fondo.",
+              "organizacion": "varios",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el caballo blanco y negro",
+                  "papel": "principal"
+                },
+                {
+                  "cajas": [
+                    2
+                  ],
+                  "descripcion": "el caballo marrón",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es un paisaje plano donde la profundidad se sugiere por el tamaño de los elementos y los planos de pradera, sin líneas convergentes geométricas.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"Hay dos caballos pastando en un prado verde rodeado de árboles y montañas al fondo.\",\"organizacion\":\"varios\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el caballo blanco y negro\",\"papel\":\"principal\"},{\"cajas\":[2],\"descripcion\":\"el caballo marrón\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un paisaje plano donde la profundidad se sugiere por el tamaño de los elementos y los planos de pradera, sin líneas convergentes geométricas.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3186,
+                "prompt_tokens": 3004,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 182,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 1.8807708749955054
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    },
+    "f197": {
+      "test": {
+        "triaje": {
+          "sujetos": {
+            "motivo": "El tema principal de la fotografía es el león que ocupa todo el encuadre, centrando la atención en su rostro y melena, por lo que la organización es de un único sujeto.",
+            "organizacion": "unico",
+            "sujetos": [
+              {
+                "cajas": [
+                  1
+                ],
+                "descripcion": "el león",
+                "papel": "principal"
+              }
+            ]
+          },
+          "motivo_perspectiva": "La escena es un plano frontal y cercano de un rostro, un retrato plano sin líneas de fuga o profundidad organizadas por perspectiva geométrica.",
+          "hay_perspectiva": false
+        },
+        "intentos": [
+          {
+            "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es el león que ocupa todo el encuadre, centrando la atención en su rostro y melena, por lo que la organización es de un único sujeto.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el león\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un plano frontal y cercano de un rostro, un retrato plano sin líneas de fuga o profundidad organizadas por perspectiva geométrica.\",\"hay_perspectiva\":false}",
+            "errores": [],
+            "uso": {
+              "total_tokens": 3110,
+              "prompt_tokens": 2946,
+              "cached_prompt_tokens": 0,
+              "completion_tokens": 164,
+              "reasoning_tokens": 0,
+              "cache_creation_tokens": 0,
+              "successful_requests": 1
+            },
+            "segundos": 12.659611416980624
+          }
+        ],
+        "version_prompt": "2026-12-10"
+      },
+      "repeticiones": [
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es el león que ocupa todo el encuadre, centrando la atención en su rostro y melena debido al primer plano cerrado y el alto contraste en blanco y negro.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el león",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es un retrato en primer plano frontal y plano, sin líneas de fuga o profundidad organizadas geométricamente.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es el león que ocupa todo el encuadre, centrando la atención en su rostro y melena debido al primer plano cerrado y el alto contraste en blanco y negro.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el león\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un retrato en primer plano frontal y plano, sin líneas de fuga o profundidad organizadas geométricamente.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3107,
+                "prompt_tokens": 2946,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 161,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.405439333000686
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es el león que ocupa toda la escena en un plano detalle frontal, destacando su melena y su rostro en blanco y negro.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el león",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La fotografía es un plano frontal y plano de un rostro, por lo que no existen líneas de profundidad ni perspectiva geométrica.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es el león que ocupa toda la escena en un plano detalle frontal, destacando su melena y su rostro en blanco y negro.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el león\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La fotografía es un plano frontal y plano de un rostro, por lo que no existen líneas de profundidad ni perspectiva geométrica.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3101,
+                "prompt_tokens": 2946,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 155,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.4936163749953266
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        },
+        {
+          "triaje": {
+            "sujetos": {
+              "motivo": "El tema principal de la fotografía es el león que ocupa casi la totalidad del encuadre en un primer plano detallado de su rostro y melena, organizándose como un único sujeto central.",
+              "organizacion": "unico",
+              "sujetos": [
+                {
+                  "cajas": [
+                    1
+                  ],
+                  "descripcion": "el león",
+                  "papel": "principal"
+                }
+              ]
+            },
+            "motivo_perspectiva": "La escena es un plano frontal muy cerrado tipo retrato, sin líneas de fuga o elementos que organicen la profundidad mediante perspectiva geométrica.",
+            "hay_perspectiva": false
+          },
+          "intentos": [
+            {
+              "respuesta": "{\"sujetos\":{\"motivo\":\"El tema principal de la fotografía es el león que ocupa casi la totalidad del encuadre en un primer plano detallado de su rostro y melena, organizándose como un único sujeto central.\",\"organizacion\":\"unico\",\"sujetos\":[{\"cajas\":[1],\"descripcion\":\"el león\",\"papel\":\"principal\"}]},\"motivo_perspectiva\":\"La escena es un plano frontal muy cerrado tipo retrato, sin líneas de fuga o elementos que organicen la profundidad mediante perspectiva geométrica.\",\"hay_perspectiva\":false}",
+              "errores": [],
+              "uso": {
+                "total_tokens": 3109,
+                "prompt_tokens": 2946,
+                "cached_prompt_tokens": 0,
+                "completion_tokens": 163,
+                "reasoning_tokens": 0,
+                "cache_creation_tokens": 0,
+                "successful_requests": 1
+              },
+              "segundos": 2.1315344580216333
+            }
+          ],
+          "version_prompt": "2026-12-10"
+        }
+      ],
+      "errores": []
+    }
+  },
+  "resumen": {
+    "fotos": 20,
+    "fotos_con_4_respuestas": 20,
+    "sin_respuesta_valida": {},
+    "identicas": {
+      "organizacion": {
+        "n": 20,
+        "aciertos": 19,
+        "valor": 0.95,
+        "intervalo": [
+          0.7638641064874331,
+          0.9911187805671268
+        ],
+        "cumple": null
+      },
+      "cajas": {
+        "n": 20,
+        "aciertos": 18,
+        "valor": 0.9,
+        "intervalo": [
+          0.6989617935882066,
+          0.9721341060158468
+        ],
+        "cumple": null
+      },
+      "perspectiva": {
+        "n": 20,
+        "aciertos": 19,
+        "valor": 0.95,
+        "intervalo": [
+          0.7638641064874331,
+          0.9911187805671268
+        ],
+        "cumple": null
+      }
+    },
+    "identicas_en_todo": {
+      "n": 20,
+      "aciertos": 17,
+      "valor": 0.85,
+      "intervalo": [
+        0.6395767041130426,
+        0.9476322080405041
+      ],
+      "cumple": null
+    },
+    "coste_repeticiones": 0.0779718,
+    "respuestas": {
+      "f024": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              2
+            ]
+          ],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              2
+            ]
+          ],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              2
+            ]
+          ],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              2
+            ]
+          ],
+          "perspectiva": true
+        }
+      ],
+      "f028": [
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        }
+      ],
+      "f060": [
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": false
+        }
+      ],
+      "f088": [
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": true
+        }
+      ],
+      "f113": [
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": true
+        }
+      ],
+      "f119": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": true
+        }
+      ],
+      "f128": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f133": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f134": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f146": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f149": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f152": [
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        }
+      ],
+      "f154": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            []
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f155": [
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        }
+      ],
+      "f159": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f162": [
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "patron",
+          "cajas": [],
+          "perspectiva": false
+        }
+      ],
+      "f191": [
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        }
+      ],
+      "f194": [
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        },
+        {
+          "organizacion": "ninguno",
+          "cajas": [],
+          "perspectiva": true
+        }
+      ],
+      "f196": [
+        {
+          "organizacion": "varios",
+          "cajas": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "varios",
+          "cajas": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "varios",
+          "cajas": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "varios",
+          "cajas": [
+            [
+              1
+            ],
+            [
+              2
+            ]
+          ],
+          "perspectiva": false
+        }
+      ],
+      "f197": [
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        },
+        {
+          "organizacion": "unico",
+          "cajas": [
+            [
+              1
+            ]
+          ],
+          "perspectiva": false
+        }
+      ]
+    }
+  }
+}

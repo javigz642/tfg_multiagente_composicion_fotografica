@@ -149,3 +149,15 @@ def test_un_lote_no_cambia_de_conjunto(conjunto, monkeypatch):
     monkeypatch.setitem(modulo_lote.CONJUNTOS, "otro", conjunto)
     with pytest.raises(SystemExit, match="es del conjunto prueba"):
         ejecutar_lote("otro", "ensayo", Lanzador())
+
+
+def test_lote_solo_con_algunas_fotos(conjunto):
+    lanzar = Lanzador("ok", "ok")
+    lote = ejecutar_lote("prueba", "superior", lanzar, solo=["f003", "f001"])
+    assert lanzar.llamadas == ["f001", "f003"]
+    assert [r.foto for r in lote.fotos] == ["f001", "f003"]
+
+
+def test_lote_solo_falla_si_una_foto_no_esta_en_el_conjunto(conjunto):
+    with pytest.raises(ValueError, match="no está en el conjunto"):
+        ejecutar_lote("prueba", "superior", Lanzador(), solo=["f001", "f999"])

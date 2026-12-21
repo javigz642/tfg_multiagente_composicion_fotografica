@@ -115,9 +115,15 @@ def ejecutar_foto(ruta: Path, lanzar: Callable[[Path], Path]) -> ResultadoFoto |
 
 
 def ejecutar_lote(
-    conjunto: str, nombre: str, lanzar: Callable[[Path], Path] = lanzar_flow
+    conjunto: str,
+    nombre: str,
+    lanzar: Callable[[Path], Path] = lanzar_flow,
+    solo: list[str] | None = None,
 ) -> Lote:
-    """Ejecuta las fotos del conjunto que faltan en el lote y lo guarda después de cada una."""
+    """Ejecuta las fotos del conjunto que faltan en el lote y lo guarda después de cada una.
+
+    Con `solo` (nombres como "f024"), únicamente esas fotos del conjunto (D9).
+    """
     ruta = ruta_lote(nombre)
     if ruta.is_file():
         lote = leer_lote(nombre)
@@ -128,6 +134,10 @@ def ejecutar_lote(
 
     hechas = {resultado.foto for resultado in lote.fotos}
     fotos = sorted(CONJUNTOS[conjunto].fotos.glob("f*.jpg"))
+    if solo is not None:
+        fotos = [ruta for ruta in fotos if ruta.stem in solo]
+        if len(fotos) != len(set(solo)):
+            raise ValueError(f"Alguna foto de {solo} no está en el conjunto {conjunto}")
     pendientes = [ruta for ruta in fotos if ruta.stem not in hechas]
     for n, foto in enumerate(pendientes, start=1):
         print(f"\n=== {foto.stem} ({n} de {len(pendientes)}) ===")

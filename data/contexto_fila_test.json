@@ -1,0 +1,791 @@
+{
+  "conjunto": "test",
+  "umbral": 0.85,
+  "resumen": {
+    "fotos": 100,
+    "matriz": {
+      "animal": {
+        "animal": 15,
+        "arquitectura": 0,
+        "paisaje": 1,
+        "producto-still_life": 0,
+        "retrato-humano": 0,
+        "otro": 4
+      },
+      "arquitectura": {
+        "animal": 0,
+        "arquitectura": 15,
+        "paisaje": 1,
+        "producto-still_life": 0,
+        "retrato-humano": 0,
+        "otro": 4
+      },
+      "paisaje": {
+        "animal": 0,
+        "arquitectura": 0,
+        "paisaje": 18,
+        "producto-still_life": 0,
+        "retrato-humano": 0,
+        "otro": 2
+      },
+      "producto-still_life": {
+        "animal": 0,
+        "arquitectura": 1,
+        "paisaje": 0,
+        "producto-still_life": 16,
+        "retrato-humano": 0,
+        "otro": 3
+      },
+      "retrato-humano": {
+        "animal": 0,
+        "arquitectura": 2,
+        "paisaje": 0,
+        "producto-still_life": 0,
+        "retrato-humano": 15,
+        "otro": 3
+      }
+    },
+    "acuerdo": {
+      "n": 100,
+      "aciertos": 79,
+      "valor": 0.79,
+      "intervalo": [
+        0.7001985069803768,
+        0.8583445046835422
+      ],
+      "cumple": null
+    },
+    "otro": {
+      "n": 100,
+      "aciertos": 16,
+      "valor": 0.16,
+      "intervalo": [
+        0.10095202349473717,
+        0.24420444558894414
+      ],
+      "cumple": null
+    },
+    "acuerdo_sin_otro": {
+      "n": 84,
+      "aciertos": 79,
+      "valor": 0.9404761904761905,
+      "intervalo": [
+        0.8681156389946401,
+        0.974309817736567
+      ],
+      "cumple": null
+    },
+    "acuerdo_mas_probable": {
+      "n": 100,
+      "aciertos": 90,
+      "valor": 0.9,
+      "intervalo": [
+        0.8256326956323347,
+        0.9447714583868639
+      ],
+      "cumple": null
+    }
+  },
+  "fotos": [
+    {
+      "foto": "f002",
+      "fila": "animal",
+      "cnn": "otro",
+      "confianza": 0.6305765509605408,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f004",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9682641625404358,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f005",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9870002865791321,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f008",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9911550283432007,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f009",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9994863271713257,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f010",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9432822465896606,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f011",
+      "fila": "arquitectura",
+      "cnn": "otro",
+      "confianza": 0.8467564582824707,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f012",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9415300488471985,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f013",
+      "fila": "retrato-humano",
+      "cnn": "otro",
+      "confianza": 0.6818289160728455,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f014",
+      "fila": "retrato-humano",
+      "cnn": "arquitectura",
+      "confianza": 0.9702630639076233,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f015",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9944889545440674,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f016",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9998169541358948,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f018",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9617801308631897,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f024",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9957204461097717,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f025",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.8922761082649231,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f028",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.999562680721283,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f034",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9040312170982361,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f039",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9585064649581909,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f041",
+      "fila": "animal",
+      "cnn": "otro",
+      "confianza": 0.46928972005844116,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f045",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9946923851966858,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f047",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9848775863647461,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f048",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9711421132087708,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f050",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9898167848587036,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f051",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9164510369300842,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f052",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9540867209434509,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f055",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9984033703804016,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f056",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9994916915893555,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f058",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9933614730834961,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f060",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.980549156665802,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f061",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.8725409507751465,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f064",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9963487386703491,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f069",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9874159693717957,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f070",
+      "fila": "animal",
+      "cnn": "otro",
+      "confianza": 0.7689270973205566,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f074",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9996914863586426,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f075",
+      "fila": "producto-still_life",
+      "cnn": "arquitectura",
+      "confianza": 0.8943095207214355,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f077",
+      "fila": "paisaje",
+      "cnn": "otro",
+      "confianza": 0.5409767031669617,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f078",
+      "fila": "producto-still_life",
+      "cnn": "otro",
+      "confianza": 0.8074437975883484,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f082",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9999006986618042,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f083",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9974059462547302,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f087",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9714862704277039,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f088",
+      "fila": "producto-still_life",
+      "cnn": "otro",
+      "confianza": 0.6719812750816345,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f091",
+      "fila": "arquitectura",
+      "cnn": "otro",
+      "confianza": 0.7337543368339539,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f093",
+      "fila": "retrato-humano",
+      "cnn": "otro",
+      "confianza": 0.7018598318099976,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f094",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9908533692359924,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f095",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9746937155723572,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f098",
+      "fila": "arquitectura",
+      "cnn": "paisaje",
+      "confianza": 0.9211161136627197,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f099",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.969464123249054,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f100",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9866319298744202,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f103",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9951512813568115,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f107",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9999746084213257,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f108",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9962944388389587,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f110",
+      "fila": "arquitectura",
+      "cnn": "otro",
+      "confianza": 0.5738565325737,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f112",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9043079018592834,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f113",
+      "fila": "producto-still_life",
+      "cnn": "otro",
+      "confianza": 0.7457687258720398,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f114",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9723987579345703,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f117",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9853019118309021,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f119",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9721322655677795,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f121",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9015181064605713,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f122",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9913628101348877,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f124",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9959354400634766,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f126",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9940487146377563,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f127",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9936796426773071,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f128",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.999620795249939,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f131",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.8860809206962585,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f133",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9998921155929565,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f134",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9842382073402405,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f136",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9958244562149048,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f138",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9901553392410278,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f141",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9383875727653503,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f143",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9987800717353821,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f146",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9059783220291138,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f149",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9229492545127869,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f150",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9978480339050293,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f152",
+      "fila": "animal",
+      "cnn": "otro",
+      "confianza": 0.4357607066631317,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f153",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9820656180381775,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f154",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.8874727487564087,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f155",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9678772687911987,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f157",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9994764924049377,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f158",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9914354681968689,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f159",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9953328967094421,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f160",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9775247573852539,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f161",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9929608702659607,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f162",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9859742522239685,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f163",
+      "fila": "paisaje",
+      "cnn": "otro",
+      "confianza": 0.8188087344169617,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f168",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9786267876625061,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f171",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.996738612651825,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f172",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9929596781730652,
+      "mas_probable": "animal"
+    },
+    {
+      "foto": "f173",
+      "fila": "arquitectura",
+      "cnn": "otro",
+      "confianza": 0.8137955069541931,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f177",
+      "fila": "paisaje",
+      "cnn": "paisaje",
+      "confianza": 0.9477636814117432,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f178",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9635816216468811,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f181",
+      "fila": "producto-still_life",
+      "cnn": "producto-still_life",
+      "confianza": 0.9874786138534546,
+      "mas_probable": "producto-still_life"
+    },
+    {
+      "foto": "f186",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.994902491569519,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f190",
+      "fila": "retrato-humano",
+      "cnn": "otro",
+      "confianza": 0.6841370463371277,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f191",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9997938275337219,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f192",
+      "fila": "retrato-humano",
+      "cnn": "retrato-humano",
+      "confianza": 0.9988495111465454,
+      "mas_probable": "retrato-humano"
+    },
+    {
+      "foto": "f193",
+      "fila": "retrato-humano",
+      "cnn": "arquitectura",
+      "confianza": 0.9951359629631042,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f194",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9996727705001831,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f195",
+      "fila": "arquitectura",
+      "cnn": "arquitectura",
+      "confianza": 0.9893156290054321,
+      "mas_probable": "arquitectura"
+    },
+    {
+      "foto": "f196",
+      "fila": "animal",
+      "cnn": "paisaje",
+      "confianza": 0.8742440938949585,
+      "mas_probable": "paisaje"
+    },
+    {
+      "foto": "f197",
+      "fila": "animal",
+      "cnn": "animal",
+      "confianza": 0.9683093428611755,
+      "mas_probable": "animal"
+    }
+  ]
+}

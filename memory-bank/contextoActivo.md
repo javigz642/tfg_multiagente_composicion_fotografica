@@ -2,13 +2,31 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-21 (tarea 5: juicio de los textos del test)
+**Última actualización:** 2026-12-21 (tarea 6: descriptivos D6–D9)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `feat/juicio-textos` (tarea 5, hecha). Siguen la **tarea 6**
-(descriptivos D6–D9; D6 y D9 cuestan dinero y la tarifa de `gemini-3.8-flash` se duplica el
-2027-01-01) y la 7 (tablas para la memoria).
+**Fase 3 (evaluación)**, rama `feat/descriptivos` (tarea 6, hecha). Sigue la **tarea 7**
+(resultados y tablas para la memoria); después, la fase 4 (memoria), con la decisión
+aplazada de su estructura.
+
+- **6 (2026-12-21; resultados en `evaluacion.md`, «Test: descriptivos»):** con el permiso
+  del usuario (D6 y D9 cuestan dinero).
+  - D7 (`sensibilidad_pesos.py`): con ±0,05 cambia el orden en 66 de 99 fotos (retrato 0,
+    arquitectura 18 de 18); con pesos iguales en 83 de 83, por construcción.
+  - D8 (`contexto_fila.py`): CNN = fila en 79 de 100; «otro» 16; sin «otro», 79 de 84.
+  - D6 (`estabilidad_triaje.py`, 0,078 USD): 4 respuestas idénticas en organización 19 de
+    20, cajas 18 y perspectiva 19 (17 en todo); las inestables son casos frontera.
+  - D9 (`modelo_superior.py ejecutar`, 0,40 USD): 20 de 20 completas. El sistema congelado no
+    se toca: el script cambia el modelo y la tarifa solo en su proceso (*monkeypatching*,
+    aprobado por el usuario). Juicio del usuario y comparación: **no es «mejor»** (0
+    mejoras, 0 empeoramientos). Lo más cerca es C3 (1 de 56 observaciones tocan una regla
+    medida frente a 5 de 45; +0,09, por debajo de 0,10). C2 falla igual que con flash-lite
+    (nombra el tipo de escena). 5,4 veces más caro y 3 veces más lento.
+  - `ejecutar_lote.py` admite `solo` (algunas fotos del conjunto). Tests nuevos:
+    `test_descriptivos.py` (11), `test_estabilidad_superior.py` (14) y 2 del lote; 707
+    rápidos en verde; ruff sin avisos. La comparación de D9 encontró en su test un fallo de
+    coma flotante (0,9 − 0,8 < 0,10), corregido redondeando la diferencia.
 
 - **5 (hecha, 2026-12-21):** el usuario juzgó los 275 párrafos y las 225 observaciones de
   `data/juicio_test.xlsx`; `hoja_juicio.py leer test` escribe `data/juicio_test.json`.
