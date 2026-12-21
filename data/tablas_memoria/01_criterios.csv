@@ -1,0 +1,11 @@
+﻿Exp.;Medida;Test;IC 95 %;Criterio;¿Cumple?;Ensayo (calibración)
+E1;¿Hay perspectiva? (κ frente a la anotación);κ = 0,90 (n = 99);"[0,80; 1,00]";κ ≥ 0,61;Sí;κ = 0,79 (n = 99)
+E2;¿Hay protagonista? (κ frente a la anotación);κ = 0,96 (n = 99);"[0,89; 1,00]";κ ≥ 0,41;Sí;κ = 0,89 (n = 99)
+E3;Sujeto correcto (IoU ≥ 0,5);0,95 (53 de 56);"[0,85; 0,98]";≥ 0,70;Sí;0,91 (48 de 53)
+E4;Precisión de «máscara fiable»;0,91 (53 de 58);"[0,81; 0,96]";≥ 0,85;Sí;0,94 (50 de 53)
+E5;La crítica respeta la lectura (C1, párrafos);0,99 (273 de 275);"[0,97; 1,00]";≥ 0,90;Sí;—
+E6;La crítica se limita a lo medido (C2, párrafos);0,97 (267 de 275);"[0,94; 0,99]";≥ 0,90;Sí;—
+E7;Observaciones que tocan una regla medida (C3);0,20 (44 de 225);"[0,15; 0,25]";≤ 0,15;No;—
+E8;Observaciones que se ven en la foto;0,94 (211 de 225);"[0,90; 0,96]";≥ 0,80;Sí;—
+E9;Ejecuciones completas;0,99 (99 de 100);"[0,95; 1,00]";≥ 0,95;Sí;0,99 (99 de 100)
+E9;Fotos con informes de herramientas idénticos (dos pasadas);1,00 (100 de 100);—;100 %;Sí;1,00 (100 de 100)

@@ -1,0 +1,4 @@
+﻿Llamada;Válida al primer intento;IC 95 %;Reintentos;Máx. intentos en una foto
+Triaje (agente visual);0,96 (95 de 99);"[0,90; 0,98]";4;2
+Observaciones (agente visual);1,00 (99 de 99);"[0,96; 1,00]";0;1
+Crítica medida (agente técnico);0,96 (95 de 99);"[0,90; 0,98]";5;3
