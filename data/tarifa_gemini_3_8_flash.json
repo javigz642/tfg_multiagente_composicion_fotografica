@@ -1,0 +1,9 @@
+{
+  "modelo": "gemini/gemini-3.8-flash",
+  "moneda": "USD",
+  "entrada_por_millon": 0.75,
+  "entrada_cache_por_millon": 0.075,
+  "salida_por_millon": 3.75,
+  "fecha": "2026-12-11",
+  "fuente": "https://aistudio.google.com/docs/pricing, nivel de pago estándar, consultada el 2026-12-11 (memory-bank/evaluacion.md, D9). Vale hasta el 2026-12-31: desde el 2027-01-01 cuesta el doble (1,50, 0,15 y 7,50). La salida incluye los tokens de razonamiento. Solo la usa experimentos/modelo_superior.py; el sistema sigue con gemini-3.5-flash-lite."
+}
