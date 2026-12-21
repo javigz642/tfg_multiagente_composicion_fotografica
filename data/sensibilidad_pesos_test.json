@@ -1,0 +1,1933 @@
+{
+  "lote": "test",
+  "variacion": 0.05,
+  "resumen": {
+    "fotos": 99,
+    "dimensiones_con_hechos": {
+      "2": 29,
+      "3": 63,
+      "4": 7
+    },
+    "a_cambia_alguna_variacion": {
+      "n": 99,
+      "aciertos": 66,
+      "valor": 0.6666666666666666,
+      "intervalo": [
+        0.5691185836060462,
+        0.7517632385359663
+      ],
+      "cumple": null
+    },
+    "a_por_variacion": {
+      "composicion_espacial -0,05": 34,
+      "luz_tono +0,05": 30,
+      "espacio_aislamiento +0,05": 24,
+      "espacio_aislamiento -0,05": 20,
+      "composicion_espacial +0,05": 18,
+      "luz_tono -0,05": 18,
+      "lineas_direccion +0,05": 4,
+      "lineas_direccion -0,05": 4
+    },
+    "b_cambia_con_pesos_iguales": {
+      "n": 83,
+      "aciertos": 83,
+      "valor": 1.0,
+      "intervalo": [
+        0.9557631365612795,
+        1.0000000000000002
+      ],
+      "cumple": null
+    },
+    "por_contexto": {
+      "animal": {
+        "fotos": 15,
+        "cambia_alguna_variacion": 14,
+        "cambia_con_pesos_iguales": 15
+      },
+      "arquitectura": {
+        "fotos": 18,
+        "cambia_alguna_variacion": 18,
+        "cambia_con_pesos_iguales": 18
+      },
+      "otro": {
+        "fotos": 16,
+        "cambia_alguna_variacion": 16,
+        "cambia_con_pesos_iguales": 0
+      },
+      "paisaje": {
+        "fotos": 20,
+        "cambia_alguna_variacion": 4,
+        "cambia_con_pesos_iguales": 20
+      },
+      "producto-still_life": {
+        "fotos": 15,
+        "cambia_alguna_variacion": 14,
+        "cambia_con_pesos_iguales": 15
+      },
+      "retrato-humano": {
+        "fotos": 15,
+        "cambia_alguna_variacion": 0,
+        "cambia_con_pesos_iguales": 15
+      }
+    }
+  },
+  "fotos": [
+    {
+      "foto": "f002",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f004",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f005",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f008",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f009",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f010",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 4,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f011",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f012",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f013",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05",
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f014",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f015",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "lineas_direccion"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f016",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f018",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f024",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 4,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial",
+        "lineas_direccion"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f025",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f028",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f034",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f039",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f041",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05",
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f045",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f047",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f048",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f050",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f051",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "lineas_direccion"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f052",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f055",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f056",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f058",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f060",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f061",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f064",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f069",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f070",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f074",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f075",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f077",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "lineas_direccion +0,05",
+        "lineas_direccion -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f078",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05",
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f082",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f083",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f088",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "lineas_direccion +0,05",
+        "lineas_direccion -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f091",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f093",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 4,
+      "orden": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "lineas_direccion +0,05",
+        "lineas_direccion -0,05",
+        "espacio_aislamiento +0,05",
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f094",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f095",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f098",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f099",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f100",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f103",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f107",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f108",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f110",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f112",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f113",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f114",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f117",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f119",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 4,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial",
+        "lineas_direccion"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f121",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f122",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f124",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f126",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f127",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f128",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f131",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f133",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f134",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f136",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f138",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f141",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f143",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f146",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f149",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f150",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f152",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f153",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f154",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f155",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f157",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f158",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 4,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f159",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f160",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f161",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f162",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f163",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05",
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f168",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f171",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f172",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f173",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "lineas_direccion +0,05",
+        "lineas_direccion -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f177",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f178",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f181",
+      "contexto": "producto-still_life",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f186",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 4,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial",
+        "lineas_direccion"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f190",
+      "contexto": "otro",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05",
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": false
+    },
+    {
+      "foto": "f191",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f192",
+      "contexto": "retrato-humano",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "espacio_aislamiento",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f193",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f194",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 2,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f195",
+      "contexto": "arquitectura",
+      "dimensiones_con_hechos": 4,
+      "orden": [
+        "lineas_direccion",
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial +0,05",
+        "luz_tono -0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "lineas_direccion",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f196",
+      "contexto": "paisaje",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "luz_tono",
+        "composicion_espacial",
+        "espacio_aislamiento"
+      ],
+      "variaciones_que_cambian": [
+        "composicion_espacial -0,05",
+        "espacio_aislamiento +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    },
+    {
+      "foto": "f197",
+      "contexto": "animal",
+      "dimensiones_con_hechos": 3,
+      "orden": [
+        "espacio_aislamiento",
+        "luz_tono",
+        "composicion_espacial"
+      ],
+      "variaciones_que_cambian": [
+        "espacio_aislamiento -0,05",
+        "luz_tono +0,05"
+      ],
+      "orden_pesos_iguales": [
+        "composicion_espacial",
+        "espacio_aislamiento",
+        "luz_tono"
+      ],
+      "cambia_con_pesos_iguales": true
+    }
+  ]
+}
