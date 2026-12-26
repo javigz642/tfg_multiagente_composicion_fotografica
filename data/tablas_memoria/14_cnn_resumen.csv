@@ -1,0 +1,5 @@
+﻿Medida;Fotos;IC 95 %
+CNN igual a la fila;0,79 (79 de 100);"[0,70; 0,86]"
+CNN en «otro»;0,16 (16 de 100);"[0,10; 0,24]"
+CNN igual a la fila, sin las «otro»;0,94 (79 de 84);"[0,87; 0,97]"
+Clase más probable (sin el umbral) igual a la fila;0,90 (90 de 100);"[0,83; 0,94]"

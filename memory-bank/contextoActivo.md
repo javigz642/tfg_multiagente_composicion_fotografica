@@ -2,13 +2,22 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-21 (tarea 6: descriptivos D6–D9)
+**Última actualización:** 2026-12-21 (tarea 7: tablas para la memoria)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `feat/descriptivos` (tarea 6, hecha). Sigue la **tarea 7**
-(resultados y tablas para la memoria); después, la fase 4 (memoria), con la decisión
-aplazada de su estructura.
+**Fase 3 (evaluación)**, rama `docs/tablas-evaluacion` (tarea 7, hecha a falta de que el
+usuario revise `data/tablas_memoria/tablas.md`). Con eso se cierra la fase 3. Sigue la
+**fase 4 (memoria)**, que empieza por la decisión aplazada de su **estructura**.
+
+- **7 (2026-12-21; detalle en `evaluacion.md`, «Tablas para la memoria»):** el usuario
+  aclara que las tablas son las de resultados que van en la memoria, que escribe en **Word**
+  (como en la v1). `experimentos/tablas_memoria.py` las genera rellenas a partir de los
+  resultados ya guardados (sin coste): 15 tablas, un CSV por tabla y `tablas.md` para
+  revisarlas y copiarlas a Word. Comprobadas una a una con `evaluacion.md`: coinciden. Dos
+  defectos encontrados al compararlas, corregidos antes de entregarlas: el redondeo de Python
+  dejaba 7,55 en 7,5 (ahora la mitad hacia arriba) y en D9 los aciertos de sujeto salían «9 de
+  20». `tests/test_tablas_memoria.py` (21); 728 rápidos en verde; ruff sin avisos.
 
 - **6 (2026-12-21; resultados en `evaluacion.md`, «Test: descriptivos»):** con el permiso
   del usuario (D6 y D9 cuestan dinero).
@@ -670,9 +679,11 @@ queda cerrado hasta la fase 3.
    3. ~~Congelar prompts, umbrales y modelo.~~ Hecho (2026-12-15).
    4. ~~Test, una sola vez, y análisis automático.~~ Hecho (2026-12-15).
    5. ~~Juicio de los textos de las 100 fotos (usuario).~~ Hecho (2026-12-21): E7 no cumple.
-   6. Descriptivos: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y
-      `gemini-3.8-flash` en 20 fotos.
-   7. Resultados.
+   6. ~~Descriptivos: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y
+      `gemini-3.8-flash` en 20 fotos.~~ Hechos (2026-12-21, PR #27).
+   7. ~~Resultados y tablas para la memoria.~~ Hechas (2026-12-21); falta la revisión del
+      usuario.
+4. **Fase 4 — memoria** (en Word): decidir primero su estructura (decisión aplazada).
 
 ## Decisiones activas y consideraciones
 

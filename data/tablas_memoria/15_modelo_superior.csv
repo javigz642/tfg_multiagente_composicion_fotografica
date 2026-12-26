@@ -1,0 +1,10 @@
+﻿Medida;flash-lite;gemini-3.8-flash;Diferencia;¿Cuenta?
+Acuerdo en perspectiva;19 de 20;20 de 20;+1;No
+Acuerdo en hay sujeto;19 de 20;20 de 20;+1;No
+Aciertos de sujeto (IoU ≥ 0,5);9;9;0;No
+Párrafos que pasan C1 y C2;0,95 (53 de 56);0,91 (49 de 54);−0,04;No
+Observaciones sin solape (C3);0,89 (40 de 45);0,98 (55 de 56);+0,09;No
+Observaciones que se ven (E8, fuera de la decisión);0,96 (43 de 45);0,98 (55 de 56);—;—
+Coste total (USD), fuera de la decisión;0,0736;0,4004;—;—
+Tiempo por foto, mediana (s), fuera de la decisión;15,6;45,6;—;—
+Reintentos, fuera de la decisión;2;0;—;—
