@@ -2,13 +2,21 @@
 
 > Es el fichero que más cambia: se actualiza al final de cada sesión de trabajo.
 
-**Última actualización:** 2026-12-21 (tarea 7: tablas para la memoria)
+**Última actualización:** 2026-12-26 (estructura de la memoria)
 
 ## Foco actual
 
-**Fase 3 (evaluación)**, rama `docs/tablas-evaluacion` (tarea 7, hecha a falta de que el
-usuario revise `data/tablas_memoria/tablas.md`). Con eso se cierra la fase 3. Sigue la
-**fase 4 (memoria)**, que empieza por la decisión aplazada de su **estructura**.
+**Fase 4 (memoria)**, rama `docs/estructura-memoria`. El usuario aprueba el índice el
+2026-12-26: está en `memoria.md`, con lo que se aprovecha de la memoria de la v1, los requisitos
+de la EPS, lo que hay que declarar y el orden de escritura. Todavía no hay nada escrito.
+
+- **Siguiente paso:** el usuario crea el Word nuevo y trasplanta los apartados [R]; después, el
+  capítulo 4.
+- **Pendiente del usuario:** quién propuso los sujetos de calibración (el memory bank se
+  contradice; bloquea el apartado 3.5) y dos consultas a la tutora (interfaz y uso de IA
+  generativa). Detalle en `memoria.md`, «Pendiente».
+
+## Fase 3 (hecha): resumen de las tareas
 
 - **7 (2026-12-21; detalle en `evaluacion.md`, «Tablas para la memoria»):** el usuario
   aclara que las tablas son las de resultados que van en la memoria, que escribe en **Word**
@@ -681,9 +689,13 @@ queda cerrado hasta la fase 3.
    5. ~~Juicio de los textos de las 100 fotos (usuario).~~ Hecho (2026-12-21): E7 no cumple.
    6. ~~Descriptivos: estabilidad del triaje, sensibilidad de W, CNN frente a la fila y
       `gemini-3.8-flash` en 20 fotos.~~ Hechos (2026-12-21, PR #27).
-   7. ~~Resultados y tablas para la memoria.~~ Hechas (2026-12-21); falta la revisión del
-      usuario.
-4. **Fase 4 — memoria** (en Word): decidir primero su estructura (decisión aplazada).
+   7. ~~Resultados y tablas para la memoria.~~ Hechas y fusionadas (2026-12-21, PR #28).
+4. **Fase 4 — memoria** (en Word; orden de escritura en `memoria.md`):
+   1. ~~Estructura.~~ Aprobada (2026-12-26).
+   2. Word nuevo y apartados que se reutilizan de la v1.
+   3. Capítulos 4, 5 y 6.
+   4. Capítulos 7 y 8.
+   5. Capítulo 3; después el 1 y el 9; al final, resúmenes, glosario y anexos.
 
 ## Decisiones activas y consideraciones
 
