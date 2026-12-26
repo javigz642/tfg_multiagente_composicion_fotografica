@@ -7,8 +7,8 @@
 | 0 | Preparación: esqueleto, entorno, modelos, documentación | El esqueleto instala, el Flow arranca, los tests pasan y la documentación está escrita | **Hecha** (2026-11-26) |
 | 1 | Herramientas: portar las de la v1, ajuste de convergencia, varios sujetos (imprescindible); conjuntos de calibración y test; recalibración | Tests en verde con imágenes sintéticas y reales | **Hecha** (2026-12-04) |
 | 2 | Flow y agentes: triaje con cajas numeradas, agentes técnico y visual, verificador de citas | `crewai run` analiza una foto de principio a fin y pasa `crewai eval` | **Hecha** (2026-12-10). `crewai run` analiza una foto de principio a fin; `crewai eval` se ejecutó con criterios fijados antes: pasan C1, C2, C4 y las comprobaciones, **C3 no** en f175 (límite declarado, decisión del usuario; ver «Evolución de las decisiones») |
-| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **En curso**: protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen; juicio de los textos (2026-12-21): E5, E6 y E8 cumplen, E7 no; descriptivos D6–D9 (2026-12-21): `gemini-3.8-flash` no es «mejor» por la regla fijada; tablas para la memoria (2026-12-21, `data/tablas_memoria/`), a falta de la revisión del usuario |
-| 4 | Memoria | — | Pendiente |
+| 3 | Evaluación: criterios, anotación del conjunto de test (creado en la fase 1), ejecuciones | Criterios medidos y resultados guardados | **Hecha** (2026-12-26): protocolo aprobado (2026-12-11, `evaluacion.md`); ensayo en calibración ejecutado (2026-12-13); anotación del test terminada (2026-12-14); hoja de juicio probada (2026-12-15); congelación y test ejecutado y analizado (2026-12-15): todos los criterios automáticos se cumplen; juicio de los textos (2026-12-21): E5, E6 y E8 cumplen, E7 no; descriptivos D6–D9 (2026-12-21): `gemini-3.8-flash` no es «mejor» por la regla fijada; tablas para la memoria (2026-12-21, `data/tablas_memoria/`; PR #28) |
+| 4 | Memoria | — | **En curso**: estructura aprobada (2026-12-26, `memoria.md`) |
 
 ## Qué funciona
 
@@ -106,7 +106,10 @@
 
 ## Qué falta
 
-Fase 2 hecha (2026-12-10). Fase 3 en curso: protocolo aprobado el 2026-12-11
+Queda la **fase 4 (memoria)**: estructura aprobada el 2026-12-26 (`memoria.md`), sin nada escrito
+todavía. El siguiente paso es crear el Word y trasplantar los apartados que se reutilizan.
+
+Fase 2 hecha (2026-12-10). Fase 3 hecha (2026-12-26): protocolo aprobado el 2026-12-11
 (`evaluacion.md`). El 2026-12-13, scripts del ensayo escritos y el ensayo ejecutado: los criterios automáticos
 cumplen (`evaluacion.md`). El 2026-12-14, anotación del test terminada
 (`data/anotacion_test.json`) y decidido no hacer la ronda de ajuste. El 2026-12-15, hoja de
@@ -115,8 +118,8 @@ el test, ejecutado una sola vez y analizado (tarea 4): E1–E4 y E9 cumplen (`ev
 «Resultados»). El 2026-12-21, juicio de los textos (tarea 5): E5 0,99, E6 0,97 y E8 0,94
 cumplen; E7 0,20 no (≤ 0,15). El mismo día, los descriptivos D6–D9 (tarea 6, `evaluacion.md`):
 `gemini-3.8-flash` no es «mejor» por la regla fijada antes. También el 2026-12-21, las
-tablas para la memoria (tarea 7, `experimentos/tablas_memoria.py`): falta que el usuario las
-revise. Después, la fase 4 (memoria), empezando por decidir su estructura.
+tablas para la memoria (tarea 7, `experimentos/tablas_memoria.py`), fusionadas en `main` con el
+PR #28.
 
 ## Decisiones aplazadas (no olvidar)
 
@@ -129,7 +132,7 @@ Se definen más adelante, pero **en el momento indicado**:
 | Recalibración de umbrales | **Hecha** (2026-12-04) | Método fijado antes de cruzar ningún dato y resultados en `metricas.md` (secciones «Recalibración»); script `experimentos/recalibrar.py`. Se hizo solo con el conjunto de calibración y los sujetos anotados por el usuario, para que las escalas que dependen del sujeto no arrastren los errores del VLM |
 | Conjunto de datos (Unsplash) | Descarga y separación: **hechas** (2026-12-01; diseño en `conjuntoDatos.md`). Anotación de calibración: fase 1, después de portar YOLO. Anotación del test: fase 3 | Selección nueva de 200 fotos (decidido el 2026-12-01). **Variantes degradadas:** no se guardan; se deciden con los criterios de la fase 3. **Calibración y test se crean a la vez (2026-11-28):** mismo criterio de selección, separación aleatoria con semilla fija y estratificada por contexto, y lista de ids de cada conjunto guardada. El test queda **cerrado**: no se mira ni se pasa por el sistema hasta la fase 3, donde se fijan los criterios, se anota y solo después se ejecuta. **Anotación del test (2026-12-04):** en hojas de cálculo como las de calibración, que el asistente genera cuando el usuario las pida; si se preanota con un LLM se decide entonces (recomendación: no, porque es la referencia con la que se mide el VLM). **Decidido el 2026-12-11** (`evaluacion.md`): el usuario anota todo, sin propuesta del LLM; las variantes degradadas quedan fuera (trabajo futuro) |
 | Registro de cada ejecución | **Construido** (2026-12-08, `informe.py`; ver `patronesSistema.md`); se analiza en la fase 3 | Aprobado por el usuario (2026-12-04). Un fichero por ejecución con la salida estructurada de cada llamada al LLM, tokens de entrada y salida, latencia de cada paso (también de las herramientas de visión), modelo y fecha. El coste se calcula con los tokens y la tarifa del modelo, anotada con su fecha porque las tarifas cambian. Comprobar en la versión instalada de CrewAI cómo da los tokens. Las respuestas guardadas son la única forma de reproducir un informe (el modelo ignora la temperatura). En la fase 3: latencia, tokens y coste por foto, y estabilidad del triaje repitiéndolo sobre una muestra, con los criterios fijados antes de ver resultados |
-| Estructura de la memoria | Al empezar la fase 4 (el sistema ya funciona de principio a fin) | La memoria se escribe en Word, como en la v1 (2026-12-21); las tablas de resultados de la fase 3 ya están en `data/tablas_memoria/` |
+| Estructura de la memoria | **Hecha** (2026-12-26): índice aprobado por el usuario, en `memoria.md` | La memoria se escribe en Word, como en la v1 (2026-12-21); las tablas de resultados de la fase 3 ya están en `data/tablas_memoria/` |
 | Interfaz gráfica | **Hecha** como visor de solo lectura (2026-12-08, `web/`; ver `patronesSistema.md`). El paso (3), la API de FastAPI, lo descarta el usuario | Historia: **maqueta web en `../WEB-TFG`** (2026-12-05, fuera de este repositorio): HTML, CSS y JS sin dependencias; los datos solo se piden en `js/api.js`, hoy con datos simulados (`js/mock-data.js`). **Plan aprobado (2026-12-05):** (1) ahora no se toca: la tarea 5 diseña el informe para la terminal y como un JSON por ejecución, y es la web la que se adapta a ese contrato, no al revés; (2) al cerrar la fase 2, si se quiere para la defensa, la web lee los JSON de informes ya generados (servidor estático, sin FastAPI y sin coste de Gemini); (3) API de FastAPI con subida de fotos, solo al final y si sobra tiempo (cada foto son 3 llamadas a Gemini). **Desajustes de la maqueta que hay que corregir al conectarla:** falta el paso `observaciones` (5b) en `PASOS_FLOW` y en el informe (R2); contextos imposibles con el umbral de 0,85 (f175 0,81, f123 0,74 y f017 0,66 serían «otro»); el triaje de f017 dice «varios» y la ejecución real dio «ninguno»; críticas, probabilidades y tokens redactados a mano. **Los datos simulados nunca van a la memoria ni a la defensa como resultados del sistema** |
 
 ## Trabajo futuro (fuera de alcance)
@@ -235,4 +238,5 @@ OpenCV).
 | 2026-12-21 | **Descriptivos de la tarea 6** (con el permiso del usuario para el gasto, 0,48 USD en total): D7 y D8 solo con código; D6 con 3 triajes más en 20 fotos; D9 con `gemini-3.8-flash` en las mismas 20, cambiando el modelo y la tarifa solo en el proceso del script (aprobado por el usuario: el sistema congelado no se toca) |
 | 2026-12-21 | Tablas para la memoria (tarea 7): la memoria se escribe en Word, como en la v1. Un script genera las tablas de resultados ya rellenas a partir de los JSON de `data/` (un CSV por tabla y `tablas.md`), para no copiar cifras a mano; se regeneran, no se editan |
 | 2026-12-21 | **D9:** el usuario juzga los 20 informes de `gemini-3.8-flash`. Con la regla fijada antes no es «mejor» (0 mejoras, 0 empeoramientos; C3 +0,09, por debajo de 0,10, y no se relaja): el sistema sigue con flash-lite y el cambio de modelo no va a trabajo futuro por este criterio |
+| 2026-12-26 | **Estructura de la memoria** (aprobada por el usuario; `memoria.md`): Word nuevo de 9 capítulos y 6 anexos, al que se trasplanta lo que sirve de la memoria de la v1 (cerca de una cuarta parte casi igual y otra adaptada; la mitad se elimina). La v1 aparece solo como primera iteración (3.1 y 3.2). La hipótesis de la v1 (varios agentes mejor que uno), que nunca se comprobó, se cambia por preguntas que E1 a E9 responden. Con esto se cierra la fase 3 y empieza la 4 |
 | 2026-12-01 | Luz y tono: sin color suficiente, `esquema_cromatico` no se publica (no aplica; no es «no medida»); nombres de los colores en 12 sectores de 30° (marrones y pieles salen «naranja»: límite declarado); `que_mide` del esquema aclara que solo cuenta las zonas con color; CIELAB en coma flotante. El cálculo del color se porta sin tocar |

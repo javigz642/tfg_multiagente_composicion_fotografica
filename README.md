@@ -9,9 +9,9 @@ artificial clásica (OpenCV, YOLO, SAM) miden la composición; agentes LLM (Goog
 deciden qué reglas tienen sentido en cada foto y redactan la crítica citando cada cifra:
 `afirmación [métrica = valor]`. Lo que no se puede medir se informa aparte, marcado como tal.
 
-> **Estado:** en desarrollo. Fases 0 (preparación) y 1 (herramientas de visión, conjunto de
-> calibración y test, y recalibración) y 2 (Flow y agentes, evaluado con `crewai eval`)
-> completadas. En curso: fase 3 (evaluación). El avance está en
+> **Estado:** sistema terminado y evaluado. Completadas las fases 0 (preparación), 1 (herramientas
+> de visión, conjunto de calibración y test, y recalibración), 2 (Flow y agentes) y 3
+> (evaluación). En curso: fase 4 (memoria). El avance está en
 > [`memory-bank/progreso.md`](memory-bank/progreso.md).
 
 ## Qué mide
